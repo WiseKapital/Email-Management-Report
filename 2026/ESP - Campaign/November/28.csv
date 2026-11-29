@@ -1,0 +1,26 @@
+﻿ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain
+MLJ (Mailjet) IP 1,3500,3494,5,1,488,0,
+MLJ12811KINGZa,3500,3494,5,1,488,0,yahomagazine.com
+MLJ (Mailjet) IP 2,0,0,0,0,0,0,
+MLJ (Mailjet) IP 3 / SH,0,0,0,0,0,0,
+SEG (Sendgrid) IP 1,7032,7006,12,14,148,52,
+SEG2811BUNa,6669,6645,11,13,90,33,am.royalzclub.com
+SEG2711BUNa,363,361,1,1,38,11,am.royalzclub.com
+SEG1118CRASa,0,0,0,0,1,3,am.royalzclub.com
+SEG1119LMEa,0,0,0,0,1,0,am.royalzclub.com
+SEG2111BUNa,0,0,0,0,2,4,royalzclub.com
+SEG2211BLZa,0,0,0,0,1,0,newz4today.com
+SEG2311PULa,0,0,0,0,3,0,am.royalzclub.com
+SEG2411IMPa,0,0,0,0,2,0,am.royalzclub.com
+SEG2511CASIa,0,0,0,0,3,0,newz4today.com
+SEG2611FAMa,0,0,0,0,7,1,am.royalzclub.com
+SEG (Sendgrid) IP 2 / SH,7011,6986,12,13,309,45,
+SEGSH2811BIGa,7011,6986,12,13,256,16,ad.igamingnewz.com
+Copy of SEGSHUS0929SWEEa,0,0,0,0,11,2,newz4today.com
+SEGSH1119PUNa,0,0,0,0,3,0,newz4today.com
+SEGSH2011BIGa,0,0,0,0,1,0,newz4today.com
+SEGSH2111BIGa,0,0,0,0,1,0,newz4today.com
+SEGSH2311CASIa,0,0,0,0,5,1,newz4today.com
+SEGSH2411PULa,0,0,0,0,6,0,newz4today.com
+SEGSH2611BIGa,0,0,0,0,13,14,ad.igamingnewz.com
+SEGSH2711BIGa,0,0,0,0,13,12,ad.igamingnewz.com
