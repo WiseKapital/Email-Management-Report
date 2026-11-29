@@ -132,7 +132,7 @@ function resolverBrandPorTitulo(titulo, codeToBrand) {
 }
 
 // =======================================================
-// 1. MAILJET (ISP + Dominio + Brand + Campaign ID)
+// 1. MAILJET (ISP + Dominio + Brand + Campaign C_ID)
 // =======================================================
 async function fetchMailjetPage(url, headers, intentos = 3) {
     for (let i = 1; i <= intentos; i++) {
@@ -212,6 +212,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
     );
 
     const campBrandMap = {};
+    const campTitleMap = {};
     const campIds = [...new Set(mensajes.map(x => String(x.CampaignID || '')).filter(id => id && id !== '0'))];
     for (const cid of campIds) {
         try {
@@ -223,8 +224,10 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
                 const dRes = await fetchMailjetPage(`https://api.mailjet.com/v3/REST/campaigndraft/${nlId}`, headers).catch(() => null);
                 if (dRes?.Data?.[0]?.Title) title = dRes.Data[0].Title;
             }
+            campTitleMap[cid] = String(title || cid).replace(/\s*-\s*Draft$/i, '').trim();
             campBrandMap[cid] = resolverBrandPorTitulo(title, codeToBrand);
         } catch {
+            campTitleMap[cid] = cid;
             campBrandMap[cid] = 'Unknown';
         }
     }
@@ -273,6 +276,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         const isp = classifyISP(msg.ContactAlt);
         const domRemitente = (msg.SenderID != null && senderMap[String(msg.SenderID)]) || 'Unknown';
         const brandName = campBrandMap[campIdStr] || 'Unknown';
+        const campTitle = campTitleMap[campIdStr] || campIdStr;
 
         const blocked = st === 'blocked';
         const soft = st.includes('soft') || (st === 'bounce' && !msg.StatePermanent);
@@ -294,7 +298,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
 
         sumarMetricas(porDominio, domRemitente, delivered, soft, hard, opened, clicked);
         sumarMetricas(porBrand, brandName, delivered, soft, hard, opened, clicked);
-        sumarMetricas(porCampaign, campIdStr, delivered, soft, hard, opened, clicked);
+        sumarMetricas(porCampaign, campTitle, delivered, soft, hard, opened, clicked);
     }
 
     return { porISP, porDominio, porBrand, porCampaign };
@@ -561,7 +565,7 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
 }
 
 // =======================================================
-// 2C. SENDGRID - BREAKDOWN POR BRAND Y POR CAMPAIGN ID
+// 2C. SENDGRID - BREAKDOWN POR BRAND Y POR CAMPAIGN C_ID
 // =======================================================
 function distribuirSoftBounce(mapa, softBounceTotal) {
     const activeEntries = Object.entries(mapa || {});
@@ -625,7 +629,7 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
             }
             if (deliv + hard + opens + clicks > 0) {
                 const brand = resolverBrandPorTitulo(ss.name, codeToBrand);
-                const cid = String(ss.id);
+                const cid = String(ss.name || ss.id).trim();
                 if (!porBrand[brand]) porBrand[brand] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
                 porBrand[brand].Delivered += deliv;
                 porBrand[brand].HardBounce += hard;
@@ -644,7 +648,7 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
     distribuirSoftBounce(porBrand, softBounceTotal);
     distribuirSoftBounce(porCampaign, softBounceTotal);
 
-    console.log(`${nombreCuenta} Single Sends -> brands: ${Object.keys(porBrand).length} | campaign IDs: ${Object.keys(porCampaign).length}`);
+    console.log(`${nombreCuenta} Single Sends -> brands: ${Object.keys(porBrand).length} | campaign C_IDs: ${Object.keys(porCampaign).length}`);
     return { porBrand, porCampaign };
 }
 
@@ -833,7 +837,7 @@ async function main() {
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
     console.log(`CSV de AYER guardado en: ${rutaArchivo}`);
 
-    // B) CSVs Breakdown por Dominio, Brand y Campaign ID
+    // B) CSVs Breakdown por Dominio, Brand y Campaign C_ID
     const seg1Soft = sumarBloque(seg1.porISP).SoftBounce;
     const seg2Soft = sumarBloque(seg2.porISP).SoftBounce;
     const sgBCDef = () => ({ porBrand: {}, porCampaign: {} });
@@ -881,7 +885,7 @@ async function main() {
         { nombre: 'SEG (Sendgrid) IP 1', mapa: segBC1.porCampaign },
         { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porCampaign }
     ]);
-    console.log(`CSV Breakdown por Campaign ID guardado en: ${rutaBreakdownCampaign}`);
+    console.log(`CSV Breakdown por Campaign C_ID guardado en: ${rutaBreakdownCampaign}`);
 }
 
 main();
