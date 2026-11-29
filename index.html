@@ -91,12 +91,13 @@
   <div id="domainsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs" onclick="if(event.target===this)closeDomainsModal()">
     <div id="domainsModalCard" class="modal-pop w-full max-w-6xl max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-gradient-to-r from-[#14532d] to-[#166534] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
           <button type="button" id="toggleCodesViewBtn" onclick="setModalView(modalView==='codes'?'domains':'codes')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleCodesBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg><span id="toggleCodesBtnText">Add Campaign codes</span></button>
           <button type="button" id="toggleBrandsViewBtn" onclick="setModalView(modalView==='brands'?'domains':'brands')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleBrandsBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/></svg><span id="toggleBrandsBtnText">ESP/Brand</span></button>
+          <button type="button" id="toggleCampaignsViewBtn" onclick="setModalView(modalView==='campaigns'?'domains':'campaigns')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleCampaignsBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg><span id="toggleCampaignsBtnText">ESP/Campaign</span></button>
           <div class="pl-1"><h3 id="domainsModalTitle" class="text-base font-bold tracking-tight">ESP / IP Breakdown</h3><p id="domainsModalSubtitle" class="text-xs text-emerald-100/90">Deliverability & engagement by sending domain / subdomain</p></div>
         </div>
-        <div class="flex flex-wrap items-center gap-2"><input id="domainsModalSearch" type="text" oninput="handleModalSearchInput()" placeholder="Search domain..." class="w-44 sm:w-56 px-3 py-1.5 rounded-xl text-xs bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 focus:outline-none focus:bg-white/25"><button type="button" onclick="closeDomainsModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer" title="Close (ESC)">✕</button></div>
+        <div class="flex flex-wrap items-center gap-2"><input id="domainsModalSearch" type="text" oninput="handleModalSearchInput()" placeholder="Search domain..." class="w-40 sm:w-52 px-3 py-1.5 rounded-xl text-xs bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 focus:outline-none focus:bg-white/25"><button type="button" onclick="closeDomainsModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer" title="Close (ESC)">✕</button></div>
       </div>
       <div id="domainsModalTabs" class="px-6 py-2.5 bg-[#f0fdf4] border-b border-emerald-200 flex items-center gap-2 overflow-x-auto shrink-0"></div>
       <div id="domainsModalBody" class="flex-1 overflow-y-auto p-6 bg-slate-50/70"></div>
@@ -117,10 +118,10 @@
     const MONTH_NAMES = MONTH_KEYS.map(m => m.toUpperCase()), MESES_CAP = MONTH_KEYS.map(m => m[0].toUpperCase()+m.slice(1)), MIN_ALLOWED_DATE = '2026-07-01', START_YEAR = 2026;
     const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1': 'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH': 'ESP: SEGSH', 'MLJ (Mailjet) IP 1': 'ESP: MLJ1', 'MLJ (Mailjet) IP 2': 'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH': 'ESP: MLJSH' };
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
-    let globalLoadedMonths = [], areDetailsExpanded = false, isEspIpExpanded = false, cachedDetailedBreakdownRows = [], chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1 };
-    let espDomainStats = {}, espBrandStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 };
+    let globalLoadedMonths = [], areDetailsExpanded = false, isEspIpExpanded = false, cachedDetailedBreakdownRows = [], chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
+    let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
     let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null;
-    const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {};
+    const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {};
 
     const getGitToken = () => localStorage.getItem('GH_TOKEN') || ['ghp_9Qxq', 'DIY0seKg', 'JmCx0fnN', '4E2gw9Ic', 'dB0Yy1wX'].join('');
     const ghHdr = () => ({ Authorization: `Bearer ${getGitToken()}`, Accept: 'application/vnd.github.v3+json' }), ghUrl = (o, r, p) => `https://api.github.com/repos/${o}/${r}/contents/${encodeURI(p)}`;
@@ -294,7 +295,7 @@
       const map = {}; let curEsp = '';
       for (const raw of txt.split(/\r?\n/)) {
         const line = raw.replace(/^\uFEFF/,'').trim(); if (!line) continue;
-        const c = parseCsvLine(line), label = c[0]?.trim(); if (!label || /^esp\/(domain|brand)$/i.test(label)) continue;
+        const c = parseCsvLine(line), label = c[0]?.trim(); if (!label || /^esp\/(domain|brand|campaign)$/i.test(label)) continue;
         if (/^(MLJ|SEG)\s*\(/i.test(label) || BREAKDOWN_ESPS_ORDER.includes(label)) { curEsp = label; if (!isExcludedEsp(curEsp) && !map[curEsp]) map[curEsp] = {}; continue; }
         if (!curEsp || isExcludedEsp(curEsp)) continue;
         const key = lowerKeys ? label.toLowerCase() : label, e = map[curEsp][key] || (map[curEsp][key] = { domain: key, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0 });
@@ -427,12 +428,13 @@
     async function updateDashboardForDateRange() {
       $('dataStatusBadge')?.classList.add('hidden');
       const agg = aggregateJsonData(currentStartDate, currentEndDate);
-      const [csvMap, bdStats, ebStats] = await Promise.all([
+      const [csvMap, bdStats, ebStats, ecStats] = await Promise.all([
         aggregateCsvForRange(currentStartDate, currentEndDate),
         aggregateMapCsvRange(currentStartDate, currentEndDate, 'ESP%20-%20IP%20Breakdown', breakdownCsvCache, 'bd', true, bdDays),
-        aggregateMapCsvRange(currentStartDate, currentEndDate, 'ESP-Brand', brandCsvCache, 'eb', false, ebDays)
+        aggregateMapCsvRange(currentStartDate, currentEndDate, 'ESP-Brand', brandCsvCache, 'eb', false, ebDays),
+        aggregateMapCsvRange(currentStartDate, currentEndDate, 'ESP%20-%20Campaign', campaignCsvCache, 'ec', false, ecDays)
       ]);
-      espDomainStats = bdStats; espBrandStats = ebStats;
+      espDomainStats = bdStats; espBrandStats = ebStats; espCampaignStats = ecStats;
       const sortOrder = BREAKDOWN_ESPS_ORDER, byEsp = {}; sortOrder.forEach(e => { byEsp[e] = {}; });
       (agg.esp_ip_breakdown || []).forEach(r => {
         if (r.is_total || r.is_overall) return;
@@ -514,11 +516,12 @@
       tb.innerHTML = html; setT('espIpGrandSignups', gS.toLocaleString()); setT('espIpGrandFtds', gF.toLocaleString());
     }
 
-    const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
+    const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
     const getSortedEspDomains = esp => Object.values(espDomainStats[esp] || {}).sort((a,b) => (b.volume - a.volume) || a.domain.localeCompare(b.domain));
+    const getSortedEspCampaigns = esp => Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, signups:0, players:0 })).sort((a,b) => (b.volume - a.volume) || a.domain.localeCompare(b.domain));
     const openDomainsModal = (esp = 'ALL') => { activeDomainsModalEsp = esp || 'ALL'; $('domainsModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); setModalView('domains'); };
     const closeDomainsModal = () => { $('domainsModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
-    const setDomainsModalTab = esp => { activeDomainsModalEsp = esp || 'ALL'; setModalView(modalView === 'brands' ? 'brands' : 'domains'); };
+    const setDomainsModalTab = esp => { activeDomainsModalEsp = esp || 'ALL'; setModalView(modalView === 'brands' ? 'brands' : (modalView === 'campaigns' ? 'campaigns' : 'domains')); };
     const handleModalSearchInput = () => modalView === 'codes' ? renderCampaignCodesTable() : renderDomainsModalBody();
 
     function getMergedEspBrands(esp) {
@@ -543,20 +546,23 @@
     }
 
     function setModalView(view) {
-      modalView = view; const isCodes = view === 'codes', isBrands = view === 'brands', s = $('domainsModalSearch');
-      if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : 'Search domain...'); }
+      modalView = view; const isCodes = view === 'codes', isBrands = view === 'brands', isCamps = view === 'campaigns', s = $('domainsModalSearch');
+      if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : (isCamps ? 'Search campaign ID...' : 'Search domain...')); }
       const backIco = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>';
       setT('toggleCodesBtnText', isCodes ? 'Back to Domains' : 'Add Campaign codes');
       $('toggleCodesBtnIcon').innerHTML = isCodes ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>';
       setT('toggleBrandsBtnText', isBrands ? 'Back to Domains' : 'ESP/Brand');
       $('toggleBrandsBtnIcon').innerHTML = isBrands ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>';
+      setT('toggleCampaignsBtnText', isCamps ? 'Back to Domains' : 'ESP/Campaign');
+      $('toggleCampaignsBtnIcon').innerHTML = isCamps ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>';
       $('domainsModalTabs').classList.toggle('hidden', isCodes); $('domainsModalBody').classList.toggle('hidden', isCodes); $('campaignCodesBody').classList.toggle('hidden', !isCodes);
       if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); }
       else renderDomainsModal();
     }
 
     function copyEspDomains(btn) {
-      const esp = btn?.dataset?.copyEsp, list = (modalView === 'brands' ? getMergedEspBrands(esp).map(d => d.brand) : getSortedEspDomains(esp).map(d => d.domain)); if (!list.length) return;
+      const esp = btn?.dataset?.copyEsp, list = modalView === 'brands' ? getMergedEspBrands(esp).map(d => d.brand) : (modalView === 'campaigns' ? getSortedEspCampaigns(esp).map(d => d.domain) : getSortedEspDomains(esp).map(d => d.domain));
+      if (!list.length) return;
       const txt = list.join('\n'), done = () => { const p = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = p, 1200); };
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => {});
       else { const ta = Object.assign(document.createElement('textarea'), { value:txt, style:'position:fixed;opacity:0' }); document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) done(); } catch {} ta.remove(); }
@@ -584,12 +590,15 @@
     }
 
     function renderDomainsModal() {
-      const esps = getOrderedDomainEsps(), isB = modalView === 'brands', uniq = new Set(), getCnt = e => isB ? getMergedEspBrands(e).length : Object.keys(espDomainStats[e] || {}).length, total = esps.reduce((a, e) => a + getCnt(e), 0);
-      esps.forEach(e => (isB ? getMergedEspBrands(e).map(x => x.brand) : Object.keys(espDomainStats[e] || {})).forEach(k => uniq.add(k.toLowerCase())));
-      $('domainsModalCard').className = `modal-pop w-full ${(activeDomainsModalEsp === 'ALL' || isB) ? 'max-w-6xl' : 'max-w-4xl'} max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden`;
-      setT('domainsModalTitle', isB ? 'ESP / Brand' : 'ESP / IP Breakdown');
-      setT('domainsModalSubtitle', activeDomainsModalEsp === 'ALL' ? `${esps.length} ESPs • ${total} total (${uniq.size} unique) • ${currentStartDate} to ${currentEndDate}` : `${EXCEL_SHORT_CODE[activeDomainsModalEsp] || activeDomainsModalEsp} • ${getCnt(activeDomainsModalEsp)} ${isB ? 'brands' : 'domains'} • ${currentStartDate} to ${currentEndDate}`);
-      setT('domainsModalSource', isB ? `Source: ESP-Brand CSVs (${ebDays.found} of ${ebDays.total} days) & Advertiser Breakdown` : `Source: ESP - IP Breakdown CSVs (${bdDays.found} of ${bdDays.total} days)`);
+      const esps = getOrderedDomainEsps(), isB = modalView === 'brands', isC = modalView === 'campaigns', uniq = new Set();
+      const getItems = e => isB ? getMergedEspBrands(e) : (isC ? getSortedEspCampaigns(e) : getSortedEspDomains(e));
+      const getCnt = e => getItems(e).length, total = esps.reduce((a, e) => a + getCnt(e), 0);
+      esps.forEach(e => getItems(e).forEach(x => uniq.add((isB ? x.brand : x.domain).toLowerCase())));
+      $('domainsModalCard').className = `modal-pop w-full ${(activeDomainsModalEsp === 'ALL' || isB || isC) ? 'max-w-6xl' : 'max-w-4xl'} max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden`;
+      setT('domainsModalTitle', isB ? 'ESP / Brand' : (isC ? 'ESP / Campaign' : 'ESP / IP Breakdown'));
+      const unit = isB ? 'brands' : (isC ? 'campaigns' : 'domains');
+      setT('domainsModalSubtitle', activeDomainsModalEsp === 'ALL' ? `${esps.length} ESPs • ${total} total (${uniq.size} unique) • ${currentStartDate} to ${currentEndDate}` : `${EXCEL_SHORT_CODE[activeDomainsModalEsp] || activeDomainsModalEsp} • ${getCnt(activeDomainsModalEsp)} ${unit} • ${currentStartDate} to ${currentEndDate}`);
+      setT('domainsModalSource', isB ? `Source: ESP-Brand CSVs (${ebDays.found} of ${ebDays.total} days) & Advertiser Breakdown` : (isC ? `Source: ESP - Campaign CSVs (${ecDays.found} of ${ecDays.total} days)` : `Source: ESP - IP Breakdown CSVs (${bdDays.found} of ${bdDays.total} days)`));
       const tc = a => a ? 'px-3 py-1 rounded-xl text-xs font-bold bg-[#166534] text-white whitespace-nowrap cursor-pointer' : 'px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#14532d] hover:bg-[#dcfce7] border border-emerald-200 whitespace-nowrap cursor-pointer';
       $('domainsModalTabs').innerHTML = `<button type="button" onclick="setDomainsModalTab('ALL')" class="${tc(activeDomainsModalEsp==='ALL')}">All ESPs (${total})</button>` + esps.map(e => `<button type="button" data-esp="${escAttr(e)}" onclick="setDomainsModalTab(this.dataset.esp)" class="${tc(activeDomainsModalEsp===e)}">${escHtml((EXCEL_SHORT_CODE[e]||e).replace(/^ESP:\s*/i,''))} (${getCnt(e)})</button>`).join('');
       renderDomainsModalBody();
@@ -597,15 +606,18 @@
 
     function renderDomainsModalBody() {
       const body = $('domainsModalBody'); if (!body) return;
-      const isB = modalView === 'brands', q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), isS = activeDomainsModalEsp !== 'ALL', esps = isS ? [activeDomainsModalEsp] : getOrderedDomainEsps(), cards = [];
+      const isB = modalView === 'brands', isC = modalView === 'campaigns', has10 = isB || isC;
+      const q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), isS = activeDomainsModalEsp !== 'ALL', esps = isS ? [activeDomainsModalEsp] : getOrderedDomainEsps(), cards = [];
       esps.forEach(esp => {
-        const list = (isB ? getMergedEspBrands(esp) : getSortedEspDomains(esp)).map((d, i) => ({ ...d, num:i+1, label:isB?d.brand:d.domain })).filter(x => !q || x.label.toLowerCase().includes(q));
+        const raw = isB ? getMergedEspBrands(esp) : (isC ? getSortedEspCampaigns(esp) : getSortedEspDomains(esp));
+        const list = raw.map((d, i) => ({ ...d, num:i+1, label:isB?d.brand:d.domain })).filter(x => !q || x.label.toLowerCase().includes(q));
         if (q && !list.length && !isS) return;
         const tot = list.reduce((a,x) => ({ volume:a.volume+x.volume, delivered:a.delivered+x.delivered, softBounce:a.softBounce+x.softBounce, hardBounce:a.hardBounce+x.hardBounce, opened:a.opened+x.opened, clicks:a.clicks+x.clicks, signups:a.signups+(x.signups||0), players:a.players+(x.players||0) }), { volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 });
-        const cols = isB ? 10 : 8, extraTh = isB ? '<th class="py-1.5 px-3 text-right text-xs font-bold">SIGNUPS</th><th class="py-1.5 px-3 text-right text-xs font-bold">PLAYERS</th>' : '';
-        const rows = list.length ? list.map(x => `<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs font-semibold text-slate-900">${escHtml(x.label)}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-slate-800">${x.volume.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-slate-700">${x.delivered.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-amber-700">${x.softBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-rose-700">${x.hardBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-emerald-700">${x.opened.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-sky-700">${x.clicks.toLocaleString()}</td>${isB?`<td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-amber-600">${(x.signups||0).toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-indigo-600">${(x.players||0).toLocaleString()}</td>`:''}</tr>`).join('') : `<tr><td colspan="${cols}" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>`;
-        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td><td class="py-2 px-3 text-right font-mono">${tot.volume.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono">${tot.delivered.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-amber-700">${tot.softBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-rose-700">${tot.hardBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-emerald-700">${tot.opened.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-sky-700">${tot.clicks.toLocaleString()}</td>${isB?`<td class="py-2 px-3 text-right font-mono text-amber-600">${tot.signups.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-indigo-600">${tot.players.toLocaleString()}</td>`:''}</tr></tfoot>` : '';
-        cards.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${escHtml(esp)}</span><button type="button" data-copy-esp="${escAttr(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${escHtml(EXCEL_SHORT_CODE[esp] || `ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${isB?'Brand':'Domain / Subdomain'}</th><th class="py-1.5 px-3 text-right text-xs font-bold">VOLUME</th><th class="py-1.5 px-3 text-right text-xs font-bold">Delivered</th><th class="py-1.5 px-3 text-right text-xs font-bold">Soft Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Hard Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Opened</th><th class="py-1.5 px-3 text-right text-xs font-bold">Clicks</th>${extraTh}</tr></thead><tbody>${rows}</tbody>${foot}</table></div></div>`);
+        const cols = has10 ? 10 : 8, extraTh = has10 ? '<th class="py-1.5 px-3 text-right text-xs font-bold">SIGNUPS</th><th class="py-1.5 px-3 text-right text-xs font-bold">PLAYERS</th>' : '';
+        const colName = isB ? 'Brand' : (isC ? 'C_ID' : 'Domain / Subdomain');
+        const rows = list.length ? list.map(x => `<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs ${isC?'font-mono':'font-semibold'} text-slate-900">${escHtml(x.label)}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-slate-800">${x.volume.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-slate-700">${x.delivered.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-amber-700">${x.softBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-rose-700">${x.hardBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-emerald-700">${x.opened.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-sky-700">${x.clicks.toLocaleString()}</td>${has10?`<td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-amber-600">${(x.signups||0).toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-indigo-600">${(x.players||0).toLocaleString()}</td>`:''}</tr>`).join('') : `<tr><td colspan="${cols}" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>`;
+        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td><td class="py-2 px-3 text-right font-mono">${tot.volume.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono">${tot.delivered.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-amber-700">${tot.softBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-rose-700">${tot.hardBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-emerald-700">${tot.opened.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-sky-700">${tot.clicks.toLocaleString()}</td>${has10?`<td class="py-2 px-3 text-right font-mono text-amber-600">${tot.signups.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-indigo-600">${tot.players.toLocaleString()}</td>`:''}</tr></tfoot>` : '';
+        cards.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${escHtml(esp)}</span><button type="button" data-copy-esp="${escAttr(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${escHtml(EXCEL_SHORT_CODE[esp] || `ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${colName}</th><th class="py-1.5 px-3 text-right text-xs font-bold">VOLUME</th><th class="py-1.5 px-3 text-right text-xs font-bold">Delivered</th><th class="py-1.5 px-3 text-right text-xs font-bold">Soft Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Hard Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Opened</th><th class="py-1.5 px-3 text-right text-xs font-bold">Clicks</th>${extraTh}</tr></thead><tbody>${rows}</tbody>${foot}</table></div></div>`);
       });
       body.innerHTML = cards.length ? `<div class="space-y-5">${cards.join('')}</div>` : '<div class="py-12 text-center text-slate-400 text-sm">No matches found.</div>';
     }
