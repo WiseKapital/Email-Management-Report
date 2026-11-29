@@ -132,7 +132,7 @@ function resolverBrandPorTitulo(titulo, codeToBrand) {
 }
 
 // =======================================================
-// 1. MAILJET (ISP + Dominio/Subdominio + Brand por Campaña)
+// 1. MAILJET (ISP + Dominio + Brand + Campaign ID)
 // =======================================================
 async function fetchMailjetPage(url, headers, intentos = 3) {
     for (let i = 1; i <= intentos; i++) {
@@ -188,6 +188,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
     const porISP = nuevoMapaISPs();
     const porDominio = {};
     const porBrand = {};
+    const porCampaign = {};
 
     const senderMap = {};
     try {
@@ -250,6 +251,16 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         console.warn(`${nombreCuenta} aviso clickstatistics (${e.message}) -> usando Status del mensaje`);
     }
 
+    const sumarMetricas = (mapa, key, deliv, soft, hard, open, click) => {
+        if (!mapa[key]) mapa[key] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
+        const row = mapa[key];
+        if (deliv) row.Delivered += 1;
+        if (soft) row.SoftBounce += 1;
+        if (hard) row.HardBounce += 1;
+        if (open) row.Open += 1;
+        if (click) row.Click += 1;
+    };
+
     for (const msg of mensajes) {
         if (msg.ArrivedAt && !enAyer(msg.ArrivedAt)) continue;
         const campId = Number(msg.CampaignID || 0);
@@ -257,10 +268,11 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         if (campId === 0 || /\[test\]|\btest\b/i.test(subj)) continue;
 
         const idStr = String(msg.ID);
+        const campIdStr = String(msg.CampaignID);
         const st = String(msg.Status || '').toLowerCase();
         const isp = classifyISP(msg.ContactAlt);
         const domRemitente = (msg.SenderID != null && senderMap[String(msg.SenderID)]) || 'Unknown';
-        const brandName = campBrandMap[String(campId)] || 'Unknown';
+        const brandName = campBrandMap[campIdStr] || 'Unknown';
 
         const blocked = st === 'blocked';
         const soft = st.includes('soft') || (st === 'bounce' && !msg.StatePermanent);
@@ -280,24 +292,12 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         if (spam) r.Complaint += 1;
         if (unsub || blocked) r.UnsubBlocked += 1;
 
-        if (!porDominio[domRemitente]) porDominio[domRemitente] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-        const dRow = porDominio[domRemitente];
-        if (delivered) dRow.Delivered += 1;
-        if (soft) dRow.SoftBounce += 1;
-        if (hard) dRow.HardBounce += 1;
-        if (opened) dRow.Open += 1;
-        if (clicked) dRow.Click += 1;
-
-        if (!porBrand[brandName]) porBrand[brandName] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-        const bRow = porBrand[brandName];
-        if (delivered) bRow.Delivered += 1;
-        if (soft) bRow.SoftBounce += 1;
-        if (hard) bRow.HardBounce += 1;
-        if (opened) bRow.Open += 1;
-        if (clicked) bRow.Click += 1;
+        sumarMetricas(porDominio, domRemitente, delivered, soft, hard, opened, clicked);
+        sumarMetricas(porBrand, brandName, delivered, soft, hard, opened, clicked);
+        sumarMetricas(porCampaign, campIdStr, delivered, soft, hard, opened, clicked);
     }
 
-    return { porISP, porDominio, porBrand };
+    return { porISP, porDominio, porBrand, porCampaign };
 }
 
 // =======================================================
@@ -561,11 +561,32 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
 }
 
 // =======================================================
-// 2C. SENDGRID - BREAKDOWN POR BRAND (SINGLE SENDS STATS)
+// 2C. SENDGRID - BREAKDOWN POR BRAND Y POR CAMPAIGN ID
 // =======================================================
-async function procesarSendgridBrands(nombreCuenta, apiKey, fechaStr, codeToBrand = {}, softBounceTotal = 0) {
+function distribuirSoftBounce(mapa, softBounceTotal) {
+    const activeEntries = Object.entries(mapa || {});
+    if (softBounceTotal <= 0 || activeEntries.length === 0) return;
+    if (activeEntries.length === 1) {
+        activeEntries[0][1].SoftBounce += softBounceTotal;
+        return;
+    }
+    const totDeliv = activeEntries.reduce((a, [, v]) => a + (v.Delivered || 0), 0);
+    let rem = softBounceTotal;
+    activeEntries.forEach(([, v], idx) => {
+        if (idx === activeEntries.length - 1) {
+            v.SoftBounce += rem;
+        } else {
+            const part = totDeliv > 0 ? Math.round((v.Delivered / totDeliv) * softBounceTotal) : Math.floor(softBounceTotal / activeEntries.length);
+            v.SoftBounce += part;
+            rem -= part;
+        }
+    });
+}
+
+async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, codeToBrand = {}, softBounceTotal = 0) {
     const headers = { Authorization: `Bearer ${apiKey}` };
     const porBrand = {};
+    const porCampaign = {};
     const targetMs = Date.parse(`${fechaStr}T12:00:00Z`);
     const singlesends = [];
 
@@ -604,36 +625,27 @@ async function procesarSendgridBrands(nombreCuenta, apiKey, fechaStr, codeToBran
             }
             if (deliv + hard + opens + clicks > 0) {
                 const brand = resolverBrandPorTitulo(ss.name, codeToBrand);
+                const cid = String(ss.id);
                 if (!porBrand[brand]) porBrand[brand] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
                 porBrand[brand].Delivered += deliv;
                 porBrand[brand].HardBounce += hard;
                 porBrand[brand].Open += opens;
                 porBrand[brand].Click += clicks;
+
+                if (!porCampaign[cid]) porCampaign[cid] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
+                porCampaign[cid].Delivered += deliv;
+                porCampaign[cid].HardBounce += hard;
+                porCampaign[cid].Open += opens;
+                porCampaign[cid].Click += clicks;
             }
         } catch {}
     }
 
-    const activeEntries = Object.entries(porBrand);
-    if (softBounceTotal > 0 && activeEntries.length > 0) {
-        if (activeEntries.length === 1) {
-            activeEntries[0][1].SoftBounce += softBounceTotal;
-        } else {
-            const totDeliv = activeEntries.reduce((a, [, v]) => a + (v.Delivered || 0), 0);
-            let rem = softBounceTotal;
-            activeEntries.forEach(([, v], idx) => {
-                if (idx === activeEntries.length - 1) {
-                    v.SoftBounce += rem;
-                } else {
-                    const part = totDeliv > 0 ? Math.round((v.Delivered / totDeliv) * softBounceTotal) : Math.floor(softBounceTotal / activeEntries.length);
-                    v.SoftBounce += part;
-                    rem -= part;
-                }
-            });
-        }
-    }
+    distribuirSoftBounce(porBrand, softBounceTotal);
+    distribuirSoftBounce(porCampaign, softBounceTotal);
 
-    console.log(`${nombreCuenta} brands recuperadas por Single Sends: ${Object.keys(porBrand).length}`);
-    return porBrand;
+    console.log(`${nombreCuenta} Single Sends -> brands: ${Object.keys(porBrand).length} | campaign IDs: ${Object.keys(porCampaign).length}`);
+    return { porBrand, porCampaign };
 }
 
 // =======================================================
@@ -672,6 +684,7 @@ async function obtenerEstadosCloudflare(urlBase, fechaStr) {
 //    A) {año}/maildata/maildata_{mes}/{dia}.csv
 //    B) {año}/ESP - IP Breakdown/{Mes}/{dia}.csv
 //    C) {año}/ESP-Brand/{Mes}/{dia_2_digitos}.csv
+//    D) {año}/ESP - Campaign/{Mes}/{dia_2_digitos}.csv
 // =======================================================
 const pct = (n, d) => (d > 0 ? ((n / d) * 100).toFixed(2) + '%' : '0.00%');
 
@@ -757,15 +770,16 @@ async function main() {
     const gd = await obtenerEstadosCloudflare(webhookUrl, fechaStr)
         .catch(e => { console.error('Cloudflare D1:', e.message); return {}; });
 
+    const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {} });
     const mlj1Res = (process.env.MJ_KEY_1 && process.env.MJ_SECRET_1)
-        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} }; })
-        : { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} };
+        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return mljDef(); })
+        : mljDef();
     const mlj2Res = (process.env.MJ_KEY_2 && process.env.MJ_SECRET_2)
-        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand).catch(e => { console.error('MLJ2:', e.message); return { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} }; })
-        : { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} };
+        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand).catch(e => { console.error('MLJ2:', e.message); return mljDef(); })
+        : mljDef();
     const mlj3Res = (process.env.MJ_KEY_3 && process.env.MJ_SECRET_3)
-        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand).catch(e => { console.error('MLJ_SH:', e.message); return { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} }; })
-        : { porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {} };
+        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand).catch(e => { console.error('MLJ_SH:', e.message); return mljDef(); })
+        : mljDef();
 
     const seg1 = process.env.SG_KEY_1
         ? await procesarSendgrid(process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; })
@@ -819,11 +833,12 @@ async function main() {
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
     console.log(`CSV de AYER guardado en: ${rutaArchivo}`);
 
-    // B) CSVs Breakdown por Dominio y por Brand (en paralelo para SendGrid)
+    // B) CSVs Breakdown por Dominio, Brand y Campaign ID
     const seg1Soft = sumarBloque(seg1.porISP).SoftBounce;
     const seg2Soft = sumarBloque(seg2.porISP).SoftBounce;
+    const sgBCDef = () => ({ porBrand: {}, porCampaign: {} });
 
-    const [segDom1, segDom2, segBrand1, segBrand2] = await Promise.all([
+    const [segDom1, segDom2, segBC1, segBC2] = await Promise.all([
         process.env.SG_KEY_1
             ? procesarSendgridDominios('SEG1', process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1 Dominios:', e.message); return {}; })
             : Promise.resolve({}),
@@ -831,11 +846,11 @@ async function main() {
             ? procesarSendgridDominios('SEG2', process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2 Dominios:', e.message); return {}; })
             : Promise.resolve({}),
         process.env.SG_KEY_1
-            ? procesarSendgridBrands('SEG1', process.env.SG_KEY_1, fechaStr, codeToBrand, seg1Soft).catch(e => { console.error('SEG1 Brands:', e.message); return {}; })
-            : Promise.resolve({}),
+            ? procesarSendgridBrandsYCampaigns('SEG1', process.env.SG_KEY_1, fechaStr, codeToBrand, seg1Soft).catch(e => { console.error('SEG1 Brands/Camps:', e.message); return sgBCDef(); })
+            : Promise.resolve(sgBCDef()),
         process.env.SG_KEY_2
-            ? procesarSendgridBrands('SEG2', process.env.SG_KEY_2, fechaStr, codeToBrand, seg2Soft).catch(e => { console.error('SEG2 Brands:', e.message); return {}; })
-            : Promise.resolve({})
+            ? procesarSendgridBrandsYCampaigns('SEG2', process.env.SG_KEY_2, fechaStr, codeToBrand, seg2Soft).catch(e => { console.error('SEG2 Brands/Camps:', e.message); return sgBCDef(); })
+            : Promise.resolve(sgBCDef())
     ]);
 
     const rutaBreakdownDom = path.join(String(anioNum), 'ESP - IP Breakdown', MESES_CARPETA_CAP[mesNum - 1], `${diaNum}.csv`);
@@ -853,10 +868,20 @@ async function main() {
         { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porBrand },
         { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porBrand },
         { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porBrand },
-        { nombre: 'SEG (Sendgrid) IP 1', mapa: segBrand1 },
-        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBrand2 }
+        { nombre: 'SEG (Sendgrid) IP 1', mapa: segBC1.porBrand },
+        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porBrand }
     ]);
     console.log(`CSV Breakdown por Brand guardado en: ${rutaBreakdownBrand}`);
+
+    const rutaBreakdownCampaign = path.join(String(anioNum), 'ESP - Campaign', MESES_CARPETA_CAP[mesNum - 1], `${dia2}.csv`);
+    guardarBreakdownCSV(rutaBreakdownCampaign, 'ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks', [
+        { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porCampaign },
+        { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porCampaign },
+        { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porCampaign },
+        { nombre: 'SEG (Sendgrid) IP 1', mapa: segBC1.porCampaign },
+        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porCampaign }
+    ]);
+    console.log(`CSV Breakdown por Campaign ID guardado en: ${rutaBreakdownCampaign}`);
 }
 
 main();
