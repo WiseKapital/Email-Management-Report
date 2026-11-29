@@ -131,8 +131,19 @@ function resolverBrandPorTitulo(titulo, codeToBrand) {
     return exactCode || clean || 'Unknown';
 }
 
+function formatCampDomains(domMap) {
+    const entries = Object.entries(domMap || {}).filter(([d]) => d && d !== 'Unknown');
+    if (!entries.length) return '';
+    if (entries.length === 1) return entries[0][0];
+    return entries
+        .map(([d, w]) => [d, (w.clicks || 0) > 0 ? w.clicks : (w.deliv || 1)])
+        .sort((a, b) => b[1] - a[1])
+        .map(([d, v]) => `${d}:${v}`)
+        .join('|');
+}
+
 // =======================================================
-// 1. MAILJET (ISP + Dominio + Brand + Campaign C_ID)
+// 1. MAILJET (ISP + Dominio + Brand + Campaign C_ID + Dominio/Campaña)
 // =======================================================
 async function fetchMailjetPage(url, headers, intentos = 3) {
     for (let i = 1; i <= intentos; i++) {
@@ -189,6 +200,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
     const porDominio = {};
     const porBrand = {};
     const porCampaign = {};
+    const campDomainWeights = {};
 
     const senderMap = {};
     try {
@@ -299,9 +311,21 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         sumarMetricas(porDominio, domRemitente, delivered, soft, hard, opened, clicked);
         sumarMetricas(porBrand, brandName, delivered, soft, hard, opened, clicked);
         sumarMetricas(porCampaign, campTitle, delivered, soft, hard, opened, clicked);
+
+        if (domRemitente && domRemitente !== 'Unknown') {
+            if (!campDomainWeights[campTitle]) campDomainWeights[campTitle] = {};
+            const dw = campDomainWeights[campTitle][domRemitente] || (campDomainWeights[campTitle][domRemitente] = { deliv: 0, clicks: 0 });
+            if (delivered) dw.deliv += 1;
+            if (clicked) dw.clicks += 1;
+        }
     }
 
-    return { porISP, porDominio, porBrand, porCampaign };
+    const porCampaignDom = {};
+    for (const [ct, dm] of Object.entries(campDomainWeights)) {
+        porCampaignDom[ct] = formatCampDomains(dm);
+    }
+
+    return { porISP, porDominio, porBrand, porCampaign, porCampaignDom };
 }
 
 // =======================================================
@@ -565,7 +589,7 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
 }
 
 // =======================================================
-// 2C. SENDGRID - BREAKDOWN POR BRAND Y POR CAMPAIGN C_ID
+// 2C. SENDGRID - BREAKDOWN POR BRAND, CAMPAIGN C_ID Y DOMINIO
 // =======================================================
 function distribuirSoftBounce(mapa, softBounceTotal) {
     const activeEntries = Object.entries(mapa || {});
@@ -591,9 +615,34 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
     const headers = { Authorization: `Bearer ${apiKey}` };
     const porBrand = {};
     const porCampaign = {};
+    const porCampaignDom = {};
     const targetMs = Date.parse(`${fechaStr}T12:00:00Z`);
-    const singlesends = [];
 
+    // Mapa sender_id -> dominio desde Marketing Senders y Verified Senders
+    const senderIdToDom = {};
+    try {
+        const [rMs, rVs] = await Promise.all([
+            fetch('https://api.sendgrid.com/v3/marketing/senders', { headers, signal: AbortSignal.timeout(15000) }).catch(() => null),
+            fetch('https://api.sendgrid.com/v3/verified_senders?limit=500', { headers, signal: AbortSignal.timeout(15000) }).catch(() => null)
+        ]);
+        if (rMs && rMs.ok) {
+            const ms = await rMs.json().catch(() => []);
+            for (const s of (Array.isArray(ms) ? ms : (ms.results || []))) {
+                const em = s.from?.email || s.from_email;
+                if (s.id != null && em) senderIdToDom[String(s.id)] = extraerDominioEmail(em);
+            }
+        }
+        if (rVs && rVs.ok) {
+            const vs = await rVs.json().catch(() => ({}));
+            for (const s of (vs.results || [])) {
+                if (s.id != null && s.from_email && !senderIdToDom[String(s.id)]) {
+                    senderIdToDom[String(s.id)] = extraerDominioEmail(s.from_email);
+                }
+            }
+        }
+    } catch {}
+
+    const singlesends = [];
     let nextUrl = 'https://api.sendgrid.com/v3/marketing/singlesends?page_size=100';
     for (let page = 0; page < 5 && nextUrl; page++) {
         const res = await fetch(nextUrl, { headers, signal: AbortSignal.timeout(15000) });
@@ -641,6 +690,28 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
                 porCampaign[cid].HardBounce += hard;
                 porCampaign[cid].Open += opens;
                 porCampaign[cid].Click += clicks;
+
+                // Resolver Domain / Subdomain del Single Send via email_config.sender_id
+                let sid = ss.email_config?.sender_id;
+                if (sid == null) {
+                    const det = await fetch(`https://api.sendgrid.com/v3/marketing/singlesends/${ss.id}`, { headers, signal: AbortSignal.timeout(12000) }).catch(() => null);
+                    if (det && det.ok) {
+                        const dj = await det.json().catch(() => ({}));
+                        sid = dj.email_config?.sender_id;
+                    }
+                }
+                if (sid != null) {
+                    let dom = senderIdToDom[String(sid)];
+                    if (!dom) {
+                        const sDet = await fetch(`https://api.sendgrid.com/v3/marketing/senders/${sid}`, { headers, signal: AbortSignal.timeout(12000) }).catch(() => null);
+                        if (sDet && sDet.ok) {
+                            const sj = await sDet.json().catch(() => ({}));
+                            const em = sj.from?.email || sj.from_email;
+                            if (em) dom = senderIdToDom[String(sid)] = extraerDominioEmail(em);
+                        }
+                    }
+                    if (dom && dom !== 'Unknown') porCampaignDom[cid] = dom;
+                }
             }
         } catch {}
     }
@@ -649,7 +720,7 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
     distribuirSoftBounce(porCampaign, softBounceTotal);
 
     console.log(`${nombreCuenta} Single Sends -> brands: ${Object.keys(porBrand).length} | campaign C_IDs: ${Object.keys(porCampaign).length}`);
-    return { porBrand, porCampaign };
+    return { porBrand, porCampaign, porCampaignDom };
 }
 
 // =======================================================
@@ -729,31 +800,26 @@ function sumarBloqueMapa(porClave) {
     return tot;
 }
 
-function filaBreakdownCSV(nombre, m) {
+function filaBreakdownCSV(nombre, m, extra = null) {
     const vol = (m.Delivered || 0) + (m.SoftBounce || 0) + (m.HardBounce || 0);
-    return [
-        nombre,
-        vol,
-        m.Delivered || 0,
-        m.SoftBounce || 0,
-        m.HardBounce || 0,
-        m.Open || 0,
-        m.Click || 0
-    ].map(csvCell).join(',');
+    const cols = [nombre, vol, m.Delivered || 0, m.SoftBounce || 0, m.HardBounce || 0, m.Open || 0, m.Click || 0];
+    if (extra !== null) cols.push(extra);
+    return cols.map(csvCell).join(',');
 }
 
-function guardarBreakdownCSV(rutaArchivo, header, bloques) {
+function guardarBreakdownCSV(rutaArchivo, header, bloques, withDomainCol = false) {
     const lineas = [header];
     for (const blk of bloques) {
         const tot = sumarBloqueMapa(blk.mapa);
-        lineas.push(filaBreakdownCSV(blk.nombre, tot));
+        lineas.push(filaBreakdownCSV(blk.nombre, tot, withDomainCol ? '' : null));
         const entries = Object.entries(blk.mapa || {}).sort((a, b) => {
             const va = (a[1].Delivered || 0) + (a[1].SoftBounce || 0) + (a[1].HardBounce || 0);
             const vb = (b[1].Delivered || 0) + (b[1].SoftBounce || 0) + (b[1].HardBounce || 0);
             return vb - va || a[0].localeCompare(b[0]);
         });
         for (const [clave, metrics] of entries) {
-            lineas.push(filaBreakdownCSV(clave, metrics));
+            const domExtra = withDomainCol ? ((blk.doms && blk.doms[clave]) || '') : null;
+            lineas.push(filaBreakdownCSV(clave, metrics, domExtra));
         }
     }
     fs.mkdirSync(path.dirname(rutaArchivo), { recursive: true });
@@ -774,7 +840,7 @@ async function main() {
     const gd = await obtenerEstadosCloudflare(webhookUrl, fechaStr)
         .catch(e => { console.error('Cloudflare D1:', e.message); return {}; });
 
-    const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {} });
+    const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {}, porCampaignDom: {} });
     const mlj1Res = (process.env.MJ_KEY_1 && process.env.MJ_SECRET_1)
         ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return mljDef(); })
         : mljDef();
@@ -837,10 +903,10 @@ async function main() {
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
     console.log(`CSV de AYER guardado en: ${rutaArchivo}`);
 
-    // B) CSVs Breakdown por Dominio, Brand y Campaign C_ID
+    // B) CSVs Breakdown por Dominio, Brand y Campaign C_ID (con su Dominio)
     const seg1Soft = sumarBloque(seg1.porISP).SoftBounce;
     const seg2Soft = sumarBloque(seg2.porISP).SoftBounce;
-    const sgBCDef = () => ({ porBrand: {}, porCampaign: {} });
+    const sgBCDef = () => ({ porBrand: {}, porCampaign: {}, porCampaignDom: {} });
 
     const [segDom1, segDom2, segBC1, segBC2] = await Promise.all([
         process.env.SG_KEY_1
@@ -878,14 +944,14 @@ async function main() {
     console.log(`CSV Breakdown por Brand guardado en: ${rutaBreakdownBrand}`);
 
     const rutaBreakdownCampaign = path.join(String(anioNum), 'ESP - Campaign', MESES_CARPETA_CAP[mesNum - 1], `${dia2}.csv`);
-    guardarBreakdownCSV(rutaBreakdownCampaign, 'ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks', [
-        { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porCampaign },
-        { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porCampaign },
-        { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porCampaign },
-        { nombre: 'SEG (Sendgrid) IP 1', mapa: segBC1.porCampaign },
-        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porCampaign }
-    ]);
-    console.log(`CSV Breakdown por Campaign C_ID guardado en: ${rutaBreakdownCampaign}`);
+    guardarBreakdownCSV(rutaBreakdownCampaign, 'ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain', [
+        { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porCampaign, doms: mlj1Res.porCampaignDom },
+        { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porCampaign, doms: mlj2Res.porCampaignDom },
+        { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porCampaign, doms: mlj3Res.porCampaignDom },
+        { nombre: 'SEG (Sendgrid) IP 1', mapa: segBC1.porCampaign, doms: segBC1.porCampaignDom },
+        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porCampaign, doms: segBC2.porCampaignDom }
+    ], true);
+    console.log(`CSV Breakdown por Campaign C_ID + Domain guardado en: ${rutaBreakdownCampaign}`);
 }
 
 main();
