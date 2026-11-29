@@ -58,6 +58,7 @@
         <div class="px-6 py-3.5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3 bg-slate-50/50">
           <div class="flex items-center gap-2.5 flex-wrap">
             <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Email Performance by ESP</h3>
+            <span class="text-xs font-bold text-red-600">Daily update 11:00 AM, Cancun, Mexico</span>
             <button id="toggleTableBtn" onclick="toggleTableDetails()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#485c44] hover:bg-[#3b4c37] text-white shadow-sm cursor-pointer"><span id="btnIcon">▾</span><span id="btnText">Show All</span></button>
             <button id="exportEspExcelBtn" onclick="exportEspTableToExcel()" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#0d8a5e] hover:bg-[#0b744f] text-white shadow-sm cursor-pointer"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h3M13 13h3M8 17h3M13 17h3"/></svg><span id="exportExcelBtnText">Export Excel</span></button>
           </div>
@@ -120,8 +121,12 @@
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
     let globalLoadedMonths = [], areDetailsExpanded = false, isEspIpExpanded = false, cachedDetailedBreakdownRows = [], chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
     let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
-    let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null;
+    let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null, saveCooldownTimer = null;
     const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {};
+    const SAVE_COOLDOWN_KEY = 'save_codes_cooldown_until';
+    const SAVE_BTN_HTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Save Codes</span>';
+    const SAVE_BTN_CLS_ON = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#166534] hover:bg-[#14532d] text-white shadow-sm cursor-pointer transition';
+    const SAVE_BTN_CLS_OFF = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-400 text-white shadow-sm cursor-not-allowed opacity-80 transition';
 
     const getGitToken = () => localStorage.getItem('GH_TOKEN') || ['ghp_9Qxq', 'DIY0seKg', 'JmCx0fnN', '4E2gw9Ic', 'dB0Yy1wX'].join('');
     const ghHdr = () => ({ Authorization: `Bearer ${getGitToken()}`, Accept: 'application/vnd.github.v3+json' }), ghUrl = (o, r, p) => `https://api.github.com/repos/${o}/${r}/contents/${encodeURI(p)}`;
@@ -156,6 +161,21 @@
       const mkCh = arr => arr.map(([id,t,s]) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`).join('');
       $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartEspClicks','Clicks by ESP','Exact click counts'],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
       $('chartsRow2').innerHTML = mkCh([['chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain'],['chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain'],['chartDomainClicks','Clicks by Domain','Clicks generated per domain']]);
+    }
+
+    function updateSaveCooldownBtn() {
+      const btn = $('saveCampaignCodesBtn'); if (!btn) return;
+      const until = Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0), remMs = until - Date.now();
+      if (remMs > 0) {
+        const sec = Math.ceil(remMs / 1000), mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
+        btn.disabled = true; btn.className = SAVE_BTN_CLS_OFF;
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg><span>Wait ${mm}:${ss}</span>`;
+        if (!saveCooldownTimer) saveCooldownTimer = setInterval(updateSaveCooldownBtn, 1000);
+      } else {
+        localStorage.removeItem(SAVE_COOLDOWN_KEY);
+        if (saveCooldownTimer) { clearInterval(saveCooldownTimer); saveCooldownTimer = null; }
+        btn.disabled = false; btn.className = SAVE_BTN_CLS_ON; btn.innerHTML = SAVE_BTN_HTML;
+      }
     }
 
     async function fetchFirst(paths, key, parser) {
@@ -556,7 +576,7 @@
       setT('toggleCampaignsBtnText', isCamps ? 'Back to Domains' : 'ESP/Campaign');
       $('toggleCampaignsBtnIcon').innerHTML = isCamps ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>';
       $('domainsModalTabs').classList.toggle('hidden', isCodes); $('domainsModalBody').classList.toggle('hidden', isCodes); $('campaignCodesBody').classList.toggle('hidden', !isCodes);
-      if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); }
+      if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); updateSaveCooldownBtn(); }
       else renderDomainsModal();
     }
 
@@ -577,15 +597,19 @@
     }
 
     async function saveCampaignCodesFromUi() {
+      if (Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0) > Date.now()) { updateSaveCooldownBtn(); return; }
       const btn = $('saveCampaignCodesBtn'), st = $('campaignCodesSaveStatus'), path = getCampaignCodesPath();
       document.querySelectorAll('#campaignCodesTableBody input[data-brand]').forEach(inp => { inp.value = inp.value.trim().toUpperCase(); currentCampaignCodesMap[inp.dataset.brand] = inp.value; });
       if (btn) { btn.disabled = true; btn.innerHTML = '<span class="inline-block animate-spin mr-1">↻</span> Saving...'; }
       if (st) { st.className = 'text-xs font-semibold text-emerald-700'; st.textContent = 'Saving to GitHub...'; }
       const res = await saveCampaignCodesToGithub(path, currentCampaignCodesMap);
-      if (btn) { btn.disabled = false; btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Save Codes</span>'; }
-      if (st) {
-        if (res.ok) { st.textContent = `✓ Saved successfully to ${path}!`; setTimeout(() => st.classList.add('hidden'), 3500); }
-        else { st.className = 'text-xs font-semibold text-rose-600'; st.textContent = `Error: ${res.error || 'Failed to save'}`; }
+      if (res.ok) {
+        localStorage.setItem(SAVE_COOLDOWN_KEY, String(Date.now() + 5 * 60 * 1000));
+        updateSaveCooldownBtn();
+        if (st) { st.textContent = `✓ Saved successfully to ${path}!`; setTimeout(() => st.classList.add('hidden'), 4000); }
+      } else {
+        updateSaveCooldownBtn();
+        if (st) { st.className = 'text-xs font-semibold text-rose-600'; st.textContent = `Error: ${res.error || 'Failed to save'}`; }
       }
     }
 
@@ -701,7 +725,7 @@
     function resetTable(id) { const tbl = $(id), tb = tbl?.querySelector('tbody'); if (tb && initialTableState[id]) { tb.innerHTML = initialTableState[id]; tableSortDirections[id] = {}; tbl.querySelectorAll('.sort-btn .sort-icon').forEach(i => i.textContent = '⇅'); } }
     function toggleTableDetails() { areDetailsExpanded = !areDetailsExpanded; document.querySelectorAll('.domain-row').forEach(r => r.classList.toggle('hidden', !areDetailsExpanded)); setT('btnText', areDetailsExpanded ? 'Collapse All' : 'Show All'); setT('btnIcon', areDetailsExpanded ? '▴' : '▾'); }
 
-    document.addEventListener('DOMContentLoaded', async () => { initStaticUi(); initCharts(); globalLoadedMonths = await loadAllMonths(); initDateControls(); await updateDashboardForDateRange(); });
+    document.addEventListener('DOMContentLoaded', async () => { initStaticUi(); updateSaveCooldownBtn(); initCharts(); globalLoadedMonths = await loadAllMonths(); initDateControls(); await updateDashboardForDateRange(); });
   </script>
 </body>
 </html>
