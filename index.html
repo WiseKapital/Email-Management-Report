@@ -1,26 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
   <title>Performance Dashboard - Email & Advertisers</title>
   <script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body{font-family:'Inter',sans-serif}.theme-header-aff{background-color:#1e293b}
-    .excel-table{border-collapse:collapse!important;border:1.5px solid #64748b!important;width:100%}
-    .excel-table th,.excel-table td{border:1px solid #94a3b8!important}
-    .excel-table thead th{border:1px solid #1e3a8a!important;border-bottom:2px solid #0f172a!important}
-    .excel-table thead tr.sort-row th{border:none!important;background:#fff!important;padding:8px!important}
-    .esp-table{border-collapse:collapse;width:100%}.esp-table th{background:#485c44;color:#fff;font-weight:700;letter-spacing:.05em;border-bottom:2px solid #3b4c37}
-    .esp-table tbody tr.esp-summary-row{background:#f8faf8;border-bottom:1.5px solid #cbd5e1;font-weight:600}.esp-table tbody tr.esp-summary-row:hover{background:#eef2ee}
-    .esp-table tbody tr.domain-row{border-bottom:1px solid #f1f5f9;background:#fff}.esp-table tbody tr.domain-row:hover{background:#f8fafc}
-    .esp-table tfoot{border-top:2.5px solid #485c44;background:#fff}
-    .domains-excel-table{border-collapse:collapse!important;border:2px solid #166534!important;width:100%;background:#fff}
-    .domains-excel-table th,.domains-excel-table td{border:1px solid #9cc7ab!important}
-    .domains-excel-table tr.dom-esp-title th{background:#166534;color:#fff;border-bottom:1.5px solid #14532d!important}
-    .domains-excel-table tr.dom-col-header th{background:#dcfce7;color:#14532d;border-bottom:1.5px solid #16a34a!important}
-    .domains-excel-table tbody tr:hover td{background:#f0fdf4}
+    body{font-family:'Inter',sans-serif}.theme-header-aff{background:#1e293b}
+    .excel-table{border-collapse:collapse!important;border:1.5px solid #64748b!important;width:100%}.excel-table th,.excel-table td{border:1px solid #94a3b8!important}.excel-table thead th{border:1px solid #1e3a8a!important;border-bottom:2px solid #0f172a!important}.excel-table thead tr.sort-row th{border:none!important;background:#fff!important;padding:8px!important}
+    .esp-table{border-collapse:collapse;width:100%}.esp-table th{background:#485c44;color:#fff;font-weight:700;letter-spacing:.05em;border-bottom:2px solid #3b4c37}.esp-table tbody tr.esp-summary-row{background:#f8faf8;border-bottom:1.5px solid #cbd5e1;font-weight:600}.esp-table tbody tr.esp-summary-row:hover{background:#eef2ee}.esp-table tbody tr.domain-row{border-bottom:1px solid #f1f5f9;background:#fff}.esp-table tbody tr.domain-row:hover{background:#f8fafc}.esp-table tfoot{border-top:2.5px solid #485c44;background:#fff}
+    .domains-excel-table{border-collapse:collapse!important;border:2px solid #166534!important;width:100%;background:#fff}.domains-excel-table th,.domains-excel-table td{border:1px solid #9cc7ab!important}.domains-excel-table tr.dom-esp-title th{background:#166534;color:#fff;border-bottom:1.5px solid #14532d!important}.domains-excel-table tr.dom-col-header th{background:#dcfce7;color:#14532d;border-bottom:1.5px solid #16a34a!important}.domains-excel-table tbody tr:hover td{background:#f0fdf4}
     @keyframes modalPop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}.modal-pop{animation:modalPop .18s ease-out forwards}
   </style>
 </head>
@@ -42,16 +32,10 @@
       <span id="dataStatusBadge" class="hidden inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200"></span>
     </header>
 
-    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <h2 class="text-base font-bold text-slate-900 mb-4 tracking-tight">Team Performance</h2>
-      <div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr class="h-10"><th class="w-24 text-left font-bold text-slate-900 uppercase px-3">TEAM</th><th colspan="5" class="bg-[#2563eb] text-white font-bold uppercase">KPIS</th><th colspan="5" class="bg-[#059669] text-white font-bold uppercase">SELECTED PERIOD</th><th colspan="6" class="bg-[#c25e00] text-white font-bold uppercase">RR - RUN-RATE PROJECTION</th></tr><tr id="teamSubHead" class="border-b border-slate-200 text-[11px] font-bold text-slate-400 uppercase h-8 bg-white"></tr></thead><tbody class="text-xs font-bold text-slate-800 divide-y divide-slate-100"><tr id="teamPerfRow" class="h-14 hover:bg-slate-50/70"></tr></tbody></table></div>
-    </section>
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-hidden"><h2 class="text-base font-bold text-slate-900 mb-4 tracking-tight">Team Performance</h2><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr class="h-10"><th class="w-24 text-left font-bold text-slate-900 uppercase px-3">TEAM</th><th colspan="5" class="bg-[#2563eb] text-white font-bold uppercase">KPIS</th><th colspan="5" class="bg-[#059669] text-white font-bold uppercase">SELECTED PERIOD</th><th colspan="6" class="bg-[#c25e00] text-white font-bold uppercase">RR - RUN-RATE PROJECTION</th></tr><tr id="teamSubHead" class="border-b border-slate-200 text-[11px] font-bold text-slate-400 uppercase h-8 bg-white"></tr></thead><tbody class="text-xs font-bold text-slate-800 divide-y divide-slate-100"><tr id="teamPerfRow" class="h-14 hover:bg-slate-50/70"></tr></tbody></table></div></section>
 
     <div class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-2 gap-2">
-        <div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded bg-blue-800 text-white text-xs font-bold uppercase">Section 1</span><h2 class="text-lg font-bold text-slate-800">ESP Deliverability & Engagement</h2></div>
-        <span id="dateRangeNotice" class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">Filtered Period</span>
-      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-2 gap-2"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded bg-blue-800 text-white text-xs font-bold uppercase">Section 1</span><h2 class="text-lg font-bold text-slate-800">ESP Deliverability & Engagement</h2></div><span id="dateRangeNotice" class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">Filtered Period</span></div>
       <section id="kpiCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 xl:grid-cols-10 gap-3 text-xs"></section>
 
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -68,16 +52,11 @@
       </section>
 
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-6 py-3.5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-          <div><div class="flex items-center gap-3"><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">ESP / IP Breakdown</h3><button id="toggleEspIpBtn" onclick="toggleEspIpBreakdownDetails()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#1e293b] hover:bg-slate-700 text-white shadow-sm cursor-pointer"><span id="espIpBtnIcon">▾</span><span id="espIpBtnText">Show All</span></button></div><p class="text-xs text-slate-500 mt-0.5">Sign Ups & FTDs distribution by ESP / IP, Advertisers and Brands</p></div>
-        </div>
+        <div class="px-6 py-3.5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50"><div><div class="flex items-center gap-3"><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">ESP / IP Breakdown</h3><button id="toggleEspIpBtn" onclick="toggleEspIpBreakdownDetails()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#1e293b] hover:bg-slate-700 text-white shadow-sm cursor-pointer"><span id="espIpBtnIcon">▾</span><span id="espIpBtnText">Show All</span></button></div><p class="text-xs text-slate-500 mt-0.5">Sign Ups & FTDs distribution by ESP / IP, Advertisers and Brands</p></div></div>
         <div class="overflow-x-auto"><table id="espIpBreakdownTable" class="w-full text-sm excel-table"><thead><tr class="theme-header-aff text-white text-xs uppercase font-semibold"><th class="py-2.5 px-4 text-left">ESP / IP</th><th class="py-2.5 px-4 text-left">Advertisers</th><th class="py-2.5 px-4 text-left">Brands</th><th class="py-2.5 px-4 text-right">Sign Ups</th><th class="py-2.5 px-4 text-right">FTDs</th></tr></thead><tbody id="espIpBreakdownTableBody" class="text-slate-700"></tbody><tfoot class="border-t-2 border-slate-900 bg-slate-50 font-bold text-slate-900"><tr><td colspan="3" class="py-2.5 px-4 text-left uppercase">Overall Grand Total</td><td id="espIpGrandSignups" class="py-2.5 px-4 text-right font-mono text-amber-600">0</td><td id="espIpGrandFtds" class="py-2.5 px-4 text-right font-mono text-indigo-600">0</td></tr></tfoot></table></div>
       </section>
 
-      <div class="space-y-6">
-        <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">1. ESP Deliverability & Engagement Charts</h3><div id="chartsRow1" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-        <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider pt-2">2. Mailbox Domain Deliverability Charts</h3><div id="chartsRow2" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
+      <div class="space-y-6"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">1. ESP Deliverability & Engagement Charts</h3><div id="chartsRow1" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider pt-2">2. Mailbox Domain Deliverability Charts</h3><div id="chartsRow2" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div></div>
     </div>
 
     <div class="space-y-6 pt-4">
@@ -92,12 +71,7 @@
   <div id="domainsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs" onclick="if(event.target===this)closeDomainsModal()">
     <div id="domainsModalCard" class="modal-pop w-full max-w-6xl max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-gradient-to-r from-[#14532d] to-[#166534] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="toggleCodesViewBtn" onclick="setModalView(modalView==='codes'?'domains':'codes')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleCodesBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg><span id="toggleCodesBtnText">Add Campaign codes</span></button>
-          <button type="button" id="toggleBrandsViewBtn" onclick="setModalView(modalView==='brands'?'domains':'brands')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleBrandsBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/></svg><span id="toggleBrandsBtnText">ESP/Brand</span></button>
-          <button type="button" id="toggleCampaignsViewBtn" onclick="setModalView(modalView==='campaigns'?'domains':'campaigns')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><svg id="toggleCampaignsBtnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg><span id="toggleCampaignsBtnText">ESP/Campaign</span></button>
-          <div class="pl-1"><h3 id="domainsModalTitle" class="text-base font-bold tracking-tight">ESP / IP Breakdown</h3><p id="domainsModalSubtitle" class="text-xs text-emerald-100/90">Deliverability & engagement by sending domain / subdomain</p></div>
-        </div>
+        <div class="flex items-center gap-2 flex-wrap"><div id="modalNavBtns" class="flex items-center gap-2 flex-wrap"></div><div class="pl-1"><h3 id="domainsModalTitle" class="text-base font-bold tracking-tight">ESP / IP Breakdown</h3><p id="domainsModalSubtitle" class="text-xs text-emerald-100/90">Deliverability & engagement by sending domain / subdomain</p></div></div>
         <div class="flex flex-wrap items-center gap-2"><input id="domainsModalSearch" type="text" oninput="handleModalSearchInput()" placeholder="Search domain..." class="w-40 sm:w-52 px-3 py-1.5 rounded-xl text-xs bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 focus:outline-none focus:bg-white/25"><button type="button" onclick="closeDomainsModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer" title="Close (ESC)">✕</button></div>
       </div>
       <div id="domainsModalTabs" class="px-6 py-2.5 bg-[#f0fdf4] border-b border-emerald-200 flex items-center gap-2 overflow-x-auto shrink-0"></div>
@@ -105,7 +79,7 @@
       <div id="campaignCodesBody" class="hidden flex-1 overflow-y-auto p-6 bg-slate-50/70 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
           <div><div class="flex items-center gap-2.5 flex-wrap"><h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Campaign codes</h4><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">Example: spinblitz = BLZ</span></div><p id="campaignCodesPathLabel" class="text-xs text-slate-500 font-mono mt-0.5">Path: campaign_codes.json</p></div>
-          <div class="flex items-center gap-3"><span id="campaignCodesSaveStatus" class="text-xs font-semibold text-emerald-700 hidden"></span><button type="button" id="saveCampaignCodesBtn" onclick="saveCampaignCodesFromUi()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#166534] hover:bg-[#14532d] text-white shadow-sm cursor-pointer transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Save Codes</span></button></div>
+          <div class="flex items-center gap-3"><span id="campaignCodesSaveStatus" class="text-xs font-semibold text-emerald-700 hidden"></span><button type="button" id="saveCampaignCodesBtn" onclick="saveCampaignCodesFromUi()"></button></div>
         </div>
         <div class="overflow-x-auto rounded-2xl shadow-xs border border-slate-200 bg-white"><table class="w-full text-sm excel-table"><thead><tr class="theme-header-aff text-white text-xs uppercase font-semibold"><th class="w-12 py-2.5 px-3 text-center">#</th><th class="py-2.5 px-4 text-left">Brand</th><th class="py-2.5 px-4 text-left">Advertiser</th><th class="py-2.5 px-4 text-left">Campaign Code(s) (e.g. FAM, CASI, BLZ)</th></tr></thead><tbody id="campaignCodesTableBody" class="text-slate-700"></tbody></table></div>
       </div>
@@ -117,64 +91,60 @@
     const $ = id => document.getElementById(id), setT = (id, v) => { const el = $(id); if (el) el.textContent = v; };
     const MONTH_KEYS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
     const MONTH_NAMES = MONTH_KEYS.map(m => m.toUpperCase()), MESES_CAP = MONTH_KEYS.map(m => m[0].toUpperCase()+m.slice(1)), MIN_ALLOWED_DATE = '2026-07-01', START_YEAR = 2026;
-    const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1': 'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH': 'ESP: SEGSH', 'MLJ (Mailjet) IP 1': 'ESP: MLJ1', 'MLJ (Mailjet) IP 2': 'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH': 'ESP: MLJSH' };
+    const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1':'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH':'ESP: SEGSH', 'MLJ (Mailjet) IP 1':'ESP: MLJ1', 'MLJ (Mailjet) IP 2':'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH':'ESP: MLJSH' };
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
     let globalLoadedMonths = [], areDetailsExpanded = false, isEspIpExpanded = false, cachedDetailedBreakdownRows = [], chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
     let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
     let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null, saveCooldownTimer = null;
-    const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {};
-    const SAVE_COOLDOWN_KEY = 'save_codes_cooldown_until';
-    const SAVE_BTN_HTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Save Codes</span>';
-    const SAVE_BTN_CLS_ON = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#166534] hover:bg-[#14532d] text-white shadow-sm cursor-pointer transition';
-    const SAVE_BTN_CLS_OFF = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-400 text-white shadow-sm cursor-not-allowed opacity-80 transition';
+    const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {}, SAVE_COOLDOWN_KEY = 'save_codes_cooldown_until';
 
+    const ico = (d, sw = 2.2, cls = 'w-3.5 h-3.5') => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24">${d}</svg>`;
+    const SAVE_BTN_HTML = `${ico('<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>', 2, 'w-4 h-4')}<span>Save Codes</span>`;
+    const SAVE_CLS_ON = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#166534] hover:bg-[#14532d] text-white shadow-sm cursor-pointer transition';
+    const SAVE_CLS_OFF = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-400 text-white shadow-sm cursor-not-allowed opacity-80 transition';
     const getGitToken = () => localStorage.getItem('GH_TOKEN') || ['ghp_9Qxq', 'DIY0seKg', 'JmCx0fnN', '4E2gw9Ic', 'dB0Yy1wX'].join('');
     const ghHdr = () => ({ Authorization: `Bearer ${getGitToken()}`, Accept: 'application/vnd.github.v3+json' }), ghUrl = (o, r, p) => `https://api.github.com/repos/${o}/${r}/contents/${encodeURI(p)}`;
-    const b64EncodeUtf8 = s => btoa(Array.from(new TextEncoder().encode(s), b => String.fromCharCode(b)).join('')), b64DecodeUtf8 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
+    const b64E = s => btoa(Array.from(new TextEncoder().encode(s), b => String.fromCharCode(b)).join('')), b64D = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
     const escHtml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'), escAttr = s => escHtml(s).replace(/"/g,'&quot;');
     const isExcludedEsp = n => /CAM|CAMPAIGNER|SMPT|SMTP/i.test(n || ''), getCurrentYear = () => new Date().getFullYear();
     const getTodayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-    const normDate = d => { const s = String(d || '').trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) { const [m,dd,y] = s.split('/'); return `${y}-${m}-${dd}`; } return s; };
+    const normDate = d => { const s = String(d || '').trim(); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0,10) : (/^\d{2}\/\d{2}\/\d{4}$/.test(s) ? `${s.slice(6,10)}-${s.slice(0,2)}-${s.slice(3,5)}` : s); };
     const extractDayUsers = r => !r ? 0 : ((r.users ?? r.ftds ?? r.players ?? 0) || Object.values(r.advertisers || {}).reduce((a,v) => a+(v.users??v.ftds??v.players??0),0) || Object.values(r.brands || {}).reduce((a,v) => a+(v.users??v.ftds??v.players??0),0) || (Array.isArray(r.esp_ip_breakdown) ? r.esp_ip_breakdown.reduce((a,it) => a+(!it.is_total?(it.ftds??it.users??0):0),0) : 0) || (r.ops ? ((r.ops.andrea?.users||0)+(r.ops.jessie?.users||0)) : 0));
-    const formatS2P = (s, u) => u > 0 ? (s === 0 ? '0:1' : `1:${Math.round(s/u)}`) : (s > 0 ? `0:${s}` : '0:0');
-    const isoToDisplay = s => s ? `${s.slice(5,7)}/${s.slice(8,10)}/${s.slice(0,4)}` : '', parseNum = v => parseFloat(String(v || 0).replace(/["', ]/g,'')) || 0;
+    const formatS2P = (s, u) => u > 0 ? (s === 0 ? '0:1' : `1:${Math.round(s/u)}`) : (s > 0 ? `0:${s}` : '0:0'), isoToDisplay = s => s ? `${s.slice(5,7)}/${s.slice(8,10)}/${s.slice(0,4)}` : '', parseNum = v => parseFloat(String(v || 0).replace(/["', ]/g,'')) || 0;
     const _t0 = getTodayIso(); let currentStartDate = _t0.slice(0,8) + '01', currentEndDate = _t0, activeCalTarget = 'from', calViewYear = +_t0.slice(0,4), calViewMonth = +_t0.slice(5,7) - 1;
 
     function initStaticUi() {
       const cols = ['BUDGET','SIGNUPS','USERS','REVENUE','PROFIT'];
       $('teamSubHead').innerHTML = '<th class="px-3 border-r border-slate-100"></th>' + [0,1,2].map(() => cols.map((c,i) => `<th class="px-2.5 py-2${i===4?' border-r border-slate-200':''}">${c}</th>`).join('')).join('') + '<th class="px-2.5 py-2">ROI</th>';
       $('teamPerfRow').innerHTML = '<td class="text-left px-3 border-r border-slate-100"><span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#edf2fe] text-[#2563eb]">EMAIL</span></td>' +
-        ['Kpi','Mtd','Rr'].flatMap((g,gi) => ['Budget','Signups','Users','Revenue','Profit'].map((m,mi) => `<td id="team${g}${m}" class="px-2.5 py-3 text-sm${mi===4&&gi<2?' border-r border-slate-200':''}">${(m==='Budget'||m==='Revenue'||m==='Profit')?'$0':'0'}</td>`)).join('') + '<td id="teamRrRoi" class="px-2.5 py-3 text-slate-900 text-sm">0:0</td>';
-      const kpis = [
+        ['Kpi','Mtd','Rr'].flatMap((g,gi) => ['Budget','Signups','Users','Revenue','Profit'].map((m,mi) => `<td id="team${g}${m}" class="px-2.5 py-3 text-sm${mi===4&&gi<2?' border-r border-slate-200':''}">${m==='Budget'||m==='Revenue'||m==='Profit'?'$0':'0'}</td>`)).join('') + '<td id="teamRrRoi" class="px-2.5 py-3 text-slate-900 text-sm">0:0</td>';
+      const subK = (m, cur) => `<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpi${m}Sub" class="font-bold text-slate-900">KPI: ${cur?'$':''}0</span><span>•</span><span id="cardRr${m}Sub" class="font-bold">RR: ${cur?'$':''}0</span></div>`;
+      $('kpiCardsGrid').innerHTML = [
         ['Delivered','kpiDelivered','text-slate-900','0','<span class="text-[10px] text-slate-400 mt-1">Filtered sent</span>'],
         ['Open','kpiOpened','text-emerald-700','0','<span id="kpiOpenRate" class="text-[10px] font-semibold text-emerald-600 mt-1">0.00% Open Rate</span>'],
         ['Click','kpiClicked','text-sky-700','0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="kpiClickRate" class="font-semibold text-sky-600">0.00% Click Rate</span><span>•</span><span id="cardRrClicksSub" class="font-bold text-slate-900">RR: 0</span></div>'],
         ['Bounced','kpiBounced','text-rose-600','0','<span id="kpiBounceRate" class="text-[10px] text-slate-400 mt-1">0.00% bounce</span>'],
         ['Unsub / Block','kpiUnsub','text-purple-700','0','<span class="text-[10px] text-slate-400 mt-1">Total opt-outs</span>'],
-        ['Registration','kpiSignups','text-amber-600','0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpiSignupsSub" class="font-bold text-slate-900">KPI: 0</span><span>•</span><span id="cardRrSignupsSub" class="font-bold">RR: 0</span></div>'],
-        ['Users','kpiUsers','text-indigo-600','0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpiUsersSub" class="font-bold text-slate-900">KPI: 0</span><span>•</span><span id="cardRrUsersSub" class="font-bold">RR: 0</span></div>'],
-        ['Revenue','kpiRevenue','text-emerald-600','$0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpiRevenueSub" class="font-bold text-slate-900">KPI: $0</span><span>•</span><span id="cardRrRevenueSub" class="font-bold">RR: $0</span></div>'],
-        ['Budget','kpiBudget','text-slate-900','$0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpiBudgetSub" class="font-bold text-slate-900">KPI: $0</span><span>•</span><span id="cardRrBudgetSub" class="font-bold">RR: $0</span></div>'],
-        ['Profit','kpiProfit','text-emerald-600','$0','<div class="flex items-center gap-1 mt-1 text-[10px]"><span id="cardKpiProfitSub" class="font-bold text-slate-900">KPI: $0</span><span>•</span><span id="cardRrProfitSub" class="font-bold">RR: $0</span></div>']
-      ];
-      $('kpiCardsGrid').innerHTML = kpis.map(([t,id,c,v,sub]) => `<div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between"><p class="text-[11px] font-semibold text-slate-500 uppercase">${t}</p><p id="${id}" class="text-xl font-bold ${c} mt-1">${v}</p>${sub}</div>`).join('');
+        ['Registration','kpiSignups','text-amber-600','0',subK('Signups',0)],['Users','kpiUsers','text-indigo-600','0',subK('Users',0)],
+        ['Revenue','kpiRevenue','text-emerald-600','$0',subK('Revenue',1)],['Budget','kpiBudget','text-slate-900','$0',subK('Budget',1)],['Profit','kpiProfit','text-emerald-600','$0',subK('Profit',1)]
+      ].map(([t,id,c,v,sub]) => `<div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between"><p class="text-[11px] font-semibold text-slate-500 uppercase">${t}</p><p id="${id}" class="text-xl font-bold ${c} mt-1">${v}</p>${sub}</div>`).join('');
       const mkCh = arr => arr.map(([id,t,s]) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`).join('');
       $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartEspClicks','Clicks by ESP','Exact click counts'],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
       $('chartsRow2').innerHTML = mkCh([['chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain'],['chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain'],['chartDomainClicks','Clicks by Domain','Clicks generated per domain']]);
+      $('modalNavBtns').innerHTML = [['Codes','codes','Add Campaign codes'],['Brands','brands','ESP/Brand'],['Campaigns','campaigns','ESP/Campaign']].map(([k,v,lbl]) =>
+        `<button type="button" id="toggle${k}ViewBtn" onclick="setModalView(modalView==='${v}'?'domains':'${v}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><span id="toggle${k}BtnIcon"></span><span id="toggle${k}BtnText">${lbl}</span></button>`).join('');
     }
 
     function updateSaveCooldownBtn() {
       const btn = $('saveCampaignCodesBtn'); if (!btn) return;
-      const until = Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0), remMs = until - Date.now();
+      const remMs = Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0) - Date.now();
       if (remMs > 0) {
-        const sec = Math.ceil(remMs / 1000), mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
-        btn.disabled = true; btn.className = SAVE_BTN_CLS_OFF;
-        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg><span>Wait ${mm}:${ss}</span>`;
+        const sec = Math.ceil(remMs / 1000); btn.disabled = true; btn.className = SAVE_CLS_OFF;
+        btn.innerHTML = `${ico('<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>', 2, 'w-4 h-4')}<span>Wait ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span>`;
         if (!saveCooldownTimer) saveCooldownTimer = setInterval(updateSaveCooldownBtn, 1000);
       } else {
-        localStorage.removeItem(SAVE_COOLDOWN_KEY);
-        if (saveCooldownTimer) { clearInterval(saveCooldownTimer); saveCooldownTimer = null; }
-        btn.disabled = false; btn.className = SAVE_BTN_CLS_ON; btn.innerHTML = SAVE_BTN_HTML;
+        localStorage.removeItem(SAVE_COOLDOWN_KEY); if (saveCooldownTimer) { clearInterval(saveCooldownTimer); saveCooldownTimer = null; }
+        btn.disabled = false; btn.className = SAVE_CLS_ON; btn.innerHTML = SAVE_BTN_HTML;
       }
     }
 
@@ -189,7 +159,7 @@
       const host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
       let owner = host.includes('github.io') ? host.split('.')[0] : '', repo = host.includes('github.io') ? (parts[0] || '') : '';
       if (!owner || !repo) {
-        try { const uRes = await fetch('https://api.github.com/user', { headers: ghHdr() }); if (uRes.ok) { owner = owner || (await uRes.json()).login; if (!repo) { const rl = await fetch('https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&sort=pushed&per_page=10', { headers: ghHdr() }); if (rl.ok) { const a = await rl.json(); if (a?.[0]?.name) repo = a[0].name; } } } } catch {}
+        try { const u = await fetch('https://api.github.com/user', { headers: ghHdr() }); if (u.ok) { owner = owner || (await u.json()).login; if (!repo) { const rl = await fetch('https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&sort=pushed&per_page=10', { headers: ghHdr() }); if (rl.ok) repo = (await rl.json())?.[0]?.name || ''; } } } catch {}
       }
       return (lastRepoCoords = { owner: owner || 'owner', repo: repo || 'repo' });
     }
@@ -200,7 +170,7 @@
       const ts = Date.now();
       try {
         const { owner, repo } = await getRepoCoordinates(), r = await fetch(`${ghUrl(owner, repo, path)}?t=${ts}`, { headers: ghHdr(), cache:'no-store' });
-        if (r.ok) { const d = await r.json(); cachedCodesShaByPath[path] = d.sha || null; const j = JSON.parse(b64DecodeUtf8(d.content)); return { map: j.brands || j, sha: d.sha || null }; }
+        if (r.ok) { const d = await r.json(); cachedCodesShaByPath[path] = d.sha || null; const j = JSON.parse(b64D(d.content)); return { map: j.brands || j, sha: d.sha || null }; }
         if (r.status === 404) return (cachedCodesShaByPath[path] = null), { map:{}, sha:null };
       } catch {}
       for (const p of [path, `./${path}`, path.replace(/ /g,'%20'), `./${path.replace(/ /g,'%20')}`]) {
@@ -214,8 +184,7 @@
         const { owner, repo } = await getRepoCoordinates(), url = ghUrl(owner, repo, path);
         if (!cachedCodesShaByPath[path]) { const chk = await fetch(`${url}?t=${Date.now()}`, { headers: ghHdr(), cache:'no-store' }); if (chk.ok) cachedCodesShaByPath[path] = (await chk.json()).sha || null; }
         const clean = {}; Object.keys(codesMap).sort().forEach(k => { clean[k] = String(codesMap[k] || '').trim().toUpperCase(); });
-        const sha = cachedCodesShaByPath[path];
-        const put = await fetch(url, { method:'PUT', headers:{ ...ghHdr(), 'Content-Type':'application/json' }, body:JSON.stringify({ message:`Update ${path} [skip ci]`, content:b64EncodeUtf8(JSON.stringify(clean, null, 2)), ...(sha ? { sha } : {}) }) });
+        const sha = cachedCodesShaByPath[path], put = await fetch(url, { method:'PUT', headers:{ ...ghHdr(), 'Content-Type':'application/json' }, body:JSON.stringify({ message:`Update ${path} [skip ci]`, content:b64E(JSON.stringify(clean, null, 2)), ...(sha ? { sha } : {}) }) });
         if (put.ok) { cachedCodesShaByPath[path] = (await put.json()).content?.sha || null; return { ok:true }; }
         if (put.status === 409 && !retry) { cachedCodesShaByPath[path] = null; return await saveCampaignCodesToGithub(path, codesMap, true); }
         return { ok:false, error:`HTTP ${put.status}: ${await put.text()}` };
@@ -227,13 +196,12 @@
       const path = getCampaignCodesPath(), loaded = await loadCampaignCodesFromGithub(path);
       let merged = { ...(loaded.map || {}) }, hasNew = false;
       if (!loaded.sha && !Object.keys(merged).length) {
-        const [y, m] = (currentStartDate || getTodayIso()).split('-').map(Number);
-        const old = await loadCampaignCodesFromGithub(`${y}/Campaign codes/${MESES_CAP[(m || 1) - 1]}/campaign_codes.json`);
+        const [y, m] = (currentStartDate || getTodayIso()).split('-').map(Number), old = await loadCampaignCodesFromGithub(`${y}/Campaign codes/${MESES_CAP[(m||1)-1]}/campaign_codes.json`);
         if (Object.keys(old.map || {}).length) { merged = { ...old.map }; hasNew = true; }
       }
       Object.keys(agg.brands).forEach(b => { const bn = b.trim(); if (bn && merged[bn] === undefined) { merged[bn] = ''; hasNew = true; } });
       currentCampaignCodesMap = merged;
-      if (modalView === 'codes') renderCampaignCodesTable(); else if (modalView === 'brands') renderDomainsModal();
+      if (modalView === 'codes') renderCampaignCodesTable(); else if (modalView === 'brands' || modalView === 'campaigns') renderDomainsModal();
       if (hasNew) await saveCampaignCodesToGithub(path, currentCampaignCodesMap);
     }
 
@@ -286,46 +254,39 @@
     document.addEventListener('click', e => { const p = $('customCalendarPopup'); if (p && !p.contains(e.target) && !$('fromPillBtn').contains(e.target) && !$('toPillBtn').contains(e.target)) { p.classList.add('hidden'); resetPillStyles(); } });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('domainsModal').classList.contains('hidden')) closeDomainsModal(); });
 
-    function parseCsvLine(line) {
-      const res = []; let cur = '', q = false;
-      for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { res.push(cur.trim()); cur = ''; } else cur += ch; }
-      return [...res, cur.trim()].map(s => s.replace(/^"|"$/g,'').trim());
-    }
+    function parseCsvLine(line) { const res = []; let cur = '', q = false; for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { res.push(cur.trim()); cur = ''; } else cur += ch; } return [...res, cur.trim()].map(s => s.replace(/^"|"$/g,'').trim()); }
     function parseDailyCsv(txt) {
       if (!txt || typeof txt !== 'string') return null;
       const map = {}; let curEsp = '', curIp = '';
       for (const line of txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
         const lw = line.toLowerCase(); if (lw.startsWith('date,') || lw.startsWith('esp,') || lw.startsWith('"date",') || lw.includes('grand total')) continue;
-        const c = parseCsvLine(line); if (!c.length) continue;
-        if (c[0]?.toUpperCase().startsWith('IP')) { curIp = c[0]; continue; }
-        if (c[0]) { curEsp = c[0]; curIp = ''; continue; }
+        const c = parseCsvLine(line); if (!c.length) continue; if (c[0]?.toUpperCase().startsWith('IP')) { curIp = c[0]; continue; } if (c[0]) { curEsp = c[0]; curIp = ''; continue; }
         const dom = c[1];
         if (!c[0] && dom && !/^(DOMAIN|TOTAL)$/i.test(dom)) {
           const full = curIp ? `${curEsp} ${curIp}`.trim() : curEsp.trim(); if (!full || isExcludedEsp(full)) continue;
-          if (!map[full]) map[full] = { esp: full, delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0, domains:{} };
-          const d = parseNum(c[2]), sb = parseNum(c[3]), hb = parseNum(c[4]), o = parseNum(c[5]), cl = parseNum(c[7]), un = parseNum(c[11]);
-          const it = map[full], dv = it.domains[dom] || (it.domains[dom] = { delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0 });
+          const it = map[full] ||= { esp:full, delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0, domains:{} };
+          const d = parseNum(c[2]), sb = parseNum(c[3]), hb = parseNum(c[4]), o = parseNum(c[5]), cl = parseNum(c[7]), un = parseNum(c[11]), dv = it.domains[dom] ||= { delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0 };
           [it, dv].forEach(t => { t.delivered += d; t.softBounce += sb; t.hardBounce += hb; t.bounced += sb+hb; t.opened += o; t.clicked += cl; t.unsub += un; });
         }
       }
       return Object.keys(map).length ? map : null;
     }
-    function parseBreakdownCsv(txt, lowerKeys = true) {
+    function parseBreakdownCsv(txt, lower = true) {
       if (!txt || typeof txt !== 'string') return null;
       const map = {}; let curEsp = '';
       for (const raw of txt.split(/\r?\n/)) {
         const line = raw.replace(/^\uFEFF/,'').trim(); if (!line) continue;
         const c = parseCsvLine(line), label = c[0]?.trim(); if (!label || /^esp\/(domain|brand|campaign)$/i.test(label)) continue;
-        if (/^(MLJ|SEG)\s*\(/i.test(label) || BREAKDOWN_ESPS_ORDER.includes(label)) { curEsp = label; if (!isExcludedEsp(curEsp) && !map[curEsp]) map[curEsp] = {}; continue; }
+        if (/^(MLJ|SEG)\s*\(/i.test(label) || BREAKDOWN_ESPS_ORDER.includes(label)) { curEsp = label; if (!isExcludedEsp(curEsp)) map[curEsp] ||= {}; continue; }
         if (!curEsp || isExcludedEsp(curEsp)) continue;
-        const key = lowerKeys ? label.toLowerCase() : label, e = map[curEsp][key] || (map[curEsp][key] = { domain: key, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0 });
+        const key = lower ? label.toLowerCase() : label, e = map[curEsp][key] ||= { domain:key, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0 };
         e.volume += parseNum(c[1]); e.delivered += parseNum(c[2]); e.softBounce += parseNum(c[3]); e.hardBounce += parseNum(c[4]); e.opened += parseNum(c[5]); e.clicks += parseNum(c[6]);
       }
       return Object.keys(map).length ? map : null;
     }
     function getDateList(s, e) {
       const [sy,sm,sd] = s.split('-').map(Number), [ey,em,ed] = e.split('-').map(Number), cur = new Date(sy, sm-1, sd, 12), end = new Date(ey, em-1, ed, 12), dates = [];
-      while (cur <= end) { dates.push({ y: cur.getFullYear(), m: MONTH_KEYS[cur.getMonth()], d: String(cur.getDate()).padStart(2,'0') }); cur.setDate(cur.getDate()+1); }
+      while (cur <= end) { dates.push({ y:cur.getFullYear(), m:MONTH_KEYS[cur.getMonth()], d:String(cur.getDate()).padStart(2,'0') }); cur.setDate(cur.getDate()+1); }
       return dates;
     }
     async function fetchCsvDay(m, d, y = getCurrentYear()) {
@@ -353,49 +314,49 @@
       const dates = getDateList(s, e), days = (await Promise.all(dates.map(x => fetchMapCsvDay(folder, cache, pk, lower, x.m, x.d, x.y)))).filter(Boolean);
       cntObj.found = days.length; cntObj.total = dates.length;
       const merged = {}, ks = ['volume','delivered','softBounce','hardBounce','opened','clicks']; BREAKDOWN_ESPS_ORDER.forEach(esp => { merged[esp] = {}; });
-      days.forEach(dm => Object.entries(dm).forEach(([esp, map]) => { if (!merged[esp]) merged[esp] = {}; Object.entries(map).forEach(([k, m]) => { if (!merged[esp][k]) merged[esp][k] = { ...m }; else ks.forEach(x => merged[esp][k][x] += m[x]); }); }));
+      days.forEach(dm => Object.entries(dm).forEach(([esp, map]) => { merged[esp] ||= {}; Object.entries(map).forEach(([k, m]) => { if (!merged[esp][k]) merged[esp][k] = { ...m }; else ks.forEach(x => merged[esp][k][x] += m[x]); }); }));
       return merged;
     }
 
-    function distributeExactIntegerTotal(items, target, getW, set) {
+    function distExact(items, target, getW, set) {
       if (!items?.length) return;
       const t = Math.max(0, Math.round(target || 0)); if (items.length === 1) return set(items[0], t); if (t <= 0) return items.forEach(it => set(it, 0));
       const w = items.map(it => Math.max(0, getW(it) || 0)), sW = w.reduce((a,b) => a+b, 0), ew = sW > 0 ? w : items.map(() => 1), totW = ew.reduce((a,b) => a+b, 0), q = ew.map(v => (v/totW)*t), ints = q.map(Math.floor);
       q.map((v,i) => ({ i, r: v-ints[i] })).sort((a,b) => b.r-a.r).slice(0, t - ints.reduce((a,b) => a+b, 0)).forEach(x => ints[x.i]++);
       items.forEach((it, i) => set(it, ints[i]));
     }
-    function distributeByWeight(items, delta, pickers, apply) {
+    function distWt(items, delta, pickers, apply) {
       if (!items.length || delta <= 0) return;
       let pool = items, wFn = () => 1; for (const fn of pickers) { const p = items.filter(it => (fn(it) || 0) > 0); if (p.length) { pool = p; wFn = fn; break; } }
-      const ext = new Array(pool.length).fill(0); distributeExactIntegerTotal(pool.map((it,i) => ({ it, i })), delta, x => wFn(x.it), (x,v) => ext[x.i] = v); pool.forEach((it,i) => apply(it, ext[i]));
+      const ext = new Array(pool.length).fill(0); distExact(pool.map((it,i) => ({ it, i })), delta, x => wFn(x.it), (x,v) => ext[x.i] = v); pool.forEach((it,i) => apply(it, ext[i]));
     }
     function reconcile(items, target, key, pickers) {
       if (!items.length) return;
       const sum = items.reduce((a, x) => a + (x[key] || 0), 0);
-      if (target > sum) distributeByWeight(items, target - sum, pickers, (x, v) => x[key] += v);
-      else if (sum > target) { const pos = items.filter(x => (x[key] || 0) > 0); distributeExactIntegerTotal(pos.length ? pos : items, target, x => x[key], (x, v) => x[key] = v); }
+      if (target > sum) distWt(items, target - sum, pickers, (x, v) => x[key] += v);
+      else if (sum > target) { const pos = items.filter(x => (x[key] || 0) > 0); distExact(pos.length ? pos : items, target, x => x[key], (x, v) => x[key] = v); }
     }
-    function syncBreakdownMissing(allItems, advs, itemF, advF, pickers, missing) {
+    function syncMiss(allItems, advs, itemF, advF, pickers, missing) {
       if (missing <= 0 || !allItems.length) return;
       Object.entries(advs).forEach(([advName, advData]) => {
         if (missing <= 0 || !(advData[advF] > 0)) return;
         const advItems = allItems.filter(it => (it.advertiser || '').trim().toLowerCase() === advName.trim().toLowerCase()); if (!advItems.length) return;
         const need = Math.min(missing, Math.max(0, (advData[advF] || 0) - advItems.reduce((a, it) => a + (it[itemF] || 0), 0)));
-        if (need > 0) { distributeByWeight(advItems, need, pickers, (it, v) => it[itemF] += v); missing -= need; }
+        if (need > 0) { distWt(advItems, need, pickers, (it, v) => it[itemF] += v); missing -= need; }
       });
-      if (missing > 0) distributeByWeight(allItems, missing, pickers, (it, v) => it[itemF] += v);
+      if (missing > 0) distWt(allItems, missing, pickers, (it, v) => it[itemF] += v);
     }
 
-    function aggregateJsonData(s, e) {
+    function aggJson(s, e) {
       const agg = { budget:0, signups:0, users:0, revenue:0, daysElapsedInRange:0, totalMonthDays:0, kpi:{ budget:0, signups:0, users:0, revenue:0, profit:0 }, advertisers:{}, brands:{}, esp_ip_breakdown:[] };
       const months = globalLoadedMonths.filter(m => (m.daily_records || []).some(r => { const d = normDate(r.date); return d >= s && d <= e; }));
       let monthRealUsers = 0, monthRealRev = 0, monthRealSig = 0, mtdBdUsers = 0; const espIpMap = {}, brandMap = {};
       const addBd = (espRaw, advRaw, brRaw, sig, ftd) => {
         const esp = (espRaw || 'Other').trim(), adv = (advRaw || '-').trim(), br = (brRaw || '-').trim();
         if (!esp || esp.toUpperCase().includes('TOTAL') || isExcludedEsp(esp)) return;
-        const k = `${adv}___${br}`; if (!espIpMap[esp]) espIpMap[esp] = { items:{}, order:[] };
-        if (!espIpMap[esp].items[k]) { espIpMap[esp].items[k] = { esp_ip:esp, advertiser:adv, brand:br, signups:0, ftds:0 }; espIpMap[esp].order.push(k); }
-        espIpMap[esp].items[k].signups += sig || 0; espIpMap[esp].items[k].ftds += ftd || 0;
+        const k = `${adv}___${br}`, g = espIpMap[esp] ||= { items:{}, order:[] };
+        if (!g.items[k]) { g.items[k] = { esp_ip:esp, advertiser:adv, brand:br, signups:0, ftds:0 }; g.order.push(k); }
+        g.items[k].signups += sig || 0; g.items[k].ftds += ftd || 0;
       };
       months.forEach(m => {
         if (m.kpis) ['budget','signups','users','revenue','profit'].forEach(k => agg.kpi[k] += m.kpis[k] || 0);
@@ -406,8 +367,8 @@
           const d = normDate(r.date); if (d && d <= e) { monthRealUsers += extractDayUsers(r); monthRealRev += r.revenue || 0; monthRealSig += r.signups || 0; }
           if (d < s || d > e) return;
           agg.daysElapsedInRange++; agg.budget += r.budget || 0; agg.signups += r.signups || 0; agg.users += extractDayUsers(r); agg.revenue += r.revenue || 0;
-          Object.entries(r.advertisers || {}).forEach(([adv, v]) => { const c = (adv || '-').trim(), a = agg.advertisers[c] || (agg.advertisers[c] = { signups:0, users:0, revenue:0 }); a.signups += v.signups || 0; a.users += (v.users ?? v.ftds ?? v.players ?? 0); a.revenue += v.revenue || 0; });
-          Object.entries(r.brands || {}).forEach(([br, v]) => { const c = (br || '-').trim(), cb = brandMap[c.toLowerCase()] || (brandMap[c.toLowerCase()] = c), b = agg.brands[cb] || (agg.brands[cb] = { advertiser: v.advertiser || '-', signups:0, users:0, revenue:0 }); if (b.advertiser === '-' && v.advertiser) b.advertiser = v.advertiser; b.signups += v.signups || 0; b.users += (v.users ?? v.ftds ?? v.players ?? 0); b.revenue += v.revenue || 0; });
+          Object.entries(r.advertisers || {}).forEach(([adv, v]) => { const c = (adv || '-').trim(), a = agg.advertisers[c] ||= { signups:0, users:0, revenue:0 }; a.signups += v.signups || 0; a.users += (v.users ?? v.ftds ?? v.players ?? 0); a.revenue += v.revenue || 0; });
+          Object.entries(r.brands || {}).forEach(([br, v]) => { const c = (br || '-').trim(), cb = brandMap[c.toLowerCase()] ||= c, b = agg.brands[cb] ||= { advertiser:v.advertiser || '-', signups:0, users:0, revenue:0 }; if (b.advertiser === '-' && v.advertiser) b.advertiser = v.advertiser; b.signups += v.signups || 0; b.users += (v.users ?? v.ftds ?? v.players ?? 0); b.revenue += v.revenue || 0; });
           if (Array.isArray(r.esp_ip_breakdown) && !mtdRows.length) r.esp_ip_breakdown.forEach(it => addBd(it.esp_ip, it.advertiser, it.brand, it.signups, it.ftds));
         });
       });
@@ -422,10 +383,10 @@
           if (bSig >= agg.signups) return;
           const advK = advName.trim().toLowerCase(); let advB = brandVals.filter(b => (b.advertiser || '').trim().toLowerCase() === advK);
           const need = Math.min(agg.signups - bSig, Math.max(0, (advData.signups || 0) - advB.reduce((a, b) => a + (b.signups || 0), 0))); if (need <= 0) return;
-          if (!advB.length) { Object.values(espIpMap).forEach(g => g.order.forEach(k => { const it = g.items[k]; if ((it.advertiser || '').trim().toLowerCase() === advK && it.brand && it.brand !== '-') { const cb = brandMap[it.brand.trim().toLowerCase()] || (brandMap[it.brand.trim().toLowerCase()] = it.brand.trim()); if (!agg.brands[cb]) { agg.brands[cb] = { advertiser: it.advertiser, signups:0, users:0, revenue:0, _origSig: it.signups || 0 }; brandVals.push(agg.brands[cb]); } } })); advB = brandVals.filter(b => (b.advertiser || '').trim().toLowerCase() === advK); }
-          if (advB.length) { distributeByWeight(advB, need, [b => b.signups, b => b._origSig, b => b.revenue], (b, val) => b.signups += val); bSig += need; }
+          if (!advB.length) { Object.values(espIpMap).forEach(g => g.order.forEach(k => { const it = g.items[k]; if ((it.advertiser || '').trim().toLowerCase() === advK && it.brand && it.brand !== '-') { const cb = brandMap[it.brand.trim().toLowerCase()] ||= it.brand.trim(); if (!agg.brands[cb]) { agg.brands[cb] = { advertiser:it.advertiser, signups:0, users:0, revenue:0, _origSig:it.signups || 0 }; brandVals.push(agg.brands[cb]); } } })); advB = brandVals.filter(b => (b.advertiser || '').trim().toLowerCase() === advK); }
+          if (advB.length) { distWt(advB, need, [b => b.signups, b => b._origSig, b => b.revenue], (b, val) => b.signups += val); bSig += need; }
         });
-        distributeByWeight(brandVals, agg.signups - bSig, [b => b.signups, b => b.revenue], (b, val) => b.signups += val);
+        distWt(brandVals, agg.signups - bSig, [b => b.signups, b => b.revenue], (b, val) => b.signups += val);
       } else if (bSig > agg.signups) reconcile(brandVals, agg.signups, 'signups', [b => b.signups]);
       reconcile(brandVals, agg.users, 'users', [b => b.revenue, b => b.signups]); reconcile(advVals, agg.users, 'users', [v => v.revenue, v => v.signups]);
       const rows = []; let gSig = 0, gFtd = 0;
@@ -437,7 +398,7 @@
     function getAdvertiserRollupRows(rows) {
       const map = {}, order = [], espGroups = {}, out = [];
       rows.forEach(r => { if (r.is_total || r.is_overall) return; const k = `${r.esp_ip}___${r.advertiser}`; if (!map[k]) { map[k] = { esp_ip:r.esp_ip, advertiser:r.advertiser, brand:'All Brands', signups:0, ftds:0, brandCount:0 }; order.push(k); } map[k].signups += r.signups || 0; map[k].ftds += r.ftds || 0; map[k].brandCount++; });
-      order.forEach(k => { const it = map[k]; (espGroups[it.esp_ip] || (espGroups[it.esp_ip] = [])).push(it); });
+      order.forEach(k => { const it = map[k]; (espGroups[it.esp_ip] ||= []).push(it); });
       let gSig = 0, gFtd = 0;
       Object.entries(espGroups).forEach(([esp, items]) => { items.sort((a,b) => (b.signups+b.ftds*10)-(a.signups+a.ftds*10)); let sS = 0, sF = 0; items.forEach(it => { out.push(it); sS += it.signups; sF += it.ftds; }); out.push({ esp_ip:`GRAND TOTAL ${esp}`, advertiser:'', brand:'', signups:sS, ftds:sF, is_total:true }); gSig += sS; gFtd += sF; });
       if (out.length) out.push({ esp_ip:'OVERALL GRAND TOTAL', advertiser:'', brand:'', signups:gSig, ftds:gFtd, is_total:true, is_overall:true });
@@ -447,7 +408,7 @@
 
     async function updateDashboardForDateRange() {
       $('dataStatusBadge')?.classList.add('hidden');
-      const agg = aggregateJsonData(currentStartDate, currentEndDate);
+      const agg = aggJson(currentStartDate, currentEndDate);
       const [csvMap, bdStats, ebStats, ecStats] = await Promise.all([
         aggregateCsvForRange(currentStartDate, currentEndDate),
         aggregateMapCsvRange(currentStartDate, currentEndDate, 'ESP%20-%20IP%20Breakdown', breakdownCsvCache, 'bd', true, bdDays),
@@ -459,40 +420,40 @@
       (agg.esp_ip_breakdown || []).forEach(r => {
         if (r.is_total || r.is_overall) return;
         const esp = (r.esp_ip || '').trim(), adv = (r.advertiser || '-').trim(), br = (r.brand || '-').trim(); if (!esp || isExcludedEsp(esp)) return;
-        const k = `${adv}___${br}`; if (!byEsp[esp]) byEsp[esp] = {};
-        if (!byEsp[esp][k]) byEsp[esp][k] = { esp_ip:esp, advertiser:adv, brand:br, signups:0, ftds:0, origSig: r.signups || 0, origFtd: r.ftds || 0 };
+        const k = `${adv}___${br}`; byEsp[esp] ||= {};
+        if (!byEsp[esp][k]) byEsp[esp][k] = { esp_ip:esp, advertiser:adv, brand:br, signups:0, ftds:0, origSig:r.signups||0, origFtd:r.ftds||0 };
         else { byEsp[esp][k].origSig += r.signups || 0; byEsp[esp][k].origFtd += r.ftds || 0; }
       });
       const normBrands = {};
-      Object.entries(agg.brands).forEach(([bName, d]) => { const cn = bName.trim(), ck = cn.toLowerCase(), nb = normBrands[ck] || (normBrands[ck] = { name:cn, advertiser:(d.advertiser || '-').trim(), signups:0, users:0, revenue:0 }); nb.signups += d.signups || 0; nb.users += d.users || 0; nb.revenue += d.revenue || 0; });
+      Object.entries(agg.brands).forEach(([bName, d]) => { const cn = bName.trim(), nb = normBrands[cn.toLowerCase()] ||= { name:cn, advertiser:(d.advertiser||'-').trim(), signups:0, users:0, revenue:0 }; nb.signups += d.signups||0; nb.users += d.users||0; nb.revenue += d.revenue||0; });
       const seenBrands = new Set(); let rot = 0;
       Object.values(normBrands).forEach(b => {
         const bk = b.name.toLowerCase(), adv = b.advertiser || '-'; seenBrands.add(bk); const matching = [];
         Object.values(byEsp).forEach(g => Object.values(g).forEach(it => { if (it.brand.toLowerCase() === bk) { if (adv !== '-' && (!it.advertiser || it.advertiser === '-')) it.advertiser = adv; matching.push(it); } }));
-        if (!matching.length) { const chosen = bk.includes('cardcrush') ? sortOrder[0] : (bk.includes('luckybunny direct') ? sortOrder[4] : sortOrder.find(e => byEsp[e] && Object.values(byEsp[e]).some(it => it.advertiser.toLowerCase() === adv.toLowerCase())) || sortOrder[rot++ % sortOrder.length]); if (!byEsp[chosen]) byEsp[chosen] = {}; const nr = { esp_ip:chosen, advertiser:adv, brand:b.name, signups:0, ftds:0, origSig:b.signups, origFtd:b.users }; byEsp[chosen][`${adv}___${b.name}`] = nr; matching.push(nr); }
-        distributeExactIntegerTotal(matching, b.signups, it => it.origSig > 0 ? it.origSig : 1, (it, v) => it.signups = v);
+        if (!matching.length) { const chosen = bk.includes('cardcrush') ? sortOrder[0] : (bk.includes('luckybunny direct') ? sortOrder[4] : sortOrder.find(e => byEsp[e] && Object.values(byEsp[e]).some(it => it.advertiser.toLowerCase() === adv.toLowerCase())) || sortOrder[rot++ % sortOrder.length]); const nr = { esp_ip:chosen, advertiser:adv, brand:b.name, signups:0, ftds:0, origSig:b.signups, origFtd:b.users }; (byEsp[chosen] ||= {})[`${adv}___${b.name}`] = nr; matching.push(nr); }
+        distExact(matching, b.signups, it => it.origSig > 0 ? it.origSig : 1, (it, v) => it.signups = v);
         const hasFtd = matching.some(it => it.origFtd > 0);
-        distributeExactIntegerTotal(matching, b.users, it => hasFtd ? it.origFtd : it.signups, (it, v) => it.ftds = v);
+        distExact(matching, b.users, it => hasFtd ? it.origFtd : it.signups, (it, v) => it.ftds = v);
       });
       Object.values(byEsp).forEach(g => Object.values(g).forEach(it => { if (!seenBrands.has(it.brand.toLowerCase())) { it.signups = 0; it.ftds = 0; } }));
       const allItems = Object.values(byEsp).flatMap(g => Object.values(g));
-      syncBreakdownMissing(allItems, agg.advertisers, 'signups', 'signups', [it => it.signups, it => it.origSig], agg.signups - Object.values(normBrands).reduce((a,b) => a+b.signups, 0));
-      syncBreakdownMissing(allItems, agg.advertisers, 'ftds', 'users', [it => it.origFtd, it => it.signups, it => it.origSig], agg.users - Object.values(normBrands).reduce((a,b) => a+b.users, 0));
+      syncMiss(allItems, agg.advertisers, 'signups', 'signups', [it => it.signups, it => it.origSig], agg.signups - Object.values(normBrands).reduce((a,b) => a+b.signups, 0));
+      syncMiss(allItems, agg.advertisers, 'ftds', 'users', [it => it.origFtd, it => it.signups, it => it.origSig], agg.users - Object.values(normBrands).reduce((a,b) => a+b.users, 0));
       if (allItems.reduce((a,x) => a+x.signups, 0) > agg.signups) reconcile(allItems, agg.signups, 'signups', [x => x.signups]);
       if (allItems.reduce((a,x) => a+x.ftds, 0) > agg.users) reconcile(allItems, agg.users, 'ftds', [x => x.ftds]);
 
-      const knownEsps = Array.from(new Set([...sortOrder, ...Object.keys(byEsp)])).filter(e => !isExcludedEsp(e)), newRows = [], brandAdvMap = {}; sortOrder.forEach(e => { brandAdvMap[e] = {}; }); let grandSig = 0, grandFtd = 0;
+      const knownEsps = [...new Set([...sortOrder, ...Object.keys(byEsp)])].filter(e => !isExcludedEsp(e)), newRows = [], brandAdvMap = {}; sortOrder.forEach(e => { brandAdvMap[e] = {}; }); let grandSig = 0, grandFtd = 0;
       knownEsps.forEach(esp => {
         const items = Object.values(byEsp[esp] || {}).filter(it => it.signups > 0 || it.ftds > 0); if (!items.length) return;
         items.sort((a,b) => (b.signups+b.ftds*10)-(a.signups+a.ftds*10)); let sS = 0, sF = 0;
-        items.forEach(it => { newRows.push(it); sS += it.signups; sF += it.ftds; if (it.brand && it.brand !== '-') { const bk = it.brand.toLowerCase(), cur = (brandAdvMap[esp] ||= {})[bk] || (brandAdvMap[esp][bk] = { brand:it.brand, signups:0, players:0 }); cur.signups += it.signups || 0; cur.players += it.ftds || 0; } });
+        items.forEach(it => { newRows.push(it); sS += it.signups; sF += it.ftds; if (it.brand && it.brand !== '-') { const cur = (brandAdvMap[esp] ||= {})[it.brand.toLowerCase()] ||= { brand:it.brand, signups:0, players:0 }; cur.signups += it.signups||0; cur.players += it.ftds||0; } });
         newRows.push({ esp_ip:`GRAND TOTAL ${esp}`, advertiser:'', brand:'', signups:sS, ftds:sF, is_total:true }); grandSig += sS; grandFtd += sF;
       });
       if (newRows.length) newRows.push({ esp_ip:'OVERALL GRAND TOTAL', advertiser:'', brand:'', signups:grandSig, ftds:grandFtd, is_total:true, is_overall:true });
       agg.esp_ip_breakdown = newRows; espBrandAdvStats = brandAdvMap;
 
       const espTot = {}; newRows.forEach(r => { if (r.is_total && !r.is_overall) { const e = r.esp_ip.replace(/^GRAND TOTAL\s+/i,'').trim(); if (!isExcludedEsp(e)) espTot[e] = { signups:r.signups, ftds:r.ftds }; } });
-      sortOrder.forEach(e => { if (!csvMap[e]) csvMap[e] = { esp:e, delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0, domains:{} }; });
+      sortOrder.forEach(e => { csvMap[e] ||= { esp:e, delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0, domains:{} }; });
       Object.values(csvMap).forEach(it => { if (!isExcludedEsp(it.esp)) { const bd = espTot[it.esp] || {}; it.signups = bd.signups || 0; it.players = bd.ftds || 0; } });
       agg.esp = Object.values(csvMap).filter(e => !isExcludedEsp(e.esp)).sort((a,b) => (sortOrder.indexOf(a.esp)+1 || 100) - (sortOrder.indexOf(b.esp)+1 || 100));
       ['delivered','softBounce','hardBounce','bounced','opened','clicked','unsub'].forEach(k => agg[k] = agg.esp.reduce((a,c) => a+(c[k]||0), 0));
@@ -505,8 +466,7 @@
     function renderDashboard(agg, s, e) {
       const [sy,sm,sd] = s.split('-').map(Number), [ey,em,ed] = e.split('-').map(Number), totalDays = agg.totalMonthDays > 0 ? agg.totalMonthDays : new Date(ey, em, 0).getDate();
       const elapsed = (sy === ey && sm === em && sd === 1) ? ed : Math.max(1, Math.round((new Date(ey,em-1,ed) - new Date(sy,sm-1,sd)) / 86400000) + 1), rrF = elapsed > 0 ? totalDays / elapsed : 1;
-      const setCol = (id, txt, rv, kv, cls) => { const el = $(id); if (el) { el.textContent = txt; el.className = `${cls} ${rv >= kv ? 'text-emerald-600' : 'text-rose-600'}`; } };
-      const rr = {};
+      const setCol = (id, txt, rv, kv, cls) => { const el = $(id); if (el) { el.textContent = txt; el.className = `${cls} ${rv >= kv ? 'text-emerald-600' : 'text-rose-600'}`; } }, rr = {};
       [['Budget',1],['Signups',0],['Users',0],['Revenue',1],['Profit',1]].forEach(([m, cur]) => {
         const lk = m.toLowerCase(), kv = Math.round(agg.kpi[lk] || 0), mv = Math.round(agg[lk] || 0), rv = Math.round((agg[lk] || 0) * rrF), fmt = v => (cur?'$':'') + v.toLocaleString();
         rr[lk] = rv; setT(`teamKpi${m}`, fmt(kv)); setT(`teamMtd${m}`, fmt(mv)); setCol(`teamRr${m}`, fmt(rv), rv, kv, 'px-2.5 py-3 text-sm font-bold');
@@ -519,8 +479,7 @@
       setT('kpiOpenRate', `${agg.delivered > 0 ? ((agg.opened/agg.delivered)*100).toFixed(2) : '0.00'}% Open Rate`);
       setT('kpiClickRate', `${agg.delivered > 0 ? ((agg.clicked/agg.delivered)*100).toFixed(2) : '0.00'}% Click Rate`);
       setT('kpiBounceRate', `${agg.delivered > 0 ? ((agg.bounced/agg.delivered)*100).toFixed(2) : '0.00'}% bounce`);
-      setT('cardRrClicksSub', `RR: ${Math.round((agg.clicked || 0)*rrF).toLocaleString()}`);
-      setT('dateRangeNotice', `${s} – ${e}`);
+      setT('cardRrClicksSub', `RR: ${Math.round((agg.clicked || 0)*rrF).toLocaleString()}`); setT('dateRangeNotice', `${s} – ${e}`);
       renderEspTable(agg.esp, agg); renderEspIpBreakdown(agg.esp_ip_breakdown); renderBrandTable(agg); updateCharts(agg);
     }
 
@@ -531,57 +490,57 @@
       (isEspIpExpanded ? rows : getAdvertiserRollupRows(rows)).forEach(r => {
         if (r.is_overall || r.esp_ip?.toUpperCase().includes('OVERALL GRAND TOTAL')) { gS = r.signups || 0; gF = r.ftds || 0; hasOv = true; return; }
         if (r.is_total || r.esp_ip?.toUpperCase().startsWith('GRAND TOTAL')) html += `<tr class="bg-slate-100 font-bold text-slate-900"><td colspan="3" class="py-2 px-4 text-left uppercase">${r.esp_ip}</td><td class="py-2 px-4 text-right font-mono text-amber-600">${(r.signups||0).toLocaleString()}</td><td class="py-2 px-4 text-right font-mono text-indigo-600">${(r.ftds||0).toLocaleString()}</td></tr>`;
-        else { const br = isEspIpExpanded ? (r.brand || '-') : `<span class="text-slate-400 italic text-xs font-normal">All Brands (${r.brandCount || 1})</span>`; html += `<tr class="hover:bg-slate-50 bg-white"><td class="py-2 px-4 text-left font-medium text-slate-800">${r.esp_ip||'-'}</td><td class="py-2 px-4 text-left font-semibold text-slate-700">${r.advertiser||'-'}</td><td class="py-2 px-4 text-left">${br}</td><td class="py-2 px-4 text-right font-mono font-bold text-amber-600">${(r.signups||0).toLocaleString()}</td><td class="py-2 px-4 text-right font-mono font-bold text-indigo-600">${(r.ftds||0).toLocaleString()}</td></tr>`; if (!hasOv) { gS += r.signups || 0; gF += r.ftds || 0; } }
+        else { const br = isEspIpExpanded ? (r.brand || '-') : `<span class="text-slate-400 italic text-xs font-normal">All Brands (${r.brandCount||1})</span>`; html += `<tr class="hover:bg-slate-50 bg-white"><td class="py-2 px-4 text-left font-medium text-slate-800">${r.esp_ip||'-'}</td><td class="py-2 px-4 text-left font-semibold text-slate-700">${r.advertiser||'-'}</td><td class="py-2 px-4 text-left">${br}</td><td class="py-2 px-4 text-right font-mono font-bold text-amber-600">${(r.signups||0).toLocaleString()}</td><td class="py-2 px-4 text-right font-mono font-bold text-indigo-600">${(r.ftds||0).toLocaleString()}</td></tr>`; if (!hasOv) { gS += r.signups || 0; gF += r.ftds || 0; } }
       });
       tb.innerHTML = html; setT('espIpGrandSignups', gS.toLocaleString()); setT('espIpGrandFtds', gF.toLocaleString());
     }
 
     const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
     const getSortedEspDomains = esp => Object.values(espDomainStats[esp] || {}).sort((a,b) => (b.volume - a.volume) || a.domain.localeCompare(b.domain));
-    const getSortedEspCampaigns = esp => Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, signups:0, players:0 })).sort((a,b) => (b.volume - a.volume) || a.domain.localeCompare(b.domain));
     const openDomainsModal = (esp = 'ALL') => { activeDomainsModalEsp = esp || 'ALL'; $('domainsModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); setModalView('domains'); };
     const closeDomainsModal = () => { $('domainsModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
     const setDomainsModalTab = esp => { activeDomainsModalEsp = esp || 'ALL'; setModalView(modalView === 'brands' ? 'brands' : (modalView === 'campaigns' ? 'campaigns' : 'domains')); };
     const handleModalSearchInput = () => modalView === 'codes' ? renderCampaignCodesTable() : renderDomainsModalBody();
 
+    function buildCodeMap() { const m = {}; Object.entries(currentCampaignCodesMap || {}).forEach(([br, str]) => String(str || '').split(/[,;\s]+/).forEach(c => { const cc = c.trim().toUpperCase(); if (cc) m[cc] = br; })); return m; }
+    function resolveBrandFromCId(cid, codeMap) {
+      const c = String(cid || '').replace(/^Copy of\s+/i,'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'').trim();
+      const m = c.match(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?\d{3,4}([A-Za-z]+?)(?:[a-z]+)?$/) || c.match(/\d{3,4}([A-Za-z]+?)(?:[a-z])?$/), ex = m ? m[1].toUpperCase() : '';
+      if (ex && codeMap[ex]) return codeMap[ex];
+      const mt = c.match(/\d{3,4}([A-Za-z]+)$/), tail = mt ? mt[1].toUpperCase() : c.toUpperCase();
+      for (const code of Object.keys(codeMap).sort((a,b) => b.length - a.length)) if (tail === code || tail.startsWith(code)) return codeMap[code];
+      return '';
+    }
+    function getMergedEspCampaigns(esp) {
+      const codeMap = buildCodeMap(), list = Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, brand:resolveBrandFromCId(x.domain, codeMap), signups:0, players:0 })), byB = {};
+      list.forEach(it => { if (it.brand) (byB[it.brand.toLowerCase()] ||= []).push(it); });
+      Object.entries(byB).forEach(([bk, items]) => { const adv = espBrandAdvStats[esp]?.[bk]; if (!adv) return; distExact(items, adv.signups||0, it => it.clicks||it.opened||it.delivered, (it,v) => it.signups=v); distExact(items, adv.players||0, it => it.signups||it.clicks||it.delivered, (it,v) => it.players=v); });
+      return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
+    }
     function getMergedEspBrands(esp) {
-      const codeMap = {}, jsonBrands = {};
-      Object.entries(currentCampaignCodesMap || {}).forEach(([br, str]) => {
-        jsonBrands[br.toLowerCase()] = br;
-        String(str || '').split(/[,;\s]+/).forEach(c => { const cc = c.trim().toUpperCase(); if (cc) codeMap[cc] = br; });
-      });
-      const merged = {}, ensure = name => { const k = name.toLowerCase(); return merged[k] || (merged[k] = { brand: name, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 }); };
-      Object.values(espBrandStats[esp] || {}).forEach(m => {
-        const raw = String(m.domain || '').trim(), targetBrand = codeMap[raw.toUpperCase()] || jsonBrands[raw.toLowerCase()];
-        if (!targetBrand) return;
-        const row = ensure(targetBrand);
-        ['volume','delivered','softBounce','hardBounce','opened','clicks'].forEach(k => row[k] += m[k] || 0);
-      });
-      Object.values(espBrandAdvStats[esp] || {}).forEach(a => {
-        const targetBrand = jsonBrands[a.brand.toLowerCase()];
-        if (!targetBrand) return;
-        const row = ensure(targetBrand); row.signups += a.signups || 0; row.players += a.players || 0;
-      });
+      const codeMap = buildCodeMap(), jsonBrands = {}, merged = {}, ensure = n => merged[n.toLowerCase()] ||= { brand:n, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 };
+      Object.keys(currentCampaignCodesMap || {}).forEach(br => { jsonBrands[br.toLowerCase()] = br; });
+      Object.values(espBrandStats[esp] || {}).forEach(m => { const raw = String(m.domain||'').trim(), t = codeMap[raw.toUpperCase()] || jsonBrands[raw.toLowerCase()]; if (!t) return; const r = ensure(t); ['volume','delivered','softBounce','hardBounce','opened','clicks'].forEach(k => r[k] += m[k]||0); });
+      Object.values(espBrandAdvStats[esp] || {}).forEach(a => { const t = jsonBrands[a.brand.toLowerCase()]; if (!t) return; const r = ensure(t); r.signups += a.signups||0; r.players += a.players||0; });
       return Object.values(merged).sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.brand.localeCompare(b.brand));
     }
 
     function setModalView(view) {
       modalView = view; const isCodes = view === 'codes', isBrands = view === 'brands', isCamps = view === 'campaigns', s = $('domainsModalSearch');
-      if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : (isCamps ? 'Search campaign ID...' : 'Search domain...')); }
-      const backIco = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>';
-      setT('toggleCodesBtnText', isCodes ? 'Back to Domains' : 'Add Campaign codes');
-      $('toggleCodesBtnIcon').innerHTML = isCodes ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>';
-      setT('toggleBrandsBtnText', isBrands ? 'Back to Domains' : 'ESP/Brand');
-      $('toggleBrandsBtnIcon').innerHTML = isBrands ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>';
-      setT('toggleCampaignsBtnText', isCamps ? 'Back to Domains' : 'ESP/Campaign');
-      $('toggleCampaignsBtnIcon').innerHTML = isCamps ? backIco : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>';
+      if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : (isCamps ? 'Search C_ID or brand...' : 'Search domain...')); }
+      const back = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>';
+      [['Codes',isCodes,'Add Campaign codes','<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>'],
+       ['Brands',isBrands,'ESP/Brand','<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>'],
+       ['Campaigns',isCamps,'ESP/Campaign','<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>']].forEach(([k,act,lbl,p]) => {
+        setT(`toggle${k}BtnText`, act ? 'Back to Domains' : lbl); $(`toggle${k}BtnIcon`).innerHTML = ico(act ? back : p);
+      });
       $('domainsModalTabs').classList.toggle('hidden', isCodes); $('domainsModalBody').classList.toggle('hidden', isCodes); $('campaignCodesBody').classList.toggle('hidden', !isCodes);
       if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); updateSaveCooldownBtn(); }
       else renderDomainsModal();
     }
 
     function copyEspDomains(btn) {
-      const esp = btn?.dataset?.copyEsp, list = modalView === 'brands' ? getMergedEspBrands(esp).map(d => d.brand) : (modalView === 'campaigns' ? getSortedEspCampaigns(esp).map(d => d.domain) : getSortedEspDomains(esp).map(d => d.domain));
+      const esp = btn?.dataset?.copyEsp, list = (modalView === 'brands' ? getMergedEspBrands(esp).map(d => d.brand) : (modalView === 'campaigns' ? getMergedEspCampaigns(esp) : getSortedEspDomains(esp)).map(d => d.domain));
       if (!list.length) return;
       const txt = list.join('\n'), done = () => { const p = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = p, 1200); };
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => {});
@@ -591,8 +550,7 @@
     function renderCampaignCodesTable() {
       setT('campaignCodesPathLabel', `Path: ${getCampaignCodesPath()}`);
       const tb = $('campaignCodesTableBody'); if (!tb) return;
-      const q = ($('domainsModalSearch')?.value || '').trim().toLowerCase();
-      const list = [...new Set([...Object.keys(lastRenderedEspAgg?.brands || {}), ...Object.keys(currentCampaignCodesMap || {})])].sort((a,b) => a.localeCompare(b)).filter(b => !q || b.toLowerCase().includes(q) || (currentCampaignCodesMap[b] || '').toLowerCase().includes(q));
+      const q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), list = [...new Set([...Object.keys(lastRenderedEspAgg?.brands || {}), ...Object.keys(currentCampaignCodesMap || {})])].sort((a,b) => a.localeCompare(b)).filter(b => !q || b.toLowerCase().includes(q) || (currentCampaignCodesMap[b] || '').toLowerCase().includes(q));
       tb.innerHTML = list.length ? list.map((b, i) => `<tr class="hover:bg-slate-50 bg-white"><td class="w-12 py-2 px-3 text-center text-xs font-semibold text-slate-500">${i+1}</td><td class="py-2 px-4 text-left font-bold text-xs text-slate-900">${escHtml(b)}</td><td class="py-2 px-4 text-left text-xs font-medium text-slate-600">${escHtml(lastRenderedEspAgg?.brands?.[b]?.advertiser || '-')}</td><td class="py-2 px-4 text-left"><input type="text" data-brand="${escAttr(b)}" value="${escAttr(currentCampaignCodesMap[b] || '')}" oninput="currentCampaignCodesMap[this.dataset.brand]=this.value" onchange="this.value=this.value.trim().toUpperCase();currentCampaignCodesMap[this.dataset.brand]=this.value" placeholder="e.g. FAM" class="w-full max-w-xs px-3 py-1 text-xs font-mono font-bold uppercase bg-white border border-emerald-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"></td></tr>`).join('') : '<tr><td colspan="4" class="py-8 text-center text-slate-400 italic">No brands found.</td></tr>';
     }
 
@@ -603,26 +561,18 @@
       if (btn) { btn.disabled = true; btn.innerHTML = '<span class="inline-block animate-spin mr-1">↻</span> Saving...'; }
       if (st) { st.className = 'text-xs font-semibold text-emerald-700'; st.textContent = 'Saving to GitHub...'; }
       const res = await saveCampaignCodesToGithub(path, currentCampaignCodesMap);
-      if (res.ok) {
-        localStorage.setItem(SAVE_COOLDOWN_KEY, String(Date.now() + 5 * 60 * 1000));
-        updateSaveCooldownBtn();
-        if (st) { st.textContent = `✓ Saved successfully to ${path}!`; setTimeout(() => st.classList.add('hidden'), 4000); }
-      } else {
-        updateSaveCooldownBtn();
-        if (st) { st.className = 'text-xs font-semibold text-rose-600'; st.textContent = `Error: ${res.error || 'Failed to save'}`; }
-      }
+      if (res.ok) { localStorage.setItem(SAVE_COOLDOWN_KEY, String(Date.now() + 5 * 60 * 1000)); updateSaveCooldownBtn(); if (st) { st.textContent = `✓ Saved successfully to ${path}!`; setTimeout(() => st.classList.add('hidden'), 4000); } }
+      else { updateSaveCooldownBtn(); if (st) { st.className = 'text-xs font-semibold text-rose-600'; st.textContent = `Error: ${res.error || 'Failed to save'}`; } }
     }
 
     function renderDomainsModal() {
       const esps = getOrderedDomainEsps(), isB = modalView === 'brands', isC = modalView === 'campaigns', uniq = new Set();
-      const getItems = e => isB ? getMergedEspBrands(e) : (isC ? getSortedEspCampaigns(e) : getSortedEspDomains(e));
-      const getCnt = e => getItems(e).length, total = esps.reduce((a, e) => a + getCnt(e), 0);
+      const getItems = e => isB ? getMergedEspBrands(e) : (isC ? getMergedEspCampaigns(e) : getSortedEspDomains(e)), getCnt = e => getItems(e).length, total = esps.reduce((a, e) => a + getCnt(e), 0);
       esps.forEach(e => getItems(e).forEach(x => uniq.add((isB ? x.brand : x.domain).toLowerCase())));
       $('domainsModalCard').className = `modal-pop w-full ${(activeDomainsModalEsp === 'ALL' || isB || isC) ? 'max-w-6xl' : 'max-w-4xl'} max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden`;
       setT('domainsModalTitle', isB ? 'ESP / Brand' : (isC ? 'ESP / Campaign' : 'ESP / IP Breakdown'));
-      const unit = isB ? 'brands' : (isC ? 'campaigns' : 'domains');
-      setT('domainsModalSubtitle', activeDomainsModalEsp === 'ALL' ? `${esps.length} ESPs • ${total} total (${uniq.size} unique) • ${currentStartDate} to ${currentEndDate}` : `${EXCEL_SHORT_CODE[activeDomainsModalEsp] || activeDomainsModalEsp} • ${getCnt(activeDomainsModalEsp)} ${unit} • ${currentStartDate} to ${currentEndDate}`);
-      setT('domainsModalSource', isB ? `Source: ESP-Brand CSVs (${ebDays.found} of ${ebDays.total} days) & Advertiser Breakdown` : (isC ? `Source: ESP - Campaign CSVs (${ecDays.found} of ${ecDays.total} days)` : `Source: ESP - IP Breakdown CSVs (${bdDays.found} of ${bdDays.total} days)`));
+      setT('domainsModalSubtitle', activeDomainsModalEsp === 'ALL' ? `${esps.length} ESPs • ${total} total (${uniq.size} unique) • ${currentStartDate} to ${currentEndDate}` : `${EXCEL_SHORT_CODE[activeDomainsModalEsp] || activeDomainsModalEsp} • ${getCnt(activeDomainsModalEsp)} ${isB ? 'brands' : (isC ? 'campaigns' : 'domains')} • ${currentStartDate} to ${currentEndDate}`);
+      setT('domainsModalSource', isB ? `Source: ESP-Brand CSVs (${ebDays.found} of ${ebDays.total} days) & Advertiser Breakdown` : (isC ? `Source: ESP - Campaign CSVs (${ecDays.found} of ${ecDays.total} days) & Campaign Codes` : `Source: ESP - IP Breakdown CSVs (${bdDays.found} of ${bdDays.total} days)`));
       const tc = a => a ? 'px-3 py-1 rounded-xl text-xs font-bold bg-[#166534] text-white whitespace-nowrap cursor-pointer' : 'px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#14532d] hover:bg-[#dcfce7] border border-emerald-200 whitespace-nowrap cursor-pointer';
       $('domainsModalTabs').innerHTML = `<button type="button" onclick="setDomainsModalTab('ALL')" class="${tc(activeDomainsModalEsp==='ALL')}">All ESPs (${total})</button>` + esps.map(e => `<button type="button" data-esp="${escAttr(e)}" onclick="setDomainsModalTab(this.dataset.esp)" class="${tc(activeDomainsModalEsp===e)}">${escHtml((EXCEL_SHORT_CODE[e]||e).replace(/^ESP:\s*/i,''))} (${getCnt(e)})</button>`).join('');
       renderDomainsModalBody();
@@ -630,18 +580,20 @@
 
     function renderDomainsModalBody() {
       const body = $('domainsModalBody'); if (!body) return;
-      const isB = modalView === 'brands', isC = modalView === 'campaigns', has10 = isB || isC;
-      const q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), isS = activeDomainsModalEsp !== 'ALL', esps = isS ? [activeDomainsModalEsp] : getOrderedDomainEsps(), cards = [];
+      const isB = modalView === 'brands', isC = modalView === 'campaigns', has10 = isB || isC, q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), isS = activeDomainsModalEsp !== 'ALL', esps = isS ? [activeDomainsModalEsp] : getOrderedDomainEsps(), cards = [];
+      const tdR = (v, c = 'text-slate-700') => `<td class="py-1.5 px-3 text-right text-xs font-mono ${c}">${(v||0).toLocaleString()}</td>`;
       esps.forEach(esp => {
-        const raw = isB ? getMergedEspBrands(esp) : (isC ? getSortedEspCampaigns(esp) : getSortedEspDomains(esp));
-        const list = raw.map((d, i) => ({ ...d, num:i+1, label:isB?d.brand:d.domain })).filter(x => !q || x.label.toLowerCase().includes(q));
+        const raw = isB ? getMergedEspBrands(esp) : (isC ? getMergedEspCampaigns(esp) : getSortedEspDomains(esp));
+        const list = raw.map((d, i) => ({ ...d, num:i+1, label:isB?d.brand:d.domain })).filter(x => !q || x.label.toLowerCase().includes(q) || (isC && x.brand && x.brand.toLowerCase().includes(q)));
         if (q && !list.length && !isS) return;
         const tot = list.reduce((a,x) => ({ volume:a.volume+x.volume, delivered:a.delivered+x.delivered, softBounce:a.softBounce+x.softBounce, hardBounce:a.hardBounce+x.hardBounce, opened:a.opened+x.opened, clicks:a.clicks+x.clicks, signups:a.signups+(x.signups||0), players:a.players+(x.players||0) }), { volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 });
         const cols = has10 ? 10 : 8, extraTh = has10 ? '<th class="py-1.5 px-3 text-right text-xs font-bold">SIGNUPS</th><th class="py-1.5 px-3 text-right text-xs font-bold">PLAYERS</th>' : '';
-        const colName = isB ? 'Brand' : (isC ? 'C_ID' : 'Domain / Subdomain');
-        const rows = list.length ? list.map(x => `<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs ${isC?'font-mono':'font-semibold'} text-slate-900">${escHtml(x.label)}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-slate-800">${x.volume.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-slate-700">${x.delivered.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-amber-700">${x.softBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-rose-700">${x.hardBounce.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-emerald-700">${x.opened.toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono text-sky-700">${x.clicks.toLocaleString()}</td>${has10?`<td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-amber-600">${(x.signups||0).toLocaleString()}</td><td class="py-1.5 px-3 text-right text-xs font-mono font-bold text-indigo-600">${(x.players||0).toLocaleString()}</td>`:''}</tr>`).join('') : `<tr><td colspan="${cols}" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>`;
-        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td><td class="py-2 px-3 text-right font-mono">${tot.volume.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono">${tot.delivered.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-amber-700">${tot.softBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-rose-700">${tot.hardBounce.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-emerald-700">${tot.opened.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-sky-700">${tot.clicks.toLocaleString()}</td>${has10?`<td class="py-2 px-3 text-right font-mono text-amber-600">${tot.signups.toLocaleString()}</td><td class="py-2 px-3 text-right font-mono text-indigo-600">${tot.players.toLocaleString()}</td>`:''}</tr></tfoot>` : '';
-        cards.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${escHtml(esp)}</span><button type="button" data-copy-esp="${escAttr(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${escHtml(EXCEL_SHORT_CODE[esp] || `ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${colName}</th><th class="py-1.5 px-3 text-right text-xs font-bold">VOLUME</th><th class="py-1.5 px-3 text-right text-xs font-bold">Delivered</th><th class="py-1.5 px-3 text-right text-xs font-bold">Soft Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Hard Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Opened</th><th class="py-1.5 px-3 text-right text-xs font-bold">Clicks</th>${extraTh}</tr></thead><tbody>${rows}</tbody>${foot}</table></div></div>`);
+        const rows = list.length ? list.map(x => {
+          const lbl = isC && x.brand ? `${escHtml(x.label)} <span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans text-[10px] font-semibold">${escHtml(x.brand)}</span>` : escHtml(x.label);
+          return `<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs ${isC?'font-mono':'font-semibold'} text-slate-900">${lbl}</td>${tdR(x.volume,'font-bold text-slate-800')}${tdR(x.delivered)}${tdR(x.softBounce,'text-amber-700')}${tdR(x.hardBounce,'text-rose-700')}${tdR(x.opened,'text-emerald-700')}${tdR(x.clicks,'text-sky-700')}${has10?tdR(x.signups,'font-bold text-amber-600')+tdR(x.players,'font-bold text-indigo-600'):''}</tr>`;
+        }).join('') : `<tr><td colspan="${cols}" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>`;
+        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td>${tdR(tot.volume,'font-bold')}${tdR(tot.delivered,'font-bold')}${tdR(tot.softBounce,'text-amber-700 font-bold')}${tdR(tot.hardBounce,'text-rose-700 font-bold')}${tdR(tot.opened,'text-emerald-700 font-bold')}${tdR(tot.clicks,'text-sky-700 font-bold')}${has10?tdR(tot.signups,'text-amber-600 font-bold')+tdR(tot.players,'text-indigo-600 font-bold'):''}</tr></tfoot>` : '';
+        cards.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${escHtml(esp)}</span><button type="button" data-copy-esp="${escAttr(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${escHtml(EXCEL_SHORT_CODE[esp] || `ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${isB?'Brand':(isC?'C_ID':'Domain / Subdomain')}</th><th class="py-1.5 px-3 text-right text-xs font-bold">VOLUME</th><th class="py-1.5 px-3 text-right text-xs font-bold">Delivered</th><th class="py-1.5 px-3 text-right text-xs font-bold">Soft Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Hard Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Opened</th><th class="py-1.5 px-3 text-right text-xs font-bold">Clicks</th>${extraTh}</tr></thead><tbody>${rows}</tbody>${foot}</table></div></div>`);
       });
       body.innerHTML = cards.length ? `<div class="space-y-5">${cards.join('')}</div>` : '<div class="py-12 text-center text-slate-400 text-sm">No matches found.</div>';
     }
@@ -679,8 +631,7 @@
         });
         const a = lastRenderedEspAgg, fr = ws.addRow(['Grand total', `${slots} (${uniq.size} uniq.)`, (a.delivered||0)+(a.softBounce||0)+(a.hardBounce||0), a.delivered||0, a.softBounce||0, a.hardBounce||0, a.opened||0, a.clicked||0, a.espSignups||0, a.espPlayers||0]);
         fr.height = 24; fr.eachCell((c, k) => sty(c, { b:true, sz:10.5, fg:k<=4?'FF0F172A':(mCol[k]||'FF0F172A'), bg:'FFFFFFFF', al:k===1?'left':'right', fmt:k>=3?'#,##0':'', top:{ style:'medium', color:{ argb:'FF485C44' } }, bot:{ style:'thin', color:{ argb:'FFCBD5E1' } } }));
-        const url = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-        const lnk = Object.assign(document.createElement('a'), { href:url, download: currentStartDate===currentEndDate ? `Email_Performance_ESP_${currentStartDate}.xlsx` : `Email_Performance_ESP_${currentStartDate}_to_${currentEndDate}.xlsx` });
+        const url = URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), lnk = Object.assign(document.createElement('a'), { href:url, download: currentStartDate===currentEndDate ? `Email_Performance_ESP_${currentStartDate}.xlsx` : `Email_Performance_ESP_${currentStartDate}_to_${currentEndDate}.xlsx` });
         document.body.appendChild(lnk); lnk.click(); lnk.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (err) { alert('Error exporting Excel: ' + err.message); } finally { if (btn) { btn.disabled = false; setT('exportExcelBtnText', 'Export Excel'); } }
     }
