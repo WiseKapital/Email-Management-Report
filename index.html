@@ -51,11 +51,6 @@
         <div class="overflow-x-auto"><table class="w-full text-sm text-right esp-table"><thead><tr><th class="py-3 px-4 text-left font-bold text-xs uppercase">ESP ▲</th><th class="py-3 px-4">DOMAINS</th><th class="py-3 px-4">VOLUME</th><th class="py-3 px-4">Delivered</th><th class="py-3 px-4">Soft Bounce</th><th class="py-3 px-4">Hard Bounce</th><th class="py-3 px-4">Opened</th><th class="py-3 px-4">Clicks</th><th class="py-3 px-4">SIGNUPS</th><th class="py-3 px-4">PLAYERS</th></tr></thead><tbody id="espTableBody" class="text-slate-700"></tbody><tfoot id="espTableFoot"></tfoot></table></div>
       </section>
 
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-6 py-3.5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50"><div><div class="flex items-center gap-3"><h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">ESP / IP Breakdown</h3><button id="toggleEspIpBtn" onclick="toggleEspIpBreakdownDetails()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#1e293b] hover:bg-slate-700 text-white shadow-sm cursor-pointer"><span id="espIpBtnIcon">▾</span><span id="espIpBtnText">Show All</span></button></div><p class="text-xs text-slate-500 mt-0.5">Sign Ups & FTDs distribution by ESP / IP, Advertisers and Brands</p></div></div>
-        <div class="overflow-x-auto"><table id="espIpBreakdownTable" class="w-full text-sm excel-table"><thead><tr class="theme-header-aff text-white text-xs uppercase font-semibold"><th class="py-2.5 px-4 text-left">ESP / IP</th><th class="py-2.5 px-4 text-left">Advertisers</th><th class="py-2.5 px-4 text-left">Brands</th><th class="py-2.5 px-4 text-right">Sign Ups</th><th class="py-2.5 px-4 text-right">FTDs</th></tr></thead><tbody id="espIpBreakdownTableBody" class="text-slate-700"></tbody><tfoot class="border-t-2 border-slate-900 bg-slate-50 font-bold text-slate-900"><tr><td colspan="3" class="py-2.5 px-4 text-left uppercase">Overall Grand Total</td><td id="espIpGrandSignups" class="py-2.5 px-4 text-right font-mono text-amber-600">0</td><td id="espIpGrandFtds" class="py-2.5 px-4 text-right font-mono text-indigo-600">0</td></tr></tfoot></table></div>
-      </section>
-
       <div class="space-y-6"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">1. ESP Deliverability & Engagement Charts</h3><div id="chartsRow1" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider pt-2">2. Mailbox Domain Deliverability Charts</h3><div id="chartsRow2" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div></div>
     </div>
 
@@ -93,7 +88,7 @@
     const MONTH_NAMES = MONTH_KEYS.map(m => m.toUpperCase()), MESES_CAP = MONTH_KEYS.map(m => m[0].toUpperCase()+m.slice(1)), MIN_ALLOWED_DATE = '2026-07-01', START_YEAR = 2026;
     const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1':'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH':'ESP: SEGSH', 'MLJ (Mailjet) IP 1':'ESP: MLJ1', 'MLJ (Mailjet) IP 2':'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH':'ESP: MLJSH' };
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
-    let globalLoadedMonths = [], areDetailsExpanded = false, isEspIpExpanded = false, cachedDetailedBreakdownRows = [], chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
+    let globalLoadedMonths = [], areDetailsExpanded = false, chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
     let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
     let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null, saveCooldownTimer = null;
     const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {}, SAVE_COOLDOWN_KEY = 'save_codes_cooldown_until';
@@ -403,17 +398,6 @@
       agg.esp_ip_breakdown = rows; agg.profit = agg.revenue - agg.budget; return agg;
     }
 
-    function getAdvertiserRollupRows(rows) {
-      const map = {}, order = [], espGroups = {}, out = [];
-      rows.forEach(r => { if (r.is_total || r.is_overall) return; const k = `${r.esp_ip}___${r.advertiser}`; if (!map[k]) { map[k] = { esp_ip:r.esp_ip, advertiser:r.advertiser, brand:'All Brands', signups:0, ftds:0, brandCount:0 }; order.push(k); } map[k].signups += r.signups || 0; map[k].ftds += r.ftds || 0; map[k].brandCount++; });
-      order.forEach(k => { const it = map[k]; (espGroups[it.esp_ip] ||= []).push(it); });
-      let gSig = 0, gFtd = 0;
-      Object.entries(espGroups).forEach(([esp, items]) => { items.sort((a,b) => (b.signups+b.ftds*10)-(a.signups+a.ftds*10)); let sS = 0, sF = 0; items.forEach(it => { out.push(it); sS += it.signups; sF += it.ftds; }); out.push({ esp_ip:`GRAND TOTAL ${esp}`, advertiser:'', brand:'', signups:sS, ftds:sF, is_total:true }); gSig += sS; gFtd += sF; });
-      if (out.length) out.push({ esp_ip:'OVERALL GRAND TOTAL', advertiser:'', brand:'', signups:gSig, ftds:gFtd, is_total:true, is_overall:true });
-      return out;
-    }
-    function toggleEspIpBreakdownDetails() { isEspIpExpanded = !isEspIpExpanded; setT('espIpBtnText', isEspIpExpanded ? 'Collapse All' : 'Show All'); setT('espIpBtnIcon', isEspIpExpanded ? '▴' : '▾'); renderEspIpBreakdown(cachedDetailedBreakdownRows); }
-
     async function updateDashboardForDateRange() {
       $('dataStatusBadge')?.classList.add('hidden');
       const agg = aggJson(currentStartDate, currentEndDate);
@@ -488,19 +472,7 @@
       setT('kpiClickRate', `${agg.delivered > 0 ? ((agg.clicked/agg.delivered)*100).toFixed(2) : '0.00'}% Click Rate`);
       setT('kpiBounceRate', `${agg.delivered > 0 ? ((agg.bounced/agg.delivered)*100).toFixed(2) : '0.00'}% bounce`);
       setT('cardRrClicksSub', `RR: ${Math.round((agg.clicked || 0)*rrF).toLocaleString()}`); setT('dateRangeNotice', `${s} – ${e}`);
-      renderEspTable(agg.esp, agg); renderEspIpBreakdown(agg.esp_ip_breakdown); renderBrandTable(agg); updateCharts(agg);
-    }
-
-    function renderEspIpBreakdown(rows) {
-      cachedDetailedBreakdownRows = rows || []; const tb = $('espIpBreakdownTableBody'); if (!tb) return;
-      if (!rows?.length) { tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400 italic">No breakdown data available for this range.</td></tr>'; setT('espIpGrandSignups','0'); setT('espIpGrandFtds','0'); return; }
-      let html = '', gS = 0, gF = 0, hasOv = false;
-      (isEspIpExpanded ? rows : getAdvertiserRollupRows(rows)).forEach(r => {
-        if (r.is_overall || r.esp_ip?.toUpperCase().includes('OVERALL GRAND TOTAL')) { gS = r.signups || 0; gF = r.ftds || 0; hasOv = true; return; }
-        if (r.is_total || r.esp_ip?.toUpperCase().startsWith('GRAND TOTAL')) html += `<tr class="bg-slate-100 font-bold text-slate-900"><td colspan="3" class="py-2 px-4 text-left uppercase">${r.esp_ip}</td><td class="py-2 px-4 text-right font-mono text-amber-600">${(r.signups||0).toLocaleString()}</td><td class="py-2 px-4 text-right font-mono text-indigo-600">${(r.ftds||0).toLocaleString()}</td></tr>`;
-        else { const br = isEspIpExpanded ? (r.brand || '-') : `<span class="text-slate-400 italic text-xs font-normal">All Brands (${r.brandCount||1})</span>`; html += `<tr class="hover:bg-slate-50 bg-white"><td class="py-2 px-4 text-left font-medium text-slate-800">${r.esp_ip||'-'}</td><td class="py-2 px-4 text-left font-semibold text-slate-700">${r.advertiser||'-'}</td><td class="py-2 px-4 text-left">${br}</td><td class="py-2 px-4 text-right font-mono font-bold text-amber-600">${(r.signups||0).toLocaleString()}</td><td class="py-2 px-4 text-right font-mono font-bold text-indigo-600">${(r.ftds||0).toLocaleString()}</td></tr>`; if (!hasOv) { gS += r.signups || 0; gF += r.ftds || 0; } }
-      });
-      tb.innerHTML = html; setT('espIpGrandSignups', gS.toLocaleString()); setT('espIpGrandFtds', gF.toLocaleString());
+      renderEspTable(agg.esp, agg); renderBrandTable(agg); updateCharts(agg);
     }
 
     const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
