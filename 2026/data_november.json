@@ -4,11 +4,11 @@
   "total_days_in_month": 30,
   "days_elapsed": 30,
   "kpis": {
-    "budget": 934,
+    "budget": 1100,
     "signups": 450,
     "users": 40,
     "revenue": 4400,
-    "profit": 3466
+    "profit": 3300
   },
   "summary_mtd": {
     "delivered": 0,
@@ -16,11 +16,11 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 934.0,
+    "budget": 1100.0,
     "signups": 311,
     "users": 22,
     "revenue": 2775.01,
-    "profit": 1841.01,
+    "profit": 1675.01,
     "s2p_ratio": "1:14"
   },
   "advertisers_mtd": [
@@ -1093,11 +1093,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 7,
       "users": 1,
       "revenue": 107.1,
-      "profit": 75.97,
+      "profit": 70.43,
       "advertisers": {
         "LuckyBunny direct": {
           "signups": 3,
@@ -1158,11 +1158,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 13,
       "users": 3,
       "revenue": 130.91,
-      "profit": 99.78,
+      "profit": 94.24,
       "advertisers": {
         "LuckyBunny direct": {
           "signups": 3,
@@ -1286,11 +1286,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 8,
       "users": 0,
       "revenue": 67.5,
-      "profit": 36.37,
+      "profit": 30.83,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 5,
@@ -1385,11 +1385,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 15,
       "users": 0,
       "revenue": 82.5,
-      "profit": 51.37,
+      "profit": 45.83,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 10,
@@ -1516,11 +1516,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 4,
       "users": 1,
       "revenue": 150.0,
-      "profit": 118.87,
+      "profit": 113.33,
       "advertisers": {
         "GameTime Digital": {
           "signups": 2,
@@ -1602,11 +1602,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 7,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 4,
@@ -1695,11 +1695,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 10,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "BASHER AGENCY": {
           "signups": 3,
@@ -1786,11 +1786,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 13,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 3,
@@ -1907,11 +1907,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 17,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 3,
@@ -2052,11 +2052,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 9,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 2,
@@ -2155,11 +2155,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 3,
       "users": 1,
       "revenue": 125.0,
-      "profit": 93.87,
+      "profit": 88.33,
       "advertisers": {
         "Eskhol Real_LoneS": {
           "signups": -1,
@@ -2258,11 +2258,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 22,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 9,
@@ -2357,11 +2357,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 4,
       "users": 1,
       "revenue": 125.0,
-      "profit": 93.87,
+      "profit": 88.33,
       "advertisers": {
         "GameTime Digital": {
           "signups": 2,
@@ -2456,11 +2456,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 6,
       "users": 0,
       "revenue": 134.86,
-      "profit": 103.73,
+      "profit": 98.19,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 2,
@@ -2535,11 +2535,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 7,
       "users": 1,
       "revenue": 147.12,
-      "profit": 115.99,
+      "profit": 110.45,
       "advertisers": {
         "B2S": {
           "signups": 1,
@@ -2625,11 +2625,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 12,
       "users": 1,
       "revenue": 159.38,
-      "profit": 128.25,
+      "profit": 122.71,
       "advertisers": {
         "B2S": {
           "signups": 2,
@@ -2740,11 +2740,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 16,
       "users": 3,
       "revenue": 171.64,
-      "profit": 140.51,
+      "profit": 134.97,
       "advertisers": {
         "B2S": {
           "signups": 2,
@@ -2926,11 +2926,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 5,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "CardCrush": {
           "signups": 4,
@@ -2980,11 +2980,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 7,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 4,
@@ -3073,11 +3073,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 9,
       "users": 1,
       "revenue": 200.0,
-      "profit": 168.87,
+      "profit": 163.33,
       "advertisers": {
         "GameTime Digital": {
           "signups": 3,
@@ -3176,11 +3176,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 4,
       "users": 0,
       "revenue": 86.4,
-      "profit": 55.27,
+      "profit": 49.73,
       "advertisers": {
         "BASHER AGENCY": {
           "signups": -1,
@@ -3271,11 +3271,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 5,
       "users": 0,
       "revenue": 95.04,
-      "profit": 63.91,
+      "profit": 58.37,
       "advertisers": {
         "BASHER AGENCY": {
           "signups": -1,
@@ -3366,11 +3366,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 10,
       "users": 3,
       "revenue": 106.56,
-      "profit": 75.43,
+      "profit": 69.89,
       "advertisers": {
         "GAMETIME DIGITAL": {
           "signups": 4,
@@ -3524,11 +3524,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 10,
       "users": 2,
       "revenue": 198.0,
-      "profit": 166.87,
+      "profit": 161.33,
       "advertisers": {
         "GameTime Digital": {
           "signups": 4,
@@ -3634,11 +3634,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 29,
       "users": 2,
       "revenue": 288.0,
-      "profit": 256.87,
+      "profit": 251.33,
       "advertisers": {
         "GameTime Digital": {
           "signups": 4,
@@ -3759,11 +3759,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.22,
+      "budget": 36.67,
       "signups": 10,
       "users": 1,
       "revenue": 200.0,
-      "profit": 168.78,
+      "profit": 163.33,
       "advertisers": {
         "ALL IN AFFILIATES": {
           "signups": 1,
@@ -3835,11 +3835,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 6,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 3,
@@ -3915,11 +3915,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 14,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 2,
@@ -4055,11 +4055,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.13,
+      "budget": 36.67,
       "signups": 14,
       "users": 0,
       "revenue": 0.0,
-      "profit": -31.13,
+      "profit": -36.67,
       "advertisers": {
         "GameTime Digital": {
           "signups": 3,
@@ -4179,11 +4179,11 @@
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 31.14,
+      "budget": 36.57,
       "signups": 15,
       "users": 1,
       "revenue": 200.0,
-      "profit": 168.86,
+      "profit": 163.43,
       "advertisers": {
         "SWEEPDREAMS": {
           "signups": 6,
