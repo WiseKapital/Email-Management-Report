@@ -1,0 +1,48 @@
+﻿ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain
+MLJ (Mailjet) IP 1,3650,3647,3,0,681,6,
+MLJ12311KINGZa,3650,3647,3,0,681,6,yahomagazine.com
+MLJ (Mailjet) IP 2,3650,3644,6,0,731,1,
+MLJ22311PULBa,3650,3644,6,0,731,1,igamingnewz.com
+MLJ (Mailjet) IP 3 / SH,0,0,0,0,0,0,
+SEG (Sendgrid) IP 1,6593,6566,13,14,183,37,
+SEG2311PULa,6593,6566,13,14,127,1,am.royalzclub.com
+SEG1031BUNa,0,0,0,0,0,1,am.royalzclub.com
+SEG1103BUNa,0,0,0,0,0,2,royalzclub.com
+SEG1104ROXa,0,0,0,0,1,0,newz4today.com
+SEG1106CARDa,0,0,0,0,2,0,newz4today.com
+SEG1109BUNa,0,0,0,0,1,0,royalzclub.com
+SEG1109HELa,0,0,0,0,1,0,igamingnewz.com
+SEG1110KINGa,0,0,0,0,1,0,newz4today.com
+SEG1113ROXa,0,0,0,0,0,1,am.royalzclub.com
+SEG1114ROXa,0,0,0,0,1,0,am.royalzclub.com
+SEG1115ROLLa,0,0,0,0,1,0,newz4today.com
+SEG1118CRASa,0,0,0,0,1,8,am.royalzclub.com
+SEG1119LMEa,0,0,0,0,4,1,am.royalzclub.com
+SEG111LMEa,0,0,0,0,2,2,igamingnewz.com
+SEG2011BUNa,0,0,0,0,7,6,royalzclub.com
+SEG2111BUNa,0,0,0,0,18,13,royalzclub.com
+SEG2211BLZa,0,0,0,0,16,2,newz4today.com
+SEG (Sendgrid) IP 2 / SH,7006,6992,6,8,258,21,
+SEGSH2311CASIa,7006,6992,6,8,185,15,newz4today.com
+SEGSH1023FAMa,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH1026KINGZa,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH1028BIGa,0,0,0,0,1,0,newz4today.com
+SEGSH1104LMEa,0,0,0,0,1,0,newz4today.com
+SEGSH1105ROXa,0,0,0,0,1,0,newz4today.com
+SEGSH1106ROLa,0,0,0,0,2,0,newz4today.com
+SEGSH1107POLYa,0,0,0,0,1,0,royalzclub.com
+SEGSH1109BIGa,0,0,0,0,1,0,newz4today.com
+SEGSH1110LAVa,0,0,0,0,2,0,royalzclub.com
+SEGSH1110POLYa,0,0,0,0,3,0,newz4today.com
+SEGSH1112PULZa,0,0,0,0,2,0,royalzclub.com
+SEGSH1116ROL,0,0,0,0,4,0,royalzclub.com
+SEGSH1117CARDa,0,0,0,0,0,1,newz4today.com
+SEGSH1117FAMa,0,0,0,0,10,2,royalzclub.com
+SEGSH1118ROXa,0,0,0,0,10,0,newz4today.com
+SEGSH1119PUNa,0,0,0,0,1,0,newz4today.com
+SEGSH111CHAa,0,0,0,0,3,1,newz4today.com
+SEGSH113LMEa,0,0,0,0,1,1,royalzclub.com
+SEGSH114LMEa,0,0,0,0,3,0,royalzclub.com
+SEGSH2011BIGa,0,0,0,0,7,0,newz4today.com
+SEGSH2111BIGa,0,0,0,0,7,0,newz4today.com
+SEGSH2211CHAa,0,0,0,0,11,1,newz4today.com

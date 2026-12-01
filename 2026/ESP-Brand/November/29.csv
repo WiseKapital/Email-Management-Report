@@ -1,15 +1,28 @@
 ﻿ESP/Brand,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks
 MLJ (Mailjet) IP 1,0,0,0,0,0,0
-MLJ (Mailjet) IP 2,3500,3491,9,0,55,6
-BABA,3500,3491,9,0,55,6
+MLJ (Mailjet) IP 2,3500,3491,9,0,58,6
+Baba,3500,3491,9,0,58,6
 MLJ (Mailjet) IP 3 / SH,0,0,0,0,0,0
-SEG (Sendgrid) IP 1,5356,5325,15,16,84,31
-CASI,5014,4984,14,16,47,11
-BUN,342,341,1,0,33,19
+SEG (Sendgrid) IP 1,5356,5325,15,16,94,32
+Casinio,5014,4984,14,16,47,11
+LuckyBunny,342,341,1,0,33,19
+Big Pirates,0,0,0,0,1,0
+CardCrush,0,0,0,0,2,0
 FAM,0,0,0,0,4,0
-LME,0,0,0,0,0,1
-SEG (Sendgrid) IP 2 / SH,5009,4992,8,9,536,27
+HEL,0,0,0,0,1,0
+Lucky.Me,0,0,0,0,2,2
+REA,0,0,0,0,2,0
+RoxyMoxy,0,0,0,0,2,0
+SEG (Sendgrid) IP 2 / SH,5009,4992,8,9,550,29
 PUL,5009,4992,8,9,499,6
-BIG,0,0,0,0,26,19
-CASI,0,0,0,0,6,1
-SWEE,0,0,0,0,5,1
+Big Pirates,0,0,0,0,26,19
+Casinio,0,0,0,0,6,1
+HEL,0,0,0,0,1,0
+KINGZ,0,0,0,0,2,1
+LAV,0,0,0,0,1,0
+Lucky.Me,0,0,0,0,2,0
+PolyCasino,0,0,0,0,2,0
+PULZ,0,0,0,0,1,0
+ROL,0,0,0,0,4,0
+RoxyMoxy,0,0,0,0,1,1
+Sweet Sweeps,0,0,0,0,5,1
