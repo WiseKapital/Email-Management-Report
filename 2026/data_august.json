@@ -1,14 +1,14 @@
 {
-  "month": "December",
+  "month": "August",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 1,
+  "days_elapsed": 31,
   "kpis": {
-    "budget": 934,
-    "signups": 450,
+    "budget": 1100,
+    "signups": 500,
     "users": 40,
     "revenue": 4400,
-    "profit": 3466
+    "profit": 3300
   },
   "summary_mtd": {
     "delivered": 0,
@@ -16,107 +16,72 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 30.13,
-    "signups": 4,
-    "users": 0,
-    "revenue": 0.0,
-    "profit": -30.13,
-    "s2p_ratio": "0:4"
+    "budget": 980.0,
+    "signups": 429,
+    "users": 27,
+    "revenue": 3349.61,
+    "profit": 2369.61,
+    "s2p_ratio": "1:16"
   },
   "advertisers_mtd": [
     {
       "advertiser": "GameTime Digital",
-      "signups": 1,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:1"
+      "signups": 269,
+      "users": 22,
+      "revenue": 2599.61,
+      "s2p": "1:12"
     },
     {
-      "advertiser": "LuckyBunny direct",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "advertiser": "CHANCED",
+      "signups": 82,
+      "users": 2,
+      "revenue": 300.0,
+      "s2p": "1:41"
     },
     {
-      "advertiser": "CardCrush",
+      "advertiser": "AFF 66",
+      "signups": 35,
+      "users": 2,
+      "revenue": 300.0,
+      "s2p": "1:18"
+    },
+    {
+      "advertiser": "Basher Agency",
+      "signups": 15,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:15"
+    },
+    {
+      "advertiser": "Splash",
+      "signups": 13,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:13"
+    },
+    {
+      "advertiser": "ALL IN AFFILIATES",
+      "signups": 7,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:7"
+    },
+    {
+      "advertiser": "CoinsRoyale",
+      "signups": 5,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:5"
+    },
+    {
+      "advertiser": "EPC",
       "signups": 3,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:3"
     },
     {
-      "advertiser": "Basher Agency",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "B2S",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "SWEEPDREAMS",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "CHANCED",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "Eskhol Real_LoneS",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "AFF 66",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "SPLASH",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
       "advertiser": "Purify",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "CoinsRoyale",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "advertiser": "EPC",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
@@ -128,451 +93,390 @@
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
-    },
-    {
-      "advertiser": "Eskhol Real_LoneS LoneStar",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
     }
   ],
   "brands_mtd": [
     {
-      "brand": "LuckyBunny direct",
-      "advertiser": "LuckyBunny direct",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "The Boss",
+      "advertiser": "GameTime Digital",
+      "signups": 10,
+      "users": 3,
+      "revenue": 510.0,
+      "s2p": "1:3"
     },
     {
-      "brand": "Lucky.Me",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "LavishLuck",
+      "advertiser": "GameTime Digital",
+      "signups": 45,
+      "users": 2,
+      "revenue": 360.0,
+      "s2p": "1:22"
     },
     {
-      "brand": "Casinio",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "Chanced Punt",
+      "advertiser": "CHANCED",
+      "signups": 82,
+      "users": 2,
+      "revenue": 300.0,
+      "s2p": "1:41"
     },
     {
-      "brand": "hellomillions",
-      "advertiser": "B2S",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "LuckyBunny",
+      "advertiser": "GameTime Digital",
+      "signups": 25,
+      "users": 2,
+      "revenue": 240.0,
+      "s2p": "1:12"
     },
     {
-      "brand": "cardcrush_direct",
-      "advertiser": "CardCrush",
+      "brand": "Jackpotgo",
+      "advertiser": "GameTime Digital",
+      "signups": 22,
+      "users": 1,
+      "revenue": 170.0,
+      "s2p": "1:22"
+    },
+    {
+      "brand": "Mega Bonanza",
+      "advertiser": "GameTime Digital",
       "signups": 3,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:3"
+      "users": 1,
+      "revenue": 160.0,
+      "s2p": "1:3"
     },
     {
-      "brand": "spinblitz",
-      "advertiser": "B2S",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "CrashMania",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "CardCrush",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Mega Spinz",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Big Pirates",
-      "advertiser": "SWEEPDREAMS",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "Sixty6",
+      "advertiser": "AFF 66",
+      "signups": 13,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:13"
     },
     {
       "brand": "Baba",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "advertiser": "GameTime Digital",
+      "signups": 9,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:9"
     },
     {
-      "brand": "Acebet",
-      "advertiser": "ACEBET",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "SweepJungle",
+      "advertiser": "AFF 66",
+      "signups": 22,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:22"
+    },
+    {
+      "brand": "splashcoins",
+      "advertiser": "Splash",
+      "signups": 13,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:13"
+    },
+    {
+      "brand": "Go Go Gold Win",
+      "advertiser": "GameTime Digital",
+      "signups": 5,
+      "users": 1,
+      "revenue": 140.0,
+      "s2p": "1:5"
+    },
+    {
+      "brand": "WiseSpin",
+      "advertiser": "GameTime Digital",
+      "signups": 3,
+      "users": 1,
+      "revenue": 140.0,
+      "s2p": "1:3"
+    },
+    {
+      "brand": "BankRolla",
+      "advertiser": "GameTime Digital",
+      "signups": 22,
+      "users": 1,
+      "revenue": 140.0,
+      "s2p": "1:22"
+    },
+    {
+      "brand": "CoinsBack",
+      "advertiser": "GameTime Digital",
+      "signups": 5,
+      "users": 1,
+      "revenue": 130.0,
+      "s2p": "1:5"
+    },
+    {
+      "brand": "Rolla",
+      "advertiser": "GameTime Digital",
+      "signups": 9,
+      "users": 1,
+      "revenue": 125.0,
+      "s2p": "1:9"
+    },
+    {
+      "brand": "VegasWays",
+      "advertiser": "GameTime Digital",
+      "signups": 4,
+      "users": 1,
+      "revenue": 125.0,
+      "s2p": "1:4"
+    },
+    {
+      "brand": "Dorados",
+      "advertiser": "GameTime Digital",
+      "signups": 31,
+      "users": 1,
+      "revenue": 120.0,
+      "s2p": "1:31"
+    },
+    {
+      "brand": "Zunado",
+      "advertiser": "GameTime Digital",
+      "signups": 16,
+      "users": 1,
+      "revenue": 85.0,
+      "s2p": "1:16"
+    },
+    {
+      "brand": "Mega Spinz",
+      "advertiser": "GameTime Digital",
+      "signups": 11,
+      "users": 4,
+      "revenue": 4.61,
+      "s2p": "1:3"
     },
     {
       "brand": "7Bit Casino",
       "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
+      "signups": 2,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Ice Casino",
-      "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Coins Royale sweeps",
-      "advertiser": "COINSROYALE",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:2"
     },
     {
       "brand": "LavishLuck Sweepstakes Casino",
-      "advertiser": "BASHER AGENCY",
-      "signups": 0,
+      "advertiser": "Basher Agency",
+      "signups": 9,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:9"
     },
     {
-      "brand": "LavishLuck",
-      "advertiser": "GAMETIME DIGITAL",
+      "brand": "High5Casino",
+      "advertiser": "GameTime Digital",
       "signups": 1,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:1"
     },
     {
-      "brand": "LoneStar sweepstake casino",
-      "advertiser": "Eskhol_Real_LoneS",
-      "signups": 0,
+      "brand": "Greenluck",
+      "advertiser": "Basher Agency",
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "LuckyBunny",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "brand": "ChipNWin",
+      "advertiser": "GameTime Digital",
+      "signups": 23,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:23"
     },
     {
-      "brand": "Chanced",
-      "advertiser": "CHANCED",
-      "signups": 0,
+      "brand": "FreeSpin",
+      "advertiser": "GameTime Digital",
+      "signups": 2,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:2"
     },
     {
-      "brand": "Casino Smartlink",
+      "brand": "FS Casino",
       "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
+      "signups": 3,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:3"
     },
     {
-      "brand": "mcluck",
-      "advertiser": "B2S",
-      "signups": 0,
+      "brand": "Casino.Click",
+      "advertiser": "GameTime Digital",
+      "signups": 2,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:2"
     },
     {
-      "brand": "LuckyZino",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "brand": "Coins Royale sweeps",
+      "advertiser": "CoinsRoyale",
+      "signups": 5,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:5"
     },
     {
-      "brand": "PolyCasino",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "brand": "LuckyZino Sweepstakes Casino",
+      "advertiser": "Basher Agency",
+      "signups": 4,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:4"
     },
     {
-      "brand": "playfame",
-      "advertiser": "B2S",
-      "signups": 0,
+      "brand": "Luckyvibe",
+      "advertiser": "Basher Agency",
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "Real Prize(Eskhol)",
-      "advertiser": "Eskhol_Real_LoneS",
-      "signups": 0,
+      "brand": "McLuck",
+      "advertiser": "GameTime Digital",
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "Rivo",
+      "brand": "Rooster.bet CA",
+      "advertiser": "GameTime Digital",
+      "signups": 4,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:4"
+    },
+    {
+      "brand": "Real Prize",
+      "advertiser": "GameTime Digital",
+      "signups": 1,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:1"
+    },
+    {
+      "brand": "Seven Casino",
       "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "Rolla",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "brand": "SweepShark",
+      "advertiser": "GameTime Digital",
+      "signups": 6,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:6"
     },
     {
-      "brand": "Punt",
-      "advertiser": "CHANCED",
-      "signups": 0,
+      "brand": "Spree",
+      "advertiser": "EPC",
+      "signups": 2,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:2"
     },
     {
-      "brand": "Rolling Riches",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "RoxyMoxy",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Sixty6",
-      "advertiser": "AFF 66",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Smash Casino",
+      "brand": "SpinRise",
       "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "Spinblitz SEO",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "brand": "Sweet Sweep",
+      "advertiser": "GameTime Digital",
+      "signups": 7,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:7"
     },
     {
-      "brand": "splashcoins",
-      "advertiser": "SPLASH",
-      "signups": 0,
+      "brand": "SweepSpotGameTime",
+      "advertiser": "EPC",
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
-      "brand": "SweepJungle",
-      "advertiser": "AFF 66",
-      "signups": 0,
+      "brand": "theWinZone",
+      "advertiser": "GameTime Digital",
+      "signups": 2,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Sweet Sweeps",
-      "advertiser": "BASHER AGENCY",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "General",
-      "advertiser": "CHANCED",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:2"
     }
   ],
   "esp_mtd_totals": [
     {
-      "esp_ip": "MLJ (Mailjet) IP 2",
-      "advertiser": "GAMETIME DIGITAL",
-      "brand": "LavishLuck",
-      "signups": 1,
-      "ftds": 0
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
-      "advertiser": "",
-      "brand": "",
+      "esp": "MLJ (Mailjet) IP 1",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
       "signups": 0,
-      "ftds": 0,
-      "is_total": true
+      "players": 0,
+      "domains": {}
     },
     {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
-      "advertiser": "",
-      "brand": "",
-      "signups": 1,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
-      "advertiser": "",
-      "brand": "",
+      "esp": "MLJ (Mailjet) IP 2",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
       "signups": 0,
-      "ftds": 0,
-      "is_total": true
+      "players": 0,
+      "domains": {}
     },
     {
-      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
-      "advertiser": "",
-      "brand": "",
+      "esp": "MLJ (Mailjet) IP 3 / SH",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
       "signups": 0,
-      "ftds": 0,
-      "is_total": true
+      "players": 0,
+      "domains": {}
     },
     {
-      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
-      "advertiser": "",
-      "brand": "",
+      "esp": "SEG (Sendgrid) IP 1",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
       "signups": 0,
-      "ftds": 0,
-      "is_total": true
+      "players": 0,
+      "domains": {}
     },
     {
-      "esp_ip": "OVERALL GRAND TOTAL",
-      "advertiser": "",
-      "brand": "",
-      "signups": 1,
-      "ftds": 0,
-      "is_total": true,
-      "is_overall": true
+      "esp": "SEG (Sendgrid) IP 2 / SH",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "signups": 0,
+      "players": 0,
+      "domains": {}
     }
   ],
-  "esp_ip_breakdown": {
-    "by_row": [
-      {
-        "esp_ip": "MLJ (Mailjet) IP 2",
-        "advertiser": "GAMETIME DIGITAL",
-        "brand": "LavishLuck",
-        "signups": 1,
-        "ftds": 0
-      },
-      {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
-        "advertiser": "",
-        "brand": "",
-        "signups": 0,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
-        "advertiser": "",
-        "brand": "",
-        "signups": 1,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
-        "advertiser": "",
-        "brand": "",
-        "signups": 0,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
-        "advertiser": "",
-        "brand": "",
-        "signups": 0,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
-        "advertiser": "",
-        "brand": "",
-        "signups": 0,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "OVERALL GRAND TOTAL",
-        "advertiser": "",
-        "brand": "",
-        "signups": 1,
-        "ftds": 0,
-        "is_total": true,
-        "is_overall": true
-      }
-    ],
-    "overall": {
-      "signups": 1,
-      "ftds": 0
-    }
-  },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 1,
-      "users": 0
+      "signups": 147,
+      "users": 12
     },
     "jessie": {
-      "signups": 0,
-      "users": 0
+      "signups": 171,
+      "users": 5
     },
     "signups_by_advertiser": {
       "ACEBET": {
@@ -581,36 +485,26 @@
         "total": 0
       },
       "AFF 66": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "andrea": 9,
+        "jessie": 10,
+        "total": 19
       },
       "ALL IN AFFILIATES": {
         "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "B2S": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "jessie": 6,
+        "total": 6
       },
       "BASHER AGENCY": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "andrea": 3,
+        "jessie": 2,
+        "total": 5
       },
       "CHANCED": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "andrea": 4,
+        "jessie": 37,
+        "total": 41
       },
       "COINSROYALE": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "CardCrush": {
         "andrea": 0,
         "jessie": 0,
         "total": 0
@@ -620,20 +514,10 @@
         "jessie": 0,
         "total": 0
       },
-      "Eskhol Real_LoneS": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
       "GAMETIME DIGITAL": {
-        "andrea": 1,
-        "jessie": 0,
-        "total": 1
-      },
-      "LuckyBunny direct": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "andrea": 131,
+        "jessie": 115,
+        "total": 246
       },
       "PURIFY": {
         "andrea": 0,
@@ -642,13 +526,8 @@
       },
       "SPLASH": {
         "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "SWEEPDREAMS": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "jessie": 1,
+        "total": 1
       }
     },
     "users_by_advertiser": {
@@ -658,16 +537,11 @@
         "total": 0
       },
       "AFF 66": {
-        "andrea": 0,
+        "andrea": 1,
         "jessie": 0,
-        "total": 0
+        "total": 1
       },
       "ALL IN AFFILIATES": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "B2S": {
         "andrea": 0,
         "jessie": 0,
         "total": 0
@@ -679,15 +553,10 @@
       },
       "CHANCED": {
         "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "jessie": 1,
+        "total": 1
       },
       "COINSROYALE": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "CardCrush": {
         "andrea": 0,
         "jessie": 0,
         "total": 0
@@ -697,20 +566,10 @@
         "jessie": 0,
         "total": 0
       },
-      "Eskhol Real_LoneS": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
       "GAMETIME DIGITAL": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
-      },
-      "LuckyBunny direct": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
+        "andrea": 11,
+        "jessie": 4,
+        "total": 15
       },
       "PURIFY": {
         "andrea": 0,
@@ -721,48 +580,301 @@
         "andrea": 0,
         "jessie": 0,
         "total": 0
-      },
-      "SWEEPDREAMS": {
-        "andrea": 0,
-        "jessie": 0,
-        "total": 0
       }
     }
   },
   "daily_records": [
     {
-      "date": "2026-12-01",
+      "date": "2026-08-01",
       "delivered": 0,
       "bounced": 0,
       "opened": 0,
       "clicked": 0,
       "unsub": 0,
-      "budget": 30.13,
-      "signups": 4,
-      "users": 0,
-      "revenue": 0.0,
-      "profit": -30.13,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
       "advertisers": {
         "GameTime Digital": {
+          "signups": 26,
+          "users": 15,
+          "revenue": 316.0990232974911
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 1,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 2,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 1,
+          "revenue": 11.538461538461538
+        },
+        "ALL IN AFFILIATES": {
+          "signups": 4,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Basher Agency": {
+          "signups": 4,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CoinsRoyale": {
           "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
-        "CardCrush": {
-          "signups": 3,
+        "EPC": {
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         }
       },
       "brands": {
-        "cardcrush_direct": {
-          "advertiser": "CardCrush",
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 1,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
           "signups": 3,
+          "users": 1,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 7.7272727272727275
+        },
+        "Mega Bonanza": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 53.33333333333333
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 1,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 1,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 1,
+          "revenue": 11.538461538461538
+        },
+        "Go Go Gold Win": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 28.0
+        },
+        "WiseSpin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 46.666666666666664
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 6.363636363636364
+        },
+        "CoinsBack": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 26.0
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 13.888888888888888
+        },
+        "VegasWays": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 31.25
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 0.4190909090909091
+        },
+        "7Bit Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
-        "LavishLuck": {
-          "advertiser": "GAMETIME DIGITAL",
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "High5Casino": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Greenluck": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "FreeSpin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "FS Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Casino.Click": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Coins Royale sweeps": {
+          "advertiser": "CoinsRoyale",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyZino Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Luckyvibe": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "McLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Rooster.bet CA": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Real Prize": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Seven Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Spree": {
+          "advertiser": "EPC",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SpinRise": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepSpotGameTime": {
+          "advertiser": "EPC",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "theWinZone": {
+          "advertiser": "GameTime Digital",
           "signups": 1,
           "users": 0,
           "revenue": 0.0
@@ -770,26 +882,3307 @@
       },
       "ops": {
         "andrea": {
-          "signups": 1,
+          "signups": 5,
           "users": 0
         },
         "jessie": {
-          "signups": 0,
-          "users": 0
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-02",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 23,
+          "users": 4,
+          "revenue": 316.0990232974911
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 1,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "ALL IN AFFILIATES": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Basher Agency": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CoinsRoyale": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "EPC": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
         }
       },
-      "esp_ip_breakdown": [
-        {
-          "esp_ip": "MLJ (Mailjet) IP 2",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "LavishLuck",
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
           "signups": 1,
-          "ftds": 0
+          "users": 1,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 1,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 1,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Mega Bonanza": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 53.33333333333333
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Go Go Gold Win": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 28.0
+        },
+        "WiseSpin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 46.666666666666664
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "CoinsBack": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 26.0
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "VegasWays": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 31.25
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 0.4190909090909091
+        },
+        "7Bit Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "FreeSpin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "FS Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Casino.Click": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Coins Royale sweeps": {
+          "advertiser": "CoinsRoyale",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyZino Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Rooster.bet CA": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Spree": {
+          "advertiser": "EPC",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "theWinZone": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
         }
-      ],
-      "esp_ip_summary": {
-        "signups": 1,
-        "ftds": 0
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-03",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 20,
+          "users": 2,
+          "revenue": 316.0990232974911
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ALL IN AFFILIATES": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CoinsRoyale": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Mega Bonanza": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 53.33333333333333
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Go Go Gold Win": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 28.0
+        },
+        "WiseSpin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 46.666666666666664
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "CoinsBack": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 26.0
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "VegasWays": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 31.25
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "FS Casino": {
+          "advertiser": "ALL IN AFFILIATES",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Coins Royale sweeps": {
+          "advertiser": "CoinsRoyale",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyZino Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Rooster.bet CA": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-04",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 18,
+          "users": 1,
+          "revenue": 216.09902329749104
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CoinsRoyale": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Go Go Gold Win": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 28.0
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "CoinsBack": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 26.0
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "VegasWays": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 31.25
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 1,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Coins Royale sweeps": {
+          "advertiser": "CoinsRoyale",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyZino Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Rooster.bet CA": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-05",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 16,
+          "users": 0,
+          "revenue": 184.84902329749104
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CoinsRoyale": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Go Go Gold Win": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 28.0
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "CoinsBack": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 26.0
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Coins Royale sweeps": {
+          "advertiser": "CoinsRoyale",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-06",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 14,
+          "users": 0,
+          "revenue": 130.84902329749102
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SweepShark": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-07",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 13,
+          "users": 0,
+          "revenue": 130.84902329749102
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-08",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 12,
+          "users": 0,
+          "revenue": 130.84902329749102
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-09",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 12,
+          "users": 0,
+          "revenue": 130.84902329749102
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Basher Agency": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "Baba": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 16.666666666666664
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Rolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 13.888888888888888
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "LavishLuck Sweepstakes Casino": {
+          "advertiser": "Basher Agency",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-10",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 10,
+          "users": 0,
+          "revenue": 100.29346774193549
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        }
+      },
+      "brands": {
+        "The Boss": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 51.0
+        },
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-11",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 9,
+          "users": 0,
+          "revenue": 49.29346774193549
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "Mega Spinz": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.4190909090909091
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-12",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 8,
+          "users": 0,
+          "revenue": 48.874376832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-13",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 8,
+          "users": 0,
+          "revenue": 48.874376832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 18.356643356643357
+        },
+        "Splash": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "Sixty6": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "splashcoins": {
+          "advertiser": "Splash",
+          "signups": 1,
+          "users": 0,
+          "revenue": 11.538461538461538
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-14",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 8,
+          "users": 0,
+          "revenue": 48.874376832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 2,
+          "users": 0,
+          "revenue": 16.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-15",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 7,
+          "users": 0,
+          "revenue": 40.874376832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-16",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 7,
+          "users": 0,
+          "revenue": 40.874376832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "Zunado": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 5.3125
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-17",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-18",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-19",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-20",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 3,
+          "users": 0,
+          "revenue": 10.97560975609756
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-21",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-22",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 6,
+          "users": 0,
+          "revenue": 35.561876832844575
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "AFF 66": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Jackpotgo": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 7.7272727272727275
+        },
+        "SweepJungle": {
+          "advertiser": "AFF 66",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.818181818181818
+        },
+        "BankRolla": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 6.363636363636364
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-23",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 4,
+          "users": 0,
+          "revenue": 21.470967741935485
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        },
+        "ChipNWin": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-24",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 21.470967741935485
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-25",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 21.470967741935485
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "LuckyBunny": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 9.6
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-26",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 14,
+      "users": 1,
+      "revenue": 109.31,
+      "profit": 77.7,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 5,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-27",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 13,
+      "users": 1,
+      "revenue": 101.5,
+      "profit": 69.89,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 4,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 1
+        }
+      }
+    },
+    {
+      "date": "2026-08-28",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 13,
+      "users": 0,
+      "revenue": 101.5,
+      "profit": 69.89,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 4,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 0
+        }
+      }
+    },
+    {
+      "date": "2026-08-29",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 13,
+      "users": 0,
+      "revenue": 101.5,
+      "profit": 69.89,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 4,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 0
+        }
+      }
+    },
+    {
+      "date": "2026-08-30",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 13,
+      "users": 0,
+      "revenue": 101.5,
+      "profit": 69.89,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 4,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 0
+        }
+      }
+    },
+    {
+      "date": "2026-08-31",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 31.61,
+      "signups": 13,
+      "users": 0,
+      "revenue": 101.5,
+      "profit": 69.89,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 11.870967741935484
+        },
+        "CHANCED": {
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        }
+      },
+      "brands": {
+        "LavishLuck": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 8.0
+        },
+        "Chanced Punt": {
+          "advertiser": "CHANCED",
+          "signups": 2,
+          "users": 0,
+          "revenue": 7.317073170731708
+        },
+        "Dorados": {
+          "advertiser": "GameTime Digital",
+          "signups": 1,
+          "users": 0,
+          "revenue": 3.870967741935484
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 4,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 9,
+          "users": 0
+        }
       }
     }
   ]
