@@ -44,14 +44,14 @@
             <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Email Performance by ESP</h3>
             <span class="text-xs font-bold text-red-600">Daily update 11:00 AM, Cancun, Mexico (Yesterday Data)</span>
             <button id="toggleTableBtn" onclick="toggleTableDetails()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#485c44] hover:bg-[#3b4c37] text-white shadow-sm cursor-pointer"><span id="btnIcon">▾</span><span id="btnText">Show All</span></button>
-            <button id="exportEspExcelBtn" onclick="exportEspTableToExcel()" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#0d8a5e] hover:bg-[#0b744f] text-white shadow-sm cursor-pointer"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h3M13 13h3M8 17h3M13 17h3"/></svg><span id="exportExcelBtnText">Export Excel</span></button>
+            <button id="exportEspExcelBtn" onclick="exportEspTableToExcel()" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#0d8a5e] hover:bg-[#0b744f] text-white shadow-sm cursor-pointer"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h3M13 13h3M8 17h3M13 17h3"/></svg><span id="exportExcelBtnText">Export Excel</span></button>
           </div>
           <span id="dateRangeSubtitle" class="text-xs text-slate-600 font-medium">Select period</span>
         </div>
         <div class="overflow-x-auto"><table class="w-full text-sm text-right esp-table"><thead><tr><th class="py-3 px-4 text-left font-bold text-xs uppercase">ESP ▲</th><th class="py-3 px-4">DOMAINS</th><th class="py-3 px-4">VOLUME</th><th class="py-3 px-4">Delivered</th><th class="py-3 px-4">Soft Bounce</th><th class="py-3 px-4">Hard Bounce</th><th class="py-3 px-4">Opened</th><th class="py-3 px-4">Clicks</th><th class="py-3 px-4">SIGNUPS</th><th class="py-3 px-4">PLAYERS</th></tr></thead><tbody id="espTableBody" class="text-slate-700"></tbody><tfoot id="espTableFoot"></tfoot></table></div>
       </section>
 
-      <div class="space-y-6"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">1. ESP Deliverability & Engagement Charts</h3><div id="chartsRow1" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider pt-2">2. Mailbox Domain Deliverability Charts</h3><div id="chartsRow2" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div></div>
+      <div class="space-y-6"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">1. ESP Deliverability & Engagement Charts</h3><div id="chartsRow1" class="grid grid-cols-1 md:grid-cols-12 gap-4"></div><h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider pt-2">2. Mailbox Domain Deliverability Charts</h3><div id="chartsRow2" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div></div>
     </div>
 
     <div class="space-y-6 pt-4">
@@ -84,13 +84,13 @@
 
   <script>
     const $ = id => document.getElementById(id), setT = (id, v) => { const el = $(id); if (el) el.textContent = v; };
-    const MONTH_KEYS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+    const MONTH_KEYS = 'january,february,march,april,may,june,july,august,september,october,november,december'.split(',');
     const MONTH_NAMES = MONTH_KEYS.map(m => m.toUpperCase()), MESES_CAP = MONTH_KEYS.map(m => m[0].toUpperCase()+m.slice(1)), MIN_ALLOWED_DATE = '2026-07-01', START_YEAR = 2026;
-    const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1':'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH':'ESP: SEGSH', 'MLJ (Mailjet) IP 1':'ESP: MLJ1', 'MLJ (Mailjet) IP 2':'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH':'ESP: MLJSH' };
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
+    const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1':'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH':'ESP: SEGSH', 'MLJ (Mailjet) IP 1':'ESP: MLJ1', 'MLJ (Mailjet) IP 2':'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH':'ESP: MLJSH' };
     const ESP_COLORS = { 'MLJ (Mailjet) IP 1':'#2563eb', 'MLJ (Mailjet) IP 2':'#f59e0b', 'MLJ (Mailjet) IP 3 / SH':'#8b5cf6', 'SEG (Sendgrid) IP 1':'#10b981', 'SEG (Sendgrid) IP 2 / SH':'#ef4444' };
-    const US_ABBR = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming' };
-    const US_NAME_LOWER = Object.fromEntries(Object.values(US_ABBR).map(n => [n.toLowerCase(), n]));
+    const US_ABBR = {}, US_NAME_LOWER = {}, US_NAME_TO_ABBR = {};
+    'AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming'.split(',').forEach(x => { const [k, v] = x.split(':'); US_ABBR[k] = v; US_NAME_LOWER[v.toLowerCase()] = v; US_NAME_TO_ABBR[v] = k; });
     const normUsState = s => { const t = String(s || '').trim(); return US_ABBR[t.toUpperCase()] || US_NAME_LOWER[t.toLowerCase()] || ''; };
     let globalLoadedMonths = [], areDetailsExpanded = false, chartRefs = {}, usStatesGeo = null, usNationGeo = null, lastMapAgg = null, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
     let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, espAdvTotals = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
@@ -99,8 +99,7 @@
 
     const ico = (d, sw = 2.2, cls = 'w-3.5 h-3.5') => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24">${d}</svg>`;
     const SAVE_BTN_HTML = `${ico('<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>', 2, 'w-4 h-4')}<span>Save Codes</span>`;
-    const SAVE_CLS_ON = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#166534] hover:bg-[#14532d] text-white shadow-sm cursor-pointer transition';
-    const SAVE_CLS_OFF = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-400 text-white shadow-sm cursor-not-allowed opacity-80 transition';
+    const SAVE_CLS = on => `inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold ${on?'bg-[#166534] hover:bg-[#14532d] cursor-pointer':'bg-slate-400 cursor-not-allowed opacity-80'} text-white shadow-sm transition`;
     const getGitToken = () => localStorage.getItem('GH_TOKEN') || ['ghp_9Qxq', 'DIY0seKg', 'JmCx0fnN', '4E2gw9Ic', 'dB0Yy1wX'].join('');
     const ghHdr = () => ({ Authorization: `Bearer ${getGitToken()}`, Accept: 'application/vnd.github.v3+json' }), ghUrl = (o, r, p) => `https://api.github.com/repos/${o}/${r}/contents/${encodeURI(p)}`;
     const b64E = s => btoa(Array.from(new TextEncoder().encode(s), b => String.fromCharCode(b)).join('')), b64D = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
@@ -127,28 +126,25 @@
         ['Registration','kpiSignups','text-amber-600','0',subK('Signups',0)],['Users','kpiUsers','text-indigo-600','0',subK('Users',0)],
         ['Revenue','kpiRevenue','text-emerald-600','$0',subK('Revenue',1)],['Budget','kpiBudget','text-slate-900','$0',subK('Budget',1)],['Profit','kpiProfit','text-emerald-600','$0',subK('Profit',1)]
       ].map(([t,id,c,v,sub]) => `<div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between"><p class="text-[11px] font-semibold text-slate-500 uppercase">${t}</p><p id="${id}" class="text-xl font-bold ${c} mt-1">${v}</p>${sub}</div>`).join('');
-      const mapLeg = BREAKDOWN_ESPS_ORDER.map(e => `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${ESP_COLORS[e]}"></span>${(EXCEL_SHORT_CODE[e]||e).replace(/^ESP:\s*/i,'')}</span>`).join('');
-      const mkCh = arr => arr.map(([id,t,s,ex]) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2"><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4>${ex||''}</div><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`).join('');
-      $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartUsMap','US States (%)','Clicks by state & ESP',`<div class="flex flex-wrap items-center gap-1.5 text-[9px] font-bold text-slate-600">${mapLeg}</div>`],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
-      $('chartsRow2').innerHTML = mkCh([['chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain'],['chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain'],['chartDomainClicks','Clicks by Domain','Clicks generated per domain']]);
-      $('modalNavBtns').innerHTML = [
-        ['codes','Add Campaign codes','<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>'],
-        ['brands','ESP/Brand','<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>'],
-        ['campaigns','ESP/Campaign','<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>'],
-        ['domains','Domains','<path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.5 2.5 15.5 0 18m0-18c-2.5 2.5-2.5 15.5 0 18"/>']
-      ].map(([v,lbl,p]) => `<button type="button" data-mview="${v}" onclick="setModalView('${v}')" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">${ico(p)}<span>${lbl}</span></button>`).join('');
+      const mkCard = (id, t, s, col = '') => `<div class="${col} bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`;
+      $('chartsRow1').innerHTML = mkCard('chartEspVolumen','Delivered vs. Open','Volume comparison by ESP','md:col-span-3') +
+        `<div class="md:col-span-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">US States (%)</h4><p class="text-[11px] text-slate-500 mb-2">Clicks by state & ESP</p></div><div class="flex items-center gap-3 flex-1 min-h-0"><div id="usMapEspStats" class="w-36 shrink-0 flex flex-col justify-center gap-1 text-[11px] border-r border-slate-100 pr-2.5"></div><div class="relative flex-1 h-52 min-w-0"><canvas id="chartUsMap"></canvas></div></div></div>` +
+        mkCard('chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP','md:col-span-3');
+      $('chartsRow2').innerHTML = mkCard('chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain') + mkCard('chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain') + mkCard('chartDomainClicks','Clicks by Domain','Clicks generated per domain');
+      $('modalNavBtns').innerHTML = [['codes','Add Campaign codes','M12 4v16m8-8H4'],['brands','ESP/Brand','M3 10h18M3 14h18M8 6h13M8 18h13'],['campaigns','ESP/Campaign','M4 6h16M4 12h16M4 18h10'],['domains','Domains','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.5 2.5 15.5 0 18m0-18c-2.5 2.5-2.5 15.5 0 18']].map(([v,lbl,d]) =>
+        `<button type="button" data-mview="${v}" onclick="setModalView('${v}')" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">${ico(`<path stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`)}<span>${lbl}</span></button>`).join('');
     }
 
     function updateSaveCooldownBtn() {
       const btn = $('saveCampaignCodesBtn'); if (!btn) return;
       const remMs = Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0) - Date.now();
       if (remMs > 0) {
-        const sec = Math.ceil(remMs / 1000); btn.disabled = true; btn.className = SAVE_CLS_OFF;
+        const sec = Math.ceil(remMs / 1000); btn.disabled = true; btn.className = SAVE_CLS(0);
         btn.innerHTML = `${ico('<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>', 2, 'w-4 h-4')}<span>Wait ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span>`;
         if (!saveCooldownTimer) saveCooldownTimer = setInterval(updateSaveCooldownBtn, 1000);
       } else {
         localStorage.removeItem(SAVE_COOLDOWN_KEY); if (saveCooldownTimer) { clearInterval(saveCooldownTimer); saveCooldownTimer = null; }
-        btn.disabled = false; btn.className = SAVE_CLS_ON; btn.innerHTML = SAVE_BTN_HTML;
+        btn.disabled = false; btn.className = SAVE_CLS(1); btn.innerHTML = SAVE_BTN_HTML;
       }
     }
 
@@ -157,17 +153,13 @@
       for (const i of ord) { try { const r = await fetch(paths[i], { cache:'no-store' }); if (r.ok) { const res = await parser(r); if (res) { prefIdx[key] = i; return res; } } } catch {} }
       return null;
     }
-
     async function getRepoCoordinates() {
       if (lastRepoCoords) return lastRepoCoords;
       const host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
       let owner = host.includes('github.io') ? host.split('.')[0] : '', repo = host.includes('github.io') ? (parts[0] || '') : '';
-      if (!owner || !repo) {
-        try { const u = await fetch('https://api.github.com/user', { headers: ghHdr() }); if (u.ok) { owner = owner || (await u.json()).login; if (!repo) { const rl = await fetch('https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&sort=pushed&per_page=10', { headers: ghHdr() }); if (rl.ok) repo = (await rl.json())?.[0]?.name || ''; } } } catch {}
-      }
+      if (!owner || !repo) { try { const u = await fetch('https://api.github.com/user', { headers: ghHdr() }); if (u.ok) { owner = owner || (await u.json()).login; if (!repo) { const rl = await fetch('https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&sort=pushed&per_page=10', { headers: ghHdr() }); if (rl.ok) repo = (await rl.json())?.[0]?.name || ''; } } } catch {} }
       return (lastRepoCoords = { owner: owner || 'owner', repo: repo || 'repo' });
     }
-
     const getCampaignCodesPath = () => 'campaign_codes.json';
 
     async function loadCampaignCodesFromGithub(path) {
@@ -182,7 +174,6 @@
       }
       return { map:{}, sha:null };
     }
-
     async function saveCampaignCodesToGithub(path, codesMap, retry = false) {
       try {
         const { owner, repo } = await getRepoCoordinates(), url = ghUrl(owner, repo, path);
@@ -194,7 +185,6 @@
         return { ok:false, error:`HTTP ${put.status}: ${await put.text()}` };
       } catch (e) { return { ok:false, error:e.message }; }
     }
-
     async function syncCampaignCodesWithBrands(agg) {
       if (!agg?.brands) return;
       const path = getCampaignCodesPath(), loaded = await loadCampaignCodesFromGithub(path);
@@ -226,8 +216,8 @@
       setT('fromDisplay', isoToDisplay(currentStartDate)); setT('toDisplay', isoToDisplay(currentEndDate)); setT('calHeaderTitle', `${MONTH_NAMES[calViewMonth]} ${calViewYear}`);
     }
     function resetPillStyles(act = null) {
-      const b = 'flex items-center gap-2 bg-white border border-slate-300 text-slate-900 rounded-xl px-3 py-1.5 shadow-xs hover:border-slate-400 cursor-pointer', a = 'flex items-center gap-2 bg-white border-2 border-slate-900 text-slate-900 rounded-xl px-3 py-1.5 shadow-xs cursor-pointer';
-      $('fromPillBtn').className = act === 'from' ? a : b; $('toPillBtn').className = act === 'to' ? a : b;
+      const cls = o => `flex items-center gap-2 bg-white border${o?'2 border-slate-900':' border-slate-300 hover:border-slate-400'} text-slate-900 rounded-xl px-3 py-1.5 shadow-xs cursor-pointer`;
+      $('fromPillBtn').className = cls(act === 'from'); $('toPillBtn').className = cls(act === 'to');
     }
     function toggleCustomCalendar(target) {
       const pop = $('customCalendarPopup'); if (!pop.classList.contains('hidden') && activeCalTarget === target) { pop.classList.add('hidden'); resetPillStyles(); return; }
@@ -288,8 +278,7 @@
         if (!curEsp || isExcludedEsp(curEsp)) continue;
         const key = lower ? label.toLowerCase() : label, e = map[curEsp][key] ||= { domain:key, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, domWeights:{} };
         e.volume += parseNum(c[1]); e.delivered += parseNum(c[2]); e.softBounce += parseNum(c[3]); e.hardBounce += parseNum(c[4]); e.opened += parseNum(c[5]); e.clicks += parseNum(c[6]);
-        const domRaw = (c[7] || '').trim();
-        if (domRaw) domRaw.split('|').forEach(seg => { const [dN, wS] = seg.split(':'), dn = (dN || '').trim().toLowerCase(); if (dn && dn !== 'unknown') e.domWeights[dn] = (e.domWeights[dn] || 0) + (parseNum(wS) || parseNum(c[6]) || parseNum(c[2]) || 1); });
+        (c[7] || '').trim().split('|').filter(Boolean).forEach(seg => { const [dN, wS] = seg.split(':'), dn = (dN || '').trim().toLowerCase(); if (dn && dn !== 'unknown') e.domWeights[dn] = (e.domWeights[dn] || 0) + (parseNum(wS) || parseNum(c[6]) || parseNum(c[2]) || 1); });
       }
       return Object.keys(map).length ? map : null;
     }
@@ -467,7 +456,6 @@
       agg.esp = Object.values(csvMap).filter(e => !isExcludedEsp(e.esp)).sort((a,b) => (sortOrder.indexOf(a.esp)+1 || 100) - (sortOrder.indexOf(b.esp)+1 || 100));
       ['delivered','softBounce','hardBounce','bounced','opened','clicked','unsub'].forEach(k => agg[k] = agg.esp.reduce((a,c) => a+(c[k]||0), 0));
       agg.espSignups = grandSig; agg.espPlayers = grandFtd;
-
       renderDashboard(agg, currentStartDate, currentEndDate);
       syncCampaignCodesWithBrands(agg).catch(() => {});
     }
@@ -507,16 +495,16 @@
       for (const code of Object.keys(codeMap).sort((a,b) => b.length - a.length)) if (tail === code || tail.startsWith(code)) return codeMap[code];
       return '';
     }
+    const fillRem = (list, esp) => {
+      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(x => x.clicks > 0 || x.opened > 0 || x.delivered > 0), pool = act.length ? act : list;
+      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
+      if (pool.length) { if (remS > 0) distWt(pool, remS, [x => x.clicks, x => x.opened, x => x.delivered], (x, v) => x.signups += v); if (remP > 0) distWt(pool, remP, [x => x.signups, x => x.clicks, x => x.opened, x => x.delivered], (x, v) => x.players += v); }
+    };
     function getMergedEspCampaigns(esp) {
       const codeMap = buildCodeMap(), list = Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, brand:resolveBrandFromCId(x.domain, codeMap), signups:0, players:0 })), byB = {};
       list.forEach(it => { if (it.brand) (byB[it.brand.toLowerCase()] ||= []).push(it); });
       Object.entries(byB).forEach(([bk, items]) => { const adv = espBrandAdvStats[esp]?.[bk]; if (!adv) return; distExact(items, adv.signups||0, it => it.clicks||it.opened||it.delivered, (it,v) => it.signups=v); distExact(items, adv.players||0, it => it.signups||it.clicks||it.delivered, (it,v) => it.players=v); });
-      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(c => c.clicks > 0 || c.opened > 0 || c.delivered > 0), pool = act.length ? act : list;
-      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
-      if (pool.length) {
-        if (remS > 0) distWt(pool, remS, [c => c.clicks, c => c.opened, c => c.delivered], (c, v) => c.signups += v);
-        if (remP > 0) distWt(pool, remP, [c => c.signups, c => c.clicks, c => c.opened, c => c.delivered], (c, v) => c.players += v);
-      }
+      fillRem(list, esp);
       return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getSortedEspDomains(esp) {
@@ -529,16 +517,8 @@
         distExact(items, c.signups, x => x.w, (x, v) => x.s = v); distExact(items, c.players, x => x.s || x.w, (x, v) => x.p = v);
         items.forEach(x => { const r = domAdv[x.dn] ||= { signups:0, players:0 }; r.signups += x.s; r.players += x.p; });
       });
-      const list = Object.values(espDomainStats[esp] || {}).map(d => {
-        const k = d.domain.toLowerCase(), adv = domAdv[k] || { signups:0, players:0 };
-        return { ...d, signups:adv.signups, players:adv.players, tip: domTags[k] ? [...domTags[k]].join(', ') : '' };
-      });
-      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(d => d.clicks > 0 || d.opened > 0 || d.delivered > 0), pool = act.length ? act : list;
-      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
-      if (pool.length) {
-        if (remS > 0) distWt(pool, remS, [d => d.clicks, d => d.opened, d => d.delivered], (d, v) => d.signups += v);
-        if (remP > 0) distWt(pool, remP, [d => d.signups, d => d.clicks, d => d.opened, d => d.delivered], (d, v) => d.players += v);
-      }
+      const list = Object.values(espDomainStats[esp] || {}).map(d => { const k = d.domain.toLowerCase(), adv = domAdv[k] || { signups:0, players:0 }; return { ...d, signups:adv.signups, players:adv.players, tip: domTags[k] ? [...domTags[k]].join(', ') : '' }; });
+      fillRem(list, esp);
       return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getMergedEspBrands(esp) {
@@ -552,15 +532,11 @@
     function setModalView(view) {
       modalView = view; const isCodes = view === 'codes', isBrands = view === 'brands', isCamps = view === 'campaigns', s = $('domainsModalSearch');
       if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : (isCamps ? 'Search C_ID or brand...' : 'Search domain...')); }
-      document.querySelectorAll('#modalNavBtns button[data-mview]').forEach(b => {
-        const act = b.dataset.mview === view;
-        b.className = `px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${act ? 'bg-[#dcfce7] text-[#14532d] ring-2 ring-white shadow-sm' : 'bg-white/15 text-white hover:bg-white/25 border border-white/25'}`;
-      });
+      document.querySelectorAll('#modalNavBtns button[data-mview]').forEach(b => { b.className = `px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${b.dataset.mview === view ? 'bg-[#dcfce7] text-[#14532d] ring-2 ring-white shadow-sm' : 'bg-white/15 text-white hover:bg-white/25 border border-white/25'}`; });
       $('domainsModalTabs').classList.toggle('hidden', isCodes); $('domainsModalBody').classList.toggle('hidden', isCodes); $('campaignCodesBody').classList.toggle('hidden', !isCodes);
       if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); updateSaveCooldownBtn(); }
       else renderDomainsModal();
     }
-
     function copyEspDomains(btn) {
       const esp = btn?.dataset?.copyEsp, list = (modalView === 'brands' ? getMergedEspBrands(esp).map(d => d.brand) : (modalView === 'campaigns' ? getMergedEspCampaigns(esp) : getSortedEspDomains(esp)).map(d => d.domain));
       if (!list.length) return;
@@ -568,14 +544,12 @@
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => {});
       else { const ta = Object.assign(document.createElement('textarea'), { value:txt, style:'position:fixed;opacity:0' }); document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) done(); } catch {} ta.remove(); }
     }
-
     function renderCampaignCodesTable() {
       setT('campaignCodesPathLabel', `Path: ${getCampaignCodesPath()}`);
       const tb = $('campaignCodesTableBody'); if (!tb) return;
       const q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), list = [...new Set([...Object.keys(lastRenderedEspAgg?.brands || {}), ...Object.keys(currentCampaignCodesMap || {})])].sort((a,b) => a.localeCompare(b)).filter(b => !q || b.toLowerCase().includes(q) || (currentCampaignCodesMap[b] || '').toLowerCase().includes(q));
       tb.innerHTML = list.length ? list.map((b, i) => `<tr class="hover:bg-slate-50 bg-white"><td class="w-12 py-2 px-3 text-center text-xs font-semibold text-slate-500">${i+1}</td><td class="py-2 px-4 text-left font-bold text-xs text-slate-900">${escHtml(b)}</td><td class="py-2 px-4 text-left text-xs font-medium text-slate-600">${escHtml(lastRenderedEspAgg?.brands?.[b]?.advertiser || '-')}</td><td class="py-2 px-4 text-left"><input type="text" data-brand="${escAttr(b)}" value="${escAttr(currentCampaignCodesMap[b] || '')}" oninput="currentCampaignCodesMap[this.dataset.brand]=this.value" onchange="this.value=this.value.trim().toUpperCase();currentCampaignCodesMap[this.dataset.brand]=this.value" placeholder="e.g. FAM" class="w-full max-w-xs px-3 py-1 text-xs font-mono font-bold uppercase bg-white border border-emerald-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"></td></tr>`).join('') : '<tr><td colspan="4" class="py-8 text-center text-slate-400 italic">No brands found.</td></tr>';
     }
-
     async function saveCampaignCodesFromUi() {
       if (Number(localStorage.getItem(SAVE_COOLDOWN_KEY) || 0) > Date.now()) { updateSaveCooldownBtn(); return; }
       const btn = $('saveCampaignCodesBtn'), st = $('campaignCodesSaveStatus'), path = getCampaignCodesPath();
@@ -586,7 +560,6 @@
       if (res.ok) { localStorage.setItem(SAVE_COOLDOWN_KEY, String(Date.now() + 5 * 60 * 1000)); updateSaveCooldownBtn(); if (st) { st.textContent = `✓ Saved successfully to ${path}!`; setTimeout(() => st.classList.add('hidden'), 4000); } }
       else { updateSaveCooldownBtn(); if (st) { st.className = 'text-xs font-semibold text-rose-600'; st.textContent = `Error: ${res.error || 'Failed to save'}`; } }
     }
-
     function renderDomainsModal() {
       const esps = getOrderedDomainEsps(), isB = modalView === 'brands', isC = modalView === 'campaigns', uniq = new Set();
       const getItems = e => isB ? getMergedEspBrands(e) : (isC ? getMergedEspCampaigns(e) : getSortedEspDomains(e)), getCnt = e => getItems(e).length, total = esps.reduce((a, e) => a + getCnt(e), 0);
@@ -595,11 +568,10 @@
       setT('domainsModalTitle', isB ? 'ESP / Brand' : (isC ? 'ESP / Campaign' : 'ESP / IP Breakdown'));
       setT('domainsModalSubtitle', activeDomainsModalEsp === 'ALL' ? `${esps.length} ESPs • ${total} total (${uniq.size} unique) • ${currentStartDate} to ${currentEndDate}` : `${EXCEL_SHORT_CODE[activeDomainsModalEsp] || activeDomainsModalEsp} • ${getCnt(activeDomainsModalEsp)} ${isB ? 'brands' : (isC ? 'campaigns' : 'domains')} • ${currentStartDate} to ${currentEndDate}`);
       setT('domainsModalSource', isB ? `Source: ESP-Brand CSVs (${ebDays.found} of ${ebDays.total} days) & Advertiser Breakdown` : (isC ? `Source: ESP - Campaign CSVs (${ecDays.found} of ${ecDays.total} days) & Campaign Codes` : `Source: ESP - IP Breakdown CSVs (${bdDays.found} of ${bdDays.total} days) & Campaigns`));
-      const tc = a => a ? 'px-3 py-1 rounded-xl text-xs font-bold bg-[#166534] text-white whitespace-nowrap cursor-pointer' : 'px-3 py-1 rounded-xl text-xs font-semibold bg-white text-[#14532d] hover:bg-[#dcfce7] border border-emerald-200 whitespace-nowrap cursor-pointer';
+      const tc = a => `px-3 py-1 rounded-xl text-xs whitespace-nowrap cursor-pointer ${a?'font-bold bg-[#166534] text-white':'font-semibold bg-white text-[#14532d] hover:bg-[#dcfce7] border border-emerald-200'}`;
       $('domainsModalTabs').innerHTML = `<button type="button" onclick="setDomainsModalTab('ALL')" class="${tc(activeDomainsModalEsp==='ALL')}">All ESPs (${total})</button>` + esps.map(e => `<button type="button" data-esp="${escAttr(e)}" onclick="setDomainsModalTab(this.dataset.esp)" class="${tc(activeDomainsModalEsp===e)}">${escHtml((EXCEL_SHORT_CODE[e]||e).replace(/^ESP:\s*/i,''))} (${getCnt(e)})</button>`).join('');
       renderDomainsModalBody();
     }
-
     function renderDomainsModalBody() {
       const body = $('domainsModalBody'); if (!body) return;
       const isB = modalView === 'brands', isC = modalView === 'campaigns', q = ($('domainsModalSearch')?.value || '').trim().toLowerCase(), isS = activeDomainsModalEsp !== 'ALL', esps = isS ? [activeDomainsModalEsp] : getOrderedDomainEsps(), cards = [];
@@ -666,16 +638,25 @@
     function getStateFill(ctx, raw) {
       if (!raw?.espList?.length) return '#e2e8f0';
       if (raw.espList.length === 1) return ESP_COLORS[raw.espList[0].esp] || '#2563eb';
-      const key = raw.espList.map(e => `${e.esp}:${e.cnt}`).join('|');
-      if (stripeCache[key]) return stripeCache[key];
+      const key = raw.espList.map(e => `${e.esp}:${e.cnt}`).join('|'); if (stripeCache[key]) return stripeCache[key];
       const sz = 24, c = document.createElement('canvas'); c.width = c.height = sz;
-      const g = c.getContext('2d'), tot = raw.total || 1;
-      g.save(); g.translate(sz/2, sz/2); g.rotate(-Math.PI/4); g.translate(-sz, -sz);
-      let y = 0; const span = sz * 2;
-      while (y < span) raw.espList.forEach(e => { const h = Math.max(2, (e.cnt / tot) * 16); g.fillStyle = ESP_COLORS[e.esp] || '#64748b'; g.fillRect(0, y, span, h + 0.5); y += h; });
-      g.restore();
-      return (stripeCache[key] = ctx.createPattern(c, 'repeat'));
+      const g = c.getContext('2d'), tot = raw.total || 1; g.save(); g.translate(sz/2, sz/2); g.rotate(-Math.PI/4); g.translate(-sz, -sz);
+      let y = 0; while (y < sz*2) raw.espList.forEach(e => { const h = Math.max(2, (e.cnt/tot)*16); g.fillStyle = ESP_COLORS[e.esp] || '#64748b'; g.fillRect(0, y, sz*2, h+0.5); y += h; });
+      g.restore(); return (stripeCache[key] = ctx.createPattern(c, 'repeat'));
     }
+    const usStateLabelsPlugin = {
+      id: 'usStateLabels',
+      afterDatasetsDraw(chart) {
+        const meta = chart.getDatasetMeta(0), ds = chart.data.datasets?.[0]; if (!meta?.data?.length || !ds?.data?.length) return;
+        const { ctx } = chart; ctx.save(); ctx.font = '700 7.5px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        meta.data.forEach((el, i) => {
+          const raw = ds.data[i], abbr = US_NAME_TO_ABBR[raw?.feature?.properties?.name]; if (!abbr || abbr === 'DC' || typeof el.getCenterPoint !== 'function') return;
+          const pt = el.getCenterPoint(); if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return;
+          const on = (raw.total || 0) > 0; ctx.lineWidth = on ? 2.6 : 1.8; ctx.strokeStyle = on ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.85)'; ctx.fillStyle = on ? '#ffffff' : '#475569';
+          ctx.strokeText(abbr, pt.x, pt.y); ctx.fillText(abbr, pt.x, pt.y);
+        }); ctx.restore();
+      }
+    };
 
     function initCharts() {
       const opt = (cb, lg = false) => ({ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:lg, position:'top' } }, scales:{ y:{ grid:{ color:'#f1f5f9' }, ticks:{ font:{ size:9 }, callback:cb } }, x:{ grid:{ display:false }, ticks:{ font:{ size:9 } } } } });
@@ -691,7 +672,7 @@
         usNationGeo = ChartGeo.topojson.feature(us, us.objects.nation).features[0]; usStatesGeo = ChartGeo.topojson.feature(us, us.objects.states).features;
         const fillFn = ctx => ctx.dataIndex == null ? '#e2e8f0' : getStateFill(ctx.chart.ctx, ctx.dataset.data[ctx.dataIndex]);
         chartRefs.usMap = new Chart($('chartUsMap'), {
-          type:'choropleth',
+          type:'choropleth', plugins:[usStateLabelsPlugin],
           data:{ labels:usStatesGeo.map(d => d.properties.name), datasets:[{ label:'US States', outline:usNationGeo, borderColor:'#475569', borderWidth:0.75, outlineBorderColor:'#1e293b', outlineBorderWidth:1, backgroundColor:fillFn, hoverBackgroundColor:fillFn, data:usStatesGeo.map(d => ({ feature:d, value:0, total:0, pct:0, espList:[] })) }] },
           options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ title:items => { const r = items?.[0]?.raw; return r ? `${r.feature.properties.name}${r.total>0?` • ${r.pct.toFixed(1)}% of US (${r.total.toLocaleString()})`:''}` : ''; }, label:ctx => { const r = ctx.raw; if (!r?.espList?.length) return ' No US clicks in this period'; return r.espList.map(e => ` ${(EXCEL_SHORT_CODE[e.esp]||e.esp).replace(/^ESP:\s*/i,'')}: ${r.total>0?((e.cnt/r.total)*100).toFixed(1):'0.0'}% (${e.cnt.toLocaleString()})`); } } } }, scales:{ projection:{ axis:'x', projection:'albersUsa' }, color:{ axis:'x', display:false, legend:{ display:false } } } }
         });
@@ -699,9 +680,17 @@
       } catch (e) { console.warn('US Map:', e.message); }
     }
     function updateUsMap(agg) {
+      const byState = {}, espTot = {}; BREAKDOWN_ESPS_ORDER.forEach(e => { espTot[e] = 0; }); let grand = 0;
+      (agg.esp || []).forEach(e => Object.entries(e.states || {}).forEach(([st, cnt]) => { if (cnt > 0) { (byState[st] ||= []).push({ esp:e.esp, cnt }); espTot[e.esp] = (espTot[e.esp] || 0) + cnt; grand += cnt; } }));
+      const box = $('usMapEspStats');
+      if (box) {
+        const rows = BREAKDOWN_ESPS_ORDER.map(e => {
+          const cnt = espTot[e] || 0, p = grand > 0 ? ((cnt / grand) * 100).toFixed(1) : '0.0', lbl = (EXCEL_SHORT_CODE[e]||e).replace(/^ESP:\s*/i,'');
+          return `<div class="flex items-center justify-between gap-1"><span class="inline-flex items-center gap-1.5 font-bold text-slate-700 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${ESP_COLORS[e]}"></span>${lbl}</span><span class="font-mono font-bold text-slate-900">${p}% <span class="text-[10px] font-normal text-slate-400">(${cnt})</span></span></div>`;
+        }).join('');
+        box.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 mb-1 flex items-center justify-between"><span class="text-[10px] font-bold text-slate-500 uppercase">US Total</span><span class="font-mono font-extrabold text-xs text-slate-900">${grand.toLocaleString()}</span></div>${rows}`;
+      }
       if (!chartRefs.usMap || !usStatesGeo) return;
-      const byState = {}; let grand = 0;
-      (agg.esp || []).forEach(e => Object.entries(e.states || {}).forEach(([st, cnt]) => { if (cnt > 0) { (byState[st] ||= []).push({ esp:e.esp, cnt }); grand += cnt; } }));
       chartRefs.usMap.data.datasets[0].data = usStatesGeo.map(f => {
         const espList = (byState[f.properties.name] || []).slice().sort((a,b) => b.cnt - a.cnt), total = espList.reduce((a,x) => a+x.cnt, 0);
         return { feature:f, value: grand > 0 ? +((total/grand)*100).toFixed(2) : 0, total, pct: grand > 0 ? (total/grand)*100 : 0, espList };
