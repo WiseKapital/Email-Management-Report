@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
   <title>Performance Dashboard - Email & Advertisers</title>
-  <script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/chartjs-chart-geo@4.3.4/build/index.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body{font-family:'Inter',sans-serif}.theme-header-aff{background:#1e293b}
@@ -124,7 +124,7 @@
         ['Revenue','kpiRevenue','text-emerald-600','$0',subK('Revenue',1)],['Budget','kpiBudget','text-slate-900','$0',subK('Budget',1)],['Profit','kpiProfit','text-emerald-600','$0',subK('Profit',1)]
       ].map(([t,id,c,v,sub]) => `<div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between"><p class="text-[11px] font-semibold text-slate-500 uppercase">${t}</p><p id="${id}" class="text-xl font-bold ${c} mt-1">${v}</p>${sub}</div>`).join('');
       const mkCh = arr => arr.map(([id,t,s]) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`).join('');
-      $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartEspClicks','Clicks by ESP','Exact click counts'],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
+      $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartUsMap','US States Map','United States overview by state'],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
       $('chartsRow2').innerHTML = mkCh([['chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain'],['chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain'],['chartDomainClicks','Clicks by Domain','Clicks generated per domain']]);
       $('modalNavBtns').innerHTML = [
         ['codes','Add Campaign codes','<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>'],
@@ -654,18 +654,27 @@
     function initCharts() {
       const opt = (cb, lg = false) => ({ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:lg, position:'top' } }, scales:{ y:{ grid:{ color:'#f1f5f9' }, ticks:{ font:{ size:9 }, callback:cb } }, x:{ grid:{ display:false }, ticks:{ font:{ size:9 } } } } });
       chartRefs.espVol = new Chart($('chartEspVolumen'), { type:'bar', data:{ labels:[], datasets:[{ label:'Delivered', data:[], backgroundColor:'#2563eb' }, { label:'Open', data:[], backgroundColor:'#10b981' }] }, options: opt(v => v >= 1000 ? v/1000 + 'k' : v, true) });
-      chartRefs.espClicks = new Chart($('chartEspClicks'), { type:'bar', data:{ labels:[], datasets:[{ label:'Clicks', data:[], backgroundColor:'#0284c7' }] }, options: opt() });
       chartRefs.espOpenRate = new Chart($('chartEspOpenRate'), { type:'bar', data:{ labels:[], datasets:[{ label:'Open Rate (%)', data:[], backgroundColor:'#10b981' }] }, options: opt(v => v + '%') });
       chartRefs.domDeliv = new Chart($('chartDomainDelivered'), { type:'pie', data:{ labels:['Gmail','Other','Yahoo','iCloud','Outlook','Hotmail','Aol'], datasets:[{ data:[], backgroundColor:['#2563eb','#94a3b8','#7c3aed','#06b6d4','#0284c7','#f59e0b','#ec4899'], borderWidth:1.5, borderColor:'#fff' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{ size:9 }, generateLabels: c => { const ds = c.data.datasets[0], tot = ds.data.reduce((a,b) => a+(b||0), 0); return c.data.labels.map((l,i) => ({ text:`${l}: ${tot>0?(((ds.data[i]||0)/tot)*100).toFixed(1):'0.0'}%`, fillStyle:ds.backgroundColor[i], strokeStyle:ds.backgroundColor[i], lineWidth:0, index:i })); } } }, tooltip:{ callbacks:{ label: ctx => { const v = ctx.raw || 0, tot = ctx.chart.data.datasets[0].data.reduce((a,b) => a+(b||0), 0); return ` ${ctx.label}: ${v.toLocaleString()} (${tot>0?((v/tot)*100).toFixed(2):0}%)`; } } } } } });
       chartRefs.domOpenRate = new Chart($('chartDomainOpenRate'), { type:'bar', data:{ labels:['iCloud','Outlook','Yahoo','Aol','Hotmail','Gmail','Other'], datasets:[{ data:[], backgroundColor:'#10b981' }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:{ color:'#f1f5f9' }, ticks:{ callback:v=>v+'%', font:{ size:9 } } }, y:{ grid:{ display:false }, ticks:{ font:{ size:9 } } } } } });
       chartRefs.domClicks = new Chart($('chartDomainClicks'), { type:'bar', data:{ labels:['Gmail','Other','Yahoo','iCloud','Outlook','Aol','Hotmail'], datasets:[{ data:[], backgroundColor:'#0284c7' }] }, options: opt() });
     }
+    async function initUsMap() {
+      try {
+        const us = await fetch('https://cdn.jsdelivr.net/npm/us-atlas/states-10m.json').then(r => r.json());
+        const nation = ChartGeo.topojson.feature(us, us.objects.nation).features[0], states = ChartGeo.topojson.feature(us, us.objects.states).features;
+        chartRefs.usMap = new Chart($('chartUsMap'), {
+          type:'choropleth',
+          data:{ labels:states.map(d => d.properties.name), datasets:[{ label:'US States', outline:nation, borderColor:'#64748b', borderWidth:0.7, outlineBorderColor:'#334155', outlineBorderWidth:1, data:states.map(d => ({ feature:d, value:0 })) }] },
+          options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:ctx => ` ${ctx.raw?.feature?.properties?.name || ''}` } } }, scales:{ projection:{ axis:'x', projection:'albersUsa' }, color:{ axis:'x', min:0, max:1, interpolate:v => v <= 0 ? '#e2e8f0' : '#2563eb', legend:{ display:false } } } }
+        });
+      } catch (e) { console.warn('US Map:', e.message); }
+    }
     function updateCharts(agg) {
       if (!chartRefs.espVol) return;
       const lbl = (agg.esp || []).map(e => e.esp.replace(' (Mailjet)','').replace(' (Sendgrid)',''));
-      chartRefs.espVol.data.labels = chartRefs.espClicks.data.labels = chartRefs.espOpenRate.data.labels = lbl;
+      chartRefs.espVol.data.labels = chartRefs.espOpenRate.data.labels = lbl;
       chartRefs.espVol.data.datasets[0].data = agg.esp.map(e => e.delivered); chartRefs.espVol.data.datasets[1].data = agg.esp.map(e => e.opened); chartRefs.espVol.update();
-      chartRefs.espClicks.data.datasets[0].data = agg.esp.map(e => e.clicked); chartRefs.espClicks.update();
       chartRefs.espOpenRate.data.datasets[0].data = agg.esp.map(e => e.delivered > 0 ? +((e.opened/e.delivered)*100).toFixed(2) : 0); chartRefs.espOpenRate.update();
       const dA = { Gmail:0, Other:0, Yahoo:0, iCloud:0, Outlook:0, Hotmail:0, Aol:0 }, dO = { ...dA }, dC = { ...dA }, dCan = { gmail:'Gmail', other:'Other', yahoo:'Yahoo', icloud:'iCloud', outlook:'Outlook', hotmail:'Hotmail', aol:'Aol' };
       (agg.esp || []).forEach(e => Object.entries(e.domains || {}).forEach(([dom, v]) => { const t = dCan[String(dom).trim().toLowerCase()] || 'Other'; dA[t] += v.delivered || 0; dO[t] += v.opened || 0; dC[t] += v.clicked || 0; }));
@@ -685,7 +694,7 @@
     function resetTable(id) { const tbl = $(id), tb = tbl?.querySelector('tbody'); if (tb && initialTableState[id]) { tb.innerHTML = initialTableState[id]; tableSortDirections[id] = {}; tbl.querySelectorAll('.sort-btn .sort-icon').forEach(i => i.textContent = '⇅'); } }
     function toggleTableDetails() { areDetailsExpanded = !areDetailsExpanded; document.querySelectorAll('.domain-row').forEach(r => r.classList.toggle('hidden', !areDetailsExpanded)); setT('btnText', areDetailsExpanded ? 'Collapse All' : 'Show All'); setT('btnIcon', areDetailsExpanded ? '▴' : '▾'); }
 
-    document.addEventListener('DOMContentLoaded', async () => { initStaticUi(); updateSaveCooldownBtn(); initCharts(); globalLoadedMonths = await loadAllMonths(); initDateControls(); await updateDashboardForDateRange(); });
+    document.addEventListener('DOMContentLoaded', async () => { initStaticUi(); updateSaveCooldownBtn(); initCharts(); initUsMap(); globalLoadedMonths = await loadAllMonths(); initDateControls(); await updateDashboardForDateRange(); });
   </script>
 </body>
 </html>
