@@ -66,8 +66,8 @@
   <div id="domainsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs" onclick="if(event.target===this)closeDomainsModal()">
     <div id="domainsModalCard" class="modal-pop w-full max-w-6xl max-h-[88vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-gradient-to-r from-[#14532d] to-[#166534] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2 flex-wrap"><div id="modalNavBtns" class="flex items-center gap-2 flex-wrap"></div><div class="pl-1"><h3 id="domainsModalTitle" class="text-base font-bold tracking-tight">ESP / IP Breakdown</h3><p id="domainsModalSubtitle" class="text-xs text-emerald-100/90">Deliverability & engagement by sending domain / subdomain</p></div></div>
-        <div class="flex flex-wrap items-center gap-2"><input id="domainsModalSearch" type="text" oninput="handleModalSearchInput()" placeholder="Search domain..." class="w-40 sm:w-52 px-3 py-1.5 rounded-xl text-xs bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 focus:outline-none focus:bg-white/25"><button type="button" onclick="closeDomainsModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer" title="Close (ESC)">✕</button></div>
+        <div class="flex items-center gap-2 flex-wrap"><div id="modalNavBtns" class="flex items-center gap-2 flex-wrap"></div><div class="pl-1"><h3 id="domainsModalTitle" class="text-base font-bold tracking-tight">ESP / Brand</h3><p id="domainsModalSubtitle" class="text-xs text-emerald-100/90">--</p></div></div>
+        <div class="flex flex-wrap items-center gap-2"><input id="domainsModalSearch" type="text" oninput="handleModalSearchInput()" placeholder="Search brand..." class="w-40 sm:w-52 px-3 py-1.5 rounded-xl text-xs bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 focus:outline-none focus:bg-white/25"><button type="button" onclick="closeDomainsModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold cursor-pointer" title="Close (ESC)">✕</button></div>
       </div>
       <div id="domainsModalTabs" class="px-6 py-2.5 bg-[#f0fdf4] border-b border-emerald-200 flex items-center gap-2 overflow-x-auto shrink-0"></div>
       <div id="domainsModalBody" class="flex-1 overflow-y-auto p-6 bg-slate-50/70"></div>
@@ -78,7 +78,7 @@
         </div>
         <div class="overflow-x-auto rounded-2xl shadow-xs border border-slate-200 bg-white"><table class="w-full text-sm excel-table"><thead><tr class="theme-header-aff text-white text-xs uppercase font-semibold"><th class="w-12 py-2.5 px-3 text-center">#</th><th class="py-2.5 px-4 text-left">Brand</th><th class="py-2.5 px-4 text-left">Advertiser</th><th class="py-2.5 px-4 text-left">Campaign Code(s) (e.g. FAM, CASI, BLZ)</th></tr></thead><tbody id="campaignCodesTableBody" class="text-slate-700"></tbody></table></div>
       </div>
-      <div class="px-6 py-2.5 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0"><span id="domainsModalSource" class="font-medium">Source: ESP - IP Breakdown CSVs</span><span class="text-[11px] text-slate-400">ESC to close</span></div>
+      <div class="px-6 py-2.5 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0"><span id="domainsModalSource" class="font-medium">Source: ESP-Brand CSVs</span><span class="text-[11px] text-slate-400">ESC to close</span></div>
     </div>
   </div>
 
@@ -89,8 +89,8 @@
     const EXCEL_SHORT_CODE = { 'SEG (Sendgrid) IP 1':'ESP: SEG', 'SEG (Sendgrid) IP 2 / SH':'ESP: SEGSH', 'MLJ (Mailjet) IP 1':'ESP: MLJ1', 'MLJ (Mailjet) IP 2':'ESP: MLJ2', 'MLJ (Mailjet) IP 3 / SH':'ESP: MLJSH' };
     const BREAKDOWN_ESPS_ORDER = ['MLJ (Mailjet) IP 1','MLJ (Mailjet) IP 2','MLJ (Mailjet) IP 3 / SH','SEG (Sendgrid) IP 1','SEG (Sendgrid) IP 2 / SH'];
     let globalLoadedMonths = [], areDetailsExpanded = false, chartRefs = {}, prefIdx = { json:-1, csv:-1, bd:-1, eb:-1, ec:-1 };
-    let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
-    let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'domains', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null, saveCooldownTimer = null;
+    let espDomainStats = {}, espBrandStats = {}, espCampaignStats = {}, espBrandAdvStats = {}, espAdvTotals = {}, bdDays = { found:0, total:0 }, ebDays = { found:0, total:0 }, ecDays = { found:0, total:0 };
+    let lastRenderedEspList = [], lastRenderedEspAgg = null, activeDomainsModalEsp = 'ALL', modalView = 'brands', currentCampaignCodesMap = {}, cachedCodesShaByPath = {}, lastRepoCoords = null, saveCooldownTimer = null;
     const initialTableState = {}, tableSortDirections = {}, csvCache = {}, breakdownCsvCache = {}, brandCsvCache = {}, campaignCsvCache = {}, SAVE_COOLDOWN_KEY = 'save_codes_cooldown_until';
 
     const ico = (d, sw = 2.2, cls = 'w-3.5 h-3.5') => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24">${d}</svg>`;
@@ -126,8 +126,12 @@
       const mkCh = arr => arr.map(([id,t,s]) => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-72 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900 uppercase">${t}</h4><p class="text-[11px] text-slate-500 mb-2">${s}</p></div><div class="relative h-52"><canvas id="${id}"></canvas></div></div>`).join('');
       $('chartsRow1').innerHTML = mkCh([['chartEspVolumen','Delivered vs. Open','Volume comparison by ESP'],['chartEspClicks','Clicks by ESP','Exact click counts'],['chartEspOpenRate','Open Rate (%) by ESP','Open efficiency per IP']]);
       $('chartsRow2').innerHTML = mkCh([['chartDomainDelivered','Delivered by Domain (%)','Distribution & share by mailbox domain'],['chartDomainOpenRate','Open Rate (%) by Domain','Open rate by domain'],['chartDomainClicks','Clicks by Domain','Clicks generated per domain']]);
-      $('modalNavBtns').innerHTML = [['Codes','codes','Add Campaign codes'],['Brands','brands','ESP/Brand'],['Campaigns','campaigns','ESP/Campaign']].map(([k,v,lbl]) =>
-        `<button type="button" id="toggle${k}ViewBtn" onclick="setModalView(modalView==='${v}'?'domains':'${v}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#14532d] hover:bg-emerald-50 shadow-sm cursor-pointer flex items-center gap-1.5 transition"><span id="toggle${k}BtnIcon"></span><span id="toggle${k}BtnText">${lbl}</span></button>`).join('');
+      $('modalNavBtns').innerHTML = [
+        ['codes','Add Campaign codes','<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>'],
+        ['brands','ESP/Brand','<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>'],
+        ['campaigns','ESP/Campaign','<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>'],
+        ['domains','Domains','<path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-8.5 9h17M12 3c2.5 2.5 2.5 15.5 0 18m0-18c-2.5 2.5-2.5 15.5 0 18"/>']
+      ].map(([v,lbl,p]) => `<button type="button" data-mview="${v}" onclick="setModalView('${v}')" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">${ico(p)}<span>${lbl}</span></button>`).join('');
     }
 
     function updateSaveCooldownBtn() {
@@ -444,7 +448,8 @@
       if (newRows.length) newRows.push({ esp_ip:'OVERALL GRAND TOTAL', advertiser:'', brand:'', signups:grandSig, ftds:grandFtd, is_total:true, is_overall:true });
       agg.esp_ip_breakdown = newRows; espBrandAdvStats = brandAdvMap;
 
-      const espTot = {}; newRows.forEach(r => { if (r.is_total && !r.is_overall) { const e = r.esp_ip.replace(/^GRAND TOTAL\s+/i,'').trim(); if (!isExcludedEsp(e)) espTot[e] = { signups:r.signups, ftds:r.ftds }; } });
+      const espTot = {}; newRows.forEach(r => { if (r.is_total && !r.is_overall) { const e = r.esp_ip.replace(/^GRAND TOTAL\s+/i,'').trim(); if (!isExcludedEsp(e)) espTot[e] = { signups:r.signups, players:r.ftds, ftds:r.ftds }; } });
+      espAdvTotals = espTot;
       sortOrder.forEach(e => { csvMap[e] ||= { esp:e, delivered:0, softBounce:0, hardBounce:0, bounced:0, opened:0, clicked:0, unsub:0, signups:0, players:0, domains:{} }; });
       Object.values(csvMap).forEach(it => { if (!isExcludedEsp(it.esp)) { const bd = espTot[it.esp] || {}; it.signups = bd.signups || 0; it.players = bd.ftds || 0; } });
       agg.esp = Object.values(csvMap).filter(e => !isExcludedEsp(e.esp)).sort((a,b) => (sortOrder.indexOf(a.esp)+1 || 100) - (sortOrder.indexOf(b.esp)+1 || 100));
@@ -476,9 +481,9 @@
     }
 
     const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
-    const openDomainsModal = (esp = 'ALL') => { activeDomainsModalEsp = esp || 'ALL'; $('domainsModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); setModalView('domains'); };
+    const openDomainsModal = (esp = 'ALL') => { activeDomainsModalEsp = esp || 'ALL'; $('domainsModal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); setModalView('brands'); };
     const closeDomainsModal = () => { $('domainsModal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
-    const setDomainsModalTab = esp => { activeDomainsModalEsp = esp || 'ALL'; setModalView(modalView === 'brands' ? 'brands' : (modalView === 'campaigns' ? 'campaigns' : 'domains')); };
+    const setDomainsModalTab = esp => { activeDomainsModalEsp = esp || 'ALL'; setModalView(modalView === 'codes' ? 'brands' : modalView); };
     const handleModalSearchInput = () => modalView === 'codes' ? renderCampaignCodesTable() : renderDomainsModalBody();
 
     function buildCodeMap() { const m = {}; Object.entries(currentCampaignCodesMap || {}).forEach(([br, str]) => String(str || '').split(/[,;\s]+/).forEach(c => { const cc = c.trim().toUpperCase(); if (cc) m[cc] = br; })); return m; }
@@ -494,6 +499,12 @@
       const codeMap = buildCodeMap(), list = Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, brand:resolveBrandFromCId(x.domain, codeMap), signups:0, players:0 })), byB = {};
       list.forEach(it => { if (it.brand) (byB[it.brand.toLowerCase()] ||= []).push(it); });
       Object.entries(byB).forEach(([bk, items]) => { const adv = espBrandAdvStats[esp]?.[bk]; if (!adv) return; distExact(items, adv.signups||0, it => it.clicks||it.opened||it.delivered, (it,v) => it.signups=v); distExact(items, adv.players||0, it => it.signups||it.clicks||it.delivered, (it,v) => it.players=v); });
+      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(c => c.clicks > 0 || c.opened > 0 || c.delivered > 0), pool = act.length ? act : list;
+      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
+      if (pool.length) {
+        if (remS > 0) distWt(pool, remS, [c => c.clicks, c => c.opened, c => c.delivered], (c, v) => c.signups += v);
+        if (remP > 0) distWt(pool, remP, [c => c.signups, c => c.clicks, c => c.opened, c => c.delivered], (c, v) => c.players += v);
+      }
       return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getSortedEspDomains(esp) {
@@ -506,10 +517,17 @@
         distExact(items, c.signups, x => x.w, (x, v) => x.s = v); distExact(items, c.players, x => x.s || x.w, (x, v) => x.p = v);
         items.forEach(x => { const r = domAdv[x.dn] ||= { signups:0, players:0 }; r.signups += x.s; r.players += x.p; });
       });
-      return Object.values(espDomainStats[esp] || {}).map(d => {
+      const list = Object.values(espDomainStats[esp] || {}).map(d => {
         const k = d.domain.toLowerCase(), adv = domAdv[k] || { signups:0, players:0 };
         return { ...d, signups:adv.signups, players:adv.players, tip: domTags[k] ? [...domTags[k]].join(', ') : '' };
-      }).sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
+      });
+      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(d => d.clicks > 0 || d.opened > 0 || d.delivered > 0), pool = act.length ? act : list;
+      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
+      if (pool.length) {
+        if (remS > 0) distWt(pool, remS, [d => d.clicks, d => d.opened, d => d.delivered], (d, v) => d.signups += v);
+        if (remP > 0) distWt(pool, remP, [d => d.signups, d => d.clicks, d => d.opened, d => d.delivered], (d, v) => d.players += v);
+      }
+      return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getMergedEspBrands(esp) {
       const codeMap = buildCodeMap(), jsonBrands = {}, merged = {}, ensure = n => merged[n.toLowerCase()] ||= { brand:n, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 };
@@ -522,11 +540,9 @@
     function setModalView(view) {
       modalView = view; const isCodes = view === 'codes', isBrands = view === 'brands', isCamps = view === 'campaigns', s = $('domainsModalSearch');
       if (s) { s.value = ''; s.placeholder = isCodes ? 'Search brand or code...' : (isBrands ? 'Search brand...' : (isCamps ? 'Search C_ID or brand...' : 'Search domain...')); }
-      const back = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>';
-      [['Codes',isCodes,'Add Campaign codes','<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>'],
-       ['Brands',isBrands,'ESP/Brand','<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M8 6h13M8 18h13"/>'],
-       ['Campaigns',isCamps,'ESP/Campaign','<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>']].forEach(([k,act,lbl,p]) => {
-        setT(`toggle${k}BtnText`, act ? 'Back to Domains' : lbl); $(`toggle${k}BtnIcon`).innerHTML = ico(act ? back : p);
+      document.querySelectorAll('#modalNavBtns button[data-mview]').forEach(b => {
+        const act = b.dataset.mview === view;
+        b.className = `px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${act ? 'bg-[#dcfce7] text-[#14532d] ring-2 ring-white shadow-sm' : 'bg-white/15 text-white hover:bg-white/25 border border-white/25'}`;
       });
       $('domainsModalTabs').classList.toggle('hidden', isCodes); $('domainsModalBody').classList.toggle('hidden', isCodes); $('campaignCodesBody').classList.toggle('hidden', !isCodes);
       if (isCodes) { setT('domainsModalTitle','Campaign codes'); setT('domainsModalSubtitle',`Brand to campaign code mapping • ${getCampaignCodesPath()}`); setT('domainsModalSource','Storage: GitHub repository (campaign_codes.json)'); renderCampaignCodesTable(); updateSaveCooldownBtn(); }
