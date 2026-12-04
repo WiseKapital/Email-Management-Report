@@ -2,7 +2,7 @@
   "month": "December",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 3,
+  "days_elapsed": 4,
   "kpis": {
     "budget": 934,
     "signups": 450,
@@ -16,20 +16,20 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 90.39,
-    "signups": 26,
-    "users": 1,
-    "revenue": 150.0,
-    "profit": 59.61,
-    "s2p_ratio": "1:26"
+    "budget": 120.52,
+    "signups": 30,
+    "users": 3,
+    "revenue": 438.0,
+    "profit": 317.48,
+    "s2p_ratio": "3:30"
   },
   "advertisers_mtd": [
     {
       "advertiser": "GameTime Digital",
-      "signups": 4,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:4"
+      "signups": 3,
+      "users": 1,
+      "revenue": 88.0,
+      "s2p": "1:3"
     },
     {
       "advertiser": "LuckyBunny direct",
@@ -40,10 +40,10 @@
     },
     {
       "advertiser": "CardCrush",
-      "signups": 14,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:14"
+      "signups": 19,
+      "users": 1,
+      "revenue": 200.0,
+      "s2p": "1:19"
     },
     {
       "advertiser": "Basher Agency",
@@ -158,9 +158,9 @@
       "brand": "Casinio",
       "advertiser": "GAMETIME DIGITAL",
       "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "users": 1,
+      "revenue": 88.0,
+      "s2p": "1:0"
     },
     {
       "brand": "hellomillions",
@@ -173,10 +173,10 @@
     {
       "brand": "cardcrush_direct",
       "advertiser": "CardCrush",
-      "signups": 14,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:14"
+      "signups": 19,
+      "users": 1,
+      "revenue": 200.0,
+      "s2p": "1:19"
     },
     {
       "brand": "spinblitz",
@@ -285,10 +285,10 @@
     {
       "brand": "LuckyBunny",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 3,
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:3"
+      "s2p": "0:1"
     },
     {
       "brand": "Chanced",
@@ -357,10 +357,10 @@
     {
       "brand": "Rolla",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
+      "signups": 1,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:1"
     },
     {
       "brand": "Punt",
@@ -441,6 +441,14 @@
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
+    },
+    {
+      "brand": "pulsz",
+      "advertiser": "Pulsz",
+      "signups": 0,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:0"
     }
   ],
   "esp_mtd_totals": [
@@ -457,6 +465,20 @@
       "brand": "LavishLuck",
       "signups": 1,
       "ftds": 0
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 1",
+      "advertiser": "GAMETIME DIGITAL",
+      "brand": "Rolla",
+      "signups": 1,
+      "ftds": 0
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+      "advertiser": "GAMETIME DIGITAL",
+      "brand": "Casinio",
+      "signups": 0,
+      "ftds": 1
     },
     {
       "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
@@ -486,7 +508,7 @@
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 0,
+      "signups": 1,
       "ftds": 0,
       "is_total": true
     },
@@ -495,15 +517,15 @@
       "advertiser": "",
       "brand": "",
       "signups": 0,
-      "ftds": 0,
+      "ftds": 1,
       "is_total": true
     },
     {
       "esp_ip": "OVERALL GRAND TOTAL",
       "advertiser": "",
       "brand": "",
-      "signups": 2,
-      "ftds": 0,
+      "signups": 3,
+      "ftds": 1,
       "is_total": true,
       "is_overall": true
     }
@@ -523,6 +545,20 @@
         "brand": "LavishLuck",
         "signups": 1,
         "ftds": 0
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 1",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Rolla",
+        "signups": 1,
+        "ftds": 0
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Casinio",
+        "signups": 0,
+        "ftds": 1
       },
       {
         "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
@@ -552,7 +588,7 @@
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 0,
+        "signups": 1,
         "ftds": 0,
         "is_total": true
       },
@@ -561,28 +597,28 @@
         "advertiser": "",
         "brand": "",
         "signups": 0,
-        "ftds": 0,
+        "ftds": 1,
         "is_total": true
       },
       {
         "esp_ip": "OVERALL GRAND TOTAL",
         "advertiser": "",
         "brand": "",
-        "signups": 2,
-        "ftds": 0,
+        "signups": 3,
+        "ftds": 1,
         "is_total": true,
         "is_overall": true
       }
     ],
     "overall": {
-      "signups": 2,
-      "ftds": 0
+      "signups": 3,
+      "ftds": 1
     }
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 4,
-      "users": 0
+      "signups": 3,
+      "users": 1
     },
     "jessie": {
       "signups": 0,
@@ -640,9 +676,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 4,
+        "andrea": 3,
         "jessie": 0,
-        "total": 4
+        "total": 3
       },
       "LuckyBunny direct": {
         "andrea": 0,
@@ -717,9 +753,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 0,
+        "andrea": 1,
         "jessie": 0,
-        "total": 0
+        "total": 1
       },
       "LuckyBunny direct": {
         "andrea": 0,
@@ -865,9 +901,17 @@
           "users": 0
         }
       },
-      "esp_ip_breakdown": [],
+      "esp_ip_breakdown": [
+        {
+          "esp_ip": "MLJ (Mailjet) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "LuckyBunny",
+          "signups": 1,
+          "ftds": 0
+        }
+      ],
       "esp_ip_summary": {
-        "signups": 0,
+        "signups": 1,
         "ftds": 0
       }
     },
@@ -879,16 +923,11 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 13,
+      "signups": 11,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
-        "GameTime Digital": {
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
-        },
         "LuckyBunny direct": {
           "signups": 6,
           "users": 0,
@@ -912,18 +951,72 @@
           "signups": 5,
           "users": 0,
           "revenue": 0.0
-        },
-        "LuckyBunny": {
-          "advertiser": "GAMETIME DIGITAL",
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "ops": {
         "andrea": {
-          "signups": 2,
+          "signups": 0,
           "users": 0
+        },
+        "jessie": {
+          "signups": 0,
+          "users": 0
+        }
+      },
+      "esp_ip_breakdown": [],
+      "esp_ip_summary": {
+        "signups": 0,
+        "ftds": 0
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 30.13,
+      "signups": 6,
+      "users": 2,
+      "revenue": 288.0,
+      "profit": 257.87,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 1,
+          "users": 1,
+          "revenue": 88.0
+        },
+        "CardCrush": {
+          "signups": 5,
+          "users": 1,
+          "revenue": 200.0
+        }
+      },
+      "brands": {
+        "cardcrush_direct": {
+          "advertiser": "CardCrush",
+          "signups": 5,
+          "users": 1,
+          "revenue": 200.0
+        },
+        "Rolla": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Casinio": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 0,
+          "users": 1,
+          "revenue": 88.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 1,
+          "users": 1
         },
         "jessie": {
           "signups": 0,
@@ -932,16 +1025,23 @@
       },
       "esp_ip_breakdown": [
         {
-          "esp_ip": "MLJ (Mailjet) IP 1",
+          "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "GAMETIME DIGITAL",
-          "brand": "LuckyBunny",
+          "brand": "Rolla",
           "signups": 1,
           "ftds": 0
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Casinio",
+          "signups": 0,
+          "ftds": 1
         }
       ],
       "esp_ip_summary": {
         "signups": 1,
-        "ftds": 0
+        "ftds": 1
       }
     }
   ]
