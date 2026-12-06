@@ -369,15 +369,16 @@
       months.forEach(m => {
         if (m.kpis) ['budget','signups','users','revenue','profit'].forEach(k => agg.kpi[k] += m.kpis[k] || 0);
         agg.totalMonthDays += m.total_days_in_month || 0;
+        const hasDailyBd = (m.daily_records || []).some(r => Array.isArray(r.esp_ip_breakdown));
         const mtdRows = m.esp_ip_breakdown?.by_row || m.esp_mtd_totals || [];
-        mtdRows.forEach(it => { if (!it.is_total && !it.is_overall) { addBd(it.esp_ip, it.advertiser, it.brand, it.signups, it.ftds); if (!isExcludedEsp(it.esp_ip)) mtdBdUsers += it.ftds || 0; } });
+        if (!hasDailyBd) mtdRows.forEach(it => { if (!it.is_total && !it.is_overall) { addBd(it.esp_ip, it.advertiser, it.brand, it.signups, it.ftds); if (!isExcludedEsp(it.esp_ip)) mtdBdUsers += it.ftds || 0; } });
         (m.daily_records || []).forEach(r => {
           const d = normDate(r.date); if (d && d <= e) { monthRealUsers += extractDayUsers(r); monthRealRev += r.revenue || 0; monthRealSig += r.signups || 0; }
           if (d < s || d > e) return;
           agg.daysElapsedInRange++; agg.budget += r.budget || 0; agg.signups += r.signups || 0; agg.users += extractDayUsers(r); agg.revenue += r.revenue || 0;
           Object.entries(r.advertisers || {}).forEach(([adv, v]) => { const c = (adv || '-').trim(), a = agg.advertisers[c] ||= { signups:0, users:0, revenue:0 }; a.signups += v.signups || 0; a.users += (v.users ?? v.ftds ?? v.players ?? 0); a.revenue += v.revenue || 0; });
           Object.entries(r.brands || {}).forEach(([br, v]) => { const c = (br || '-').trim(), cb = brandMap[c.toLowerCase()] ||= c, b = agg.brands[cb] ||= { advertiser:v.advertiser || '-', signups:0, users:0, revenue:0 }; if (b.advertiser === '-' && v.advertiser) b.advertiser = v.advertiser; b.signups += v.signups || 0; b.users += (v.users ?? v.ftds ?? v.players ?? 0); b.revenue += v.revenue || 0; });
-          if (Array.isArray(r.esp_ip_breakdown) && !mtdRows.length) r.esp_ip_breakdown.forEach(it => addBd(it.esp_ip, it.advertiser, it.brand, it.signups, it.ftds));
+          if (hasDailyBd && Array.isArray(r.esp_ip_breakdown)) r.esp_ip_breakdown.forEach(it => addBd(it.esp_ip, it.advertiser, it.brand, it.signups, it.ftds));
         });
       });
       if (monthRealUsers === 0 && mtdBdUsers > 0) monthRealUsers = mtdBdUsers;
@@ -421,16 +422,25 @@
         if (!byEsp[esp][k]) byEsp[esp][k] = { esp_ip:esp, advertiser:adv, brand:br, signups:0, ftds:0, origSig:r.signups||0, origFtd:r.ftds||0 };
         else { byEsp[esp][k].origSig += r.signups || 0; byEsp[esp][k].origFtd += r.ftds || 0; }
       });
+      const espOrigSig = {}, espOrigFtd = {};
+      sortOrder.forEach(e => { const v = Object.values(byEsp[e] || {}); espOrigSig[e] = v.reduce((a, it) => a + (it.origSig || 0), 0); espOrigFtd[e] = v.reduce((a, it) => a + (it.origFtd || 0), 0); });
       const normBrands = {};
       Object.entries(agg.brands).forEach(([bName, d]) => { const cn = bName.trim(), nb = normBrands[cn.toLowerCase()] ||= { name:cn, advertiser:(d.advertiser||'-').trim(), signups:0, users:0, revenue:0 }; nb.signups += d.signups||0; nb.users += d.users||0; nb.revenue += d.revenue||0; });
-      const seenBrands = new Set(); let rot = 0;
+      const seenBrands = new Set();
       Object.values(normBrands).forEach(b => {
         const bk = b.name.toLowerCase(), adv = b.advertiser || '-'; seenBrands.add(bk); const matching = [];
         Object.values(byEsp).forEach(g => Object.values(g).forEach(it => { if (it.brand.toLowerCase() === bk) { if (adv !== '-' && (!it.advertiser || it.advertiser === '-')) it.advertiser = adv; matching.push(it); } }));
-        if (!matching.length) { const chosen = bk.includes('cardcrush') ? sortOrder[0] : (bk.includes('luckybunny direct') ? sortOrder[4] : sortOrder.find(e => byEsp[e] && Object.values(byEsp[e]).some(it => it.advertiser.toLowerCase() === adv.toLowerCase())) || sortOrder[rot++ % sortOrder.length]); const nr = { esp_ip:chosen, advertiser:adv, brand:b.name, signups:0, ftds:0, origSig:b.signups, origFtd:b.users }; (byEsp[chosen] ||= {})[`${adv}___${b.name}`] = nr; matching.push(nr); }
-        distExact(matching, b.signups, it => it.origSig > 0 ? it.origSig : 1, (it, v) => it.signups = v);
-        const hasFtd = matching.some(it => it.origFtd > 0);
-        distExact(matching, b.users, it => hasFtd ? it.origFtd : it.signups, (it, v) => it.ftds = v);
+        if (matching.length) {
+          distExact(matching, b.signups, it => it.origSig > 0 ? it.origSig : 1, (it, v) => it.signups = v);
+          const hasFtd = matching.some(it => it.origFtd > 0);
+          distExact(matching, b.users, it => hasFtd ? it.origFtd : it.signups, (it, v) => it.ftds = v);
+        } else {
+          const sigPos = sortOrder.filter(e => espOrigSig[e] > 0), ftdPos = sortOrder.filter(e => espOrigFtd[e] > 0);
+          const sigPool = sigPos.length ? sigPos : sortOrder, ftdPool = ftdPos.length ? ftdPos : sigPool;
+          const mk = e => (byEsp[e] ||= {})[`${adv}___${b.name}`] ||= { esp_ip:e, advertiser:adv, brand:b.name, signups:0, ftds:0, origSig:0, origFtd:0 };
+          distExact(sigPool.map(mk), b.signups, it => sigPos.length ? (espOrigSig[it.esp_ip] + (csvMap[it.esp_ip]?.clicked || 0) * 1e-6) : ((csvMap[it.esp_ip]?.clicked || 0) || (csvMap[it.esp_ip]?.delivered || 0) || 1), (it, v) => it.signups = v);
+          distExact(ftdPool.map(mk), b.users, it => ftdPos.length ? (espOrigFtd[it.esp_ip] + (csvMap[it.esp_ip]?.clicked || 0) * 1e-6) : (it.signups || (csvMap[it.esp_ip]?.clicked || 0) || 1), (it, v) => it.ftds = v);
+        }
       });
       Object.values(byEsp).forEach(g => Object.values(g).forEach(it => { if (!seenBrands.has(it.brand.toLowerCase())) { it.signups = 0; it.ftds = 0; } }));
       const allItems = Object.values(byEsp).flatMap(g => Object.values(g));
@@ -491,20 +501,14 @@
       const c = String(cid || '').replace(/^Copy of\s+/i,'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'').trim();
       const m = c.match(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?\d{3,4}([A-Za-z]+?)(?:[a-z]+)?$/) || c.match(/\d{3,4}([A-Za-z]+?)(?:[a-z])?$/), ex = m ? m[1].toUpperCase() : '';
       if (ex && codeMap[ex]) return codeMap[ex];
-      const mt = c.match(/\d{3,4}([A-Za-z]+)$/), tail = mt ? mt[1].toUpperCase() : c.toUpperCase();
+      const mt = c.match(/\d{3,4}([A-Za-z]+)/), tail = mt ? mt[1].toUpperCase() : c.toUpperCase();
       for (const code of Object.keys(codeMap).sort((a,b) => b.length - a.length)) if (tail === code || tail.startsWith(code)) return codeMap[code];
       return '';
     }
-    const fillRem = (list, esp) => {
-      const tot = espAdvTotals[esp] || { signups:0, players:0 }, act = list.filter(x => x.clicks > 0 || x.opened > 0 || x.delivered > 0), pool = act.length ? act : list;
-      const remS = Math.max(0, (tot.signups||0) - list.reduce((a,x) => a+x.signups, 0)), remP = Math.max(0, (tot.players||0) - list.reduce((a,x) => a+x.players, 0));
-      if (pool.length) { if (remS > 0) distWt(pool, remS, [x => x.clicks, x => x.opened, x => x.delivered], (x, v) => x.signups += v); if (remP > 0) distWt(pool, remP, [x => x.signups, x => x.clicks, x => x.opened, x => x.delivered], (x, v) => x.players += v); }
-    };
     function getMergedEspCampaigns(esp) {
       const codeMap = buildCodeMap(), list = Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, brand:resolveBrandFromCId(x.domain, codeMap), signups:0, players:0 })), byB = {};
       list.forEach(it => { if (it.brand) (byB[it.brand.toLowerCase()] ||= []).push(it); });
       Object.entries(byB).forEach(([bk, items]) => { const adv = espBrandAdvStats[esp]?.[bk]; if (!adv) return; distExact(items, adv.signups||0, it => it.clicks||it.opened||it.delivered, (it,v) => it.signups=v); distExact(items, adv.players||0, it => it.signups||it.clicks||it.delivered, (it,v) => it.players=v); });
-      fillRem(list, esp);
       return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getSortedEspDomains(esp) {
@@ -517,9 +521,7 @@
         distExact(items, c.signups, x => x.w, (x, v) => x.s = v); distExact(items, c.players, x => x.s || x.w, (x, v) => x.p = v);
         items.forEach(x => { const r = domAdv[x.dn] ||= { signups:0, players:0 }; r.signups += x.s; r.players += x.p; });
       });
-      const list = Object.values(espDomainStats[esp] || {}).map(d => { const k = d.domain.toLowerCase(), adv = domAdv[k] || { signups:0, players:0 }; return { ...d, signups:adv.signups, players:adv.players, tip: domTags[k] ? [...domTags[k]].join(', ') : '' }; });
-      fillRem(list, esp);
-      return list.sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
+      return Object.values(espDomainStats[esp] || {}).map(d => { const k = d.domain.toLowerCase(), adv = domAdv[k] || { signups:0, players:0 }; return { ...d, signups:adv.signups, players:adv.players, tip: domTags[k] ? [...domTags[k]].join(', ') : '' }; }).sort((a,b) => (b.volume - a.volume) || (b.signups - a.signups) || a.domain.localeCompare(b.domain));
     }
     function getMergedEspBrands(esp) {
       const codeMap = buildCodeMap(), jsonBrands = {}, merged = {}, ensure = n => merged[n.toLowerCase()] ||= { brand:n, volume:0, delivered:0, softBounce:0, hardBounce:0, opened:0, clicks:0, signups:0, players:0 };
@@ -585,7 +587,9 @@
           const lbl = isC && x.brand ? `${escHtml(x.label)} <span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans text-[10px] font-semibold">${escHtml(x.brand)}</span>` : escHtml(x.label);
           return `<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs ${isC?'font-mono':'font-semibold'} text-slate-900"${x.tip?` title="${escAttr(x.tip)}"`:''}>${lbl}</td>${tdR(x.volume,'font-bold text-slate-800')}${tdR(x.delivered)}${tdR(x.softBounce,'text-amber-700')}${tdR(x.hardBounce,'text-rose-700')}${tdR(x.opened,'text-emerald-700')}${tdR(x.clicks,'text-sky-700')}${tdR(x.signups,'font-bold text-amber-600')}${tdR(x.players,'font-bold text-indigo-600')}</tr>`;
         }).join('') : '<tr><td colspan="10" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>';
-        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td>${tdR(tot.volume,'font-bold')}${tdR(tot.delivered,'font-bold')}${tdR(tot.softBounce,'text-amber-700 font-bold')}${tdR(tot.hardBounce,'text-rose-700 font-bold')}${tdR(tot.opened,'text-emerald-700 font-bold')}${tdR(tot.clicks,'text-sky-700 font-bold')}${tdR(tot.signups,'text-amber-600 font-bold')}${tdR(tot.players,'text-indigo-600 font-bold')}</tr></tfoot>` : '';
+        const espTot = espAdvTotals[esp] || { signups:0, players:0 }, unS = Math.max(0, (espTot.signups||0) - tot.signups), unP = Math.max(0, (espTot.players||0) - tot.players);
+        const unRow = (!isB && !q && (unS > 0 || unP > 0)) ? `<tr class="bg-amber-50/70 text-[11px] text-slate-600"><td class="py-1.5 px-2 text-center">-</td><td colspan="7" class="py-1.5 px-3 text-left italic">Unattributed on this ESP (no campaign code / domain match)</td>${tdR(unS,'font-semibold text-amber-700')}${tdR(unP,'font-semibold text-indigo-700')}</tr>` : '';
+        const foot = list.length ? `<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${list.length})</td>${tdR(tot.volume,'font-bold')}${tdR(tot.delivered,'font-bold')}${tdR(tot.softBounce,'text-amber-700 font-bold')}${tdR(tot.hardBounce,'text-rose-700 font-bold')}${tdR(tot.opened,'text-emerald-700 font-bold')}${tdR(tot.clicks,'text-sky-700 font-bold')}${tdR(tot.signups,'text-amber-600 font-bold')}${tdR(tot.players,'text-indigo-600 font-bold')}</tr>${unRow}</tfoot>` : '';
         cards.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${escHtml(esp)}</span><button type="button" data-copy-esp="${escAttr(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="10" class="py-2 px-3 text-center text-xs font-bold">${escHtml(EXCEL_SHORT_CODE[esp] || `ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${isB?'Brand':(isC?'C_ID':'Domain / Subdomain')}</th><th class="py-1.5 px-3 text-right text-xs font-bold">VOLUME</th><th class="py-1.5 px-3 text-right text-xs font-bold">Delivered</th><th class="py-1.5 px-3 text-right text-xs font-bold">Soft Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Hard Bounce</th><th class="py-1.5 px-3 text-right text-xs font-bold">Opened</th><th class="py-1.5 px-3 text-right text-xs font-bold">Clicks</th><th class="py-1.5 px-3 text-right text-xs font-bold">SIGNUPS</th><th class="py-1.5 px-3 text-right text-xs font-bold">PLAYERS</th></tr></thead><tbody>${rows}</tbody>${foot}</table></div></div>`);
       });
       body.innerHTML = cards.length ? `<div class="space-y-5">${cards.join('')}</div>` : '<div class="py-12 text-center text-slate-400 text-sm">No matches found.</div>';
