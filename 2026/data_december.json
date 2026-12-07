@@ -17,19 +17,19 @@
     "clicked": 0,
     "unsub": 0,
     "budget": 210.91,
-    "signups": 32,
+    "signups": 35,
     "users": 3,
-    "revenue": 438.0,
-    "profit": 227.09,
-    "s2p_ratio": "3:32"
+    "revenue": 326.0,
+    "profit": 115.09,
+    "s2p_ratio": "3:35"
   },
   "advertisers_mtd": [
     {
       "advertiser": "GameTime Digital",
-      "signups": 3,
-      "users": 1,
-      "revenue": 88.0,
-      "s2p": "1:3"
+      "signups": 6,
+      "users": 2,
+      "revenue": 176.0,
+      "s2p": "2:6"
     },
     {
       "advertiser": "LuckyBunny direct",
@@ -41,9 +41,9 @@
     {
       "advertiser": "CardCrush",
       "signups": 7,
-      "users": 1,
-      "revenue": 200.0,
-      "s2p": "1:7"
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:7"
     },
     {
       "advertiser": "Basher Agency",
@@ -157,10 +157,10 @@
     {
       "brand": "Casinio",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 1,
-      "revenue": 88.0,
-      "s2p": "1:0"
+      "signups": 3,
+      "users": 2,
+      "revenue": 176.0,
+      "s2p": "2:3"
     },
     {
       "brand": "hellomillions",
@@ -174,9 +174,9 @@
       "brand": "cardcrush_direct",
       "advertiser": "CardCrush",
       "signups": 7,
-      "users": 1,
-      "revenue": 200.0,
-      "s2p": "1:7"
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:7"
     },
     {
       "brand": "spinblitz",
@@ -673,8 +673,8 @@
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 3,
-      "users": 1
+      "signups": 6,
+      "users": 2
     },
     "jessie": {
       "signups": 0,
@@ -732,9 +732,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 3,
+        "andrea": 6,
         "jessie": 0,
-        "total": 3
+        "total": 6
       },
       "LuckyBunny direct": {
         "andrea": 0,
@@ -809,9 +809,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 1,
+        "andrea": 2,
         "jessie": 0,
-        "total": 1
+        "total": 2
       },
       "LuckyBunny direct": {
         "andrea": 0,
@@ -1109,20 +1109,20 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 9,
       "users": 2,
-      "revenue": 288.0,
-      "profit": 257.87,
+      "revenue": 176.0,
+      "profit": 145.87,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 1,
-          "users": 1,
-          "revenue": 88.0
+          "signups": 4,
+          "users": 2,
+          "revenue": 176.0
         },
         "CardCrush": {
           "signups": 2,
-          "users": 1,
-          "revenue": 200.0
+          "users": 0,
+          "revenue": 0.0
         },
         "SWEEPDREAMS": {
           "signups": 3,
@@ -1134,8 +1134,8 @@
         "cardcrush_direct": {
           "advertiser": "CardCrush",
           "signups": 2,
-          "users": 1,
-          "revenue": 200.0
+          "users": 0,
+          "revenue": 0.0
         },
         "Rolla": {
           "advertiser": "GAMETIME DIGITAL",
@@ -1145,9 +1145,9 @@
         },
         "Casinio": {
           "advertiser": "GAMETIME DIGITAL",
-          "signups": 0,
-          "users": 1,
-          "revenue": 88.0
+          "signups": 3,
+          "users": 2,
+          "revenue": 176.0
         },
         "Big Pirates": {
           "advertiser": "SWEEPDREAMS",
@@ -1158,8 +1158,8 @@
       },
       "ops": {
         "andrea": {
-          "signups": 1,
-          "users": 1
+          "signups": 4,
+          "users": 2
         },
         "jessie": {
           "signups": 0,
