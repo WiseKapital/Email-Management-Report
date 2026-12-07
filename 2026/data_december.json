@@ -835,28 +835,6 @@
       }
     }
   },
-  "main_takeaways_action_items": [
-    {
-      "main_takeaways": "Big Pirates drives 12 signups (34% of total) but 0 FTDs and $0 revenue, dragging S2P to 3:35 and wasting the largest volume of the period.",
-      "propose_action_items": "Pause Big Pirates on SEG IP2 / SH for 48-72h, review creative and targeting, and reallocate that budget to Casinio until Big Pirates shows at least 1 FTD in a low-budget test."
-    },
-    {
-      "main_takeaways": "CardCrush adds 7 signups with no FTDs and no revenue despite running across 3 ESP IPs, making it the second largest waste of the period.",
-      "propose_action_items": "Adjust CardCrush before scaling: change subject/creative, tighten segmentation and set a low daily cap; if it stays at 0 FTDs for the next 3 days, pause it and move its volume to LuckyBunny direct."
-    },
-    {
-      "main_takeaways": "Casinio is the only efficient campaign, with 3 signups, 2 FTDs (66% conversion) and $176 revenue, over half of total revenue from only 9% of signups.",
-      "propose_action_items": "Scale Casinio carefully: increase budget 20-30%, keep it on SEG IP2 / SH where it already converted 1 FTD, and test a similar creative variant to avoid saturating the same audience."
-    },
-    {
-      "main_takeaways": "LuckyBunny direct delivers $150 from 8 signups and 1 FTD, but Dec 03 brought 6 signups with no conversion, a sign of volume that does not convert.",
-      "propose_action_items": "Keep LuckyBunny direct live but adjust: review landing and send time on Dec 03, separate converting traffic from signup-only traffic, and do not raise budget until S2P improves from 1:8."
-    },
-    {
-      "main_takeaways": "Overall pacing is behind and dropped sharply at the end: ~101 signups were expected at 22.6% of the month but there are only 35, and Dec 05-07 had only 1 signup per day.",
-      "propose_action_items": "Fix pacing and check deliverability on SEG IP2 / SH and MLJ, which carry almost all ESP volume; run a small test on Dec 08 with Casinio + LuckyBunny direct and pause Ice Casino (2 signups, 0 FTDs) until volume recovers."
-    }
-  ],
   "daily_records": [
     {
       "date": "2026-12-01",
