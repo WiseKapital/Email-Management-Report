@@ -61,26 +61,6 @@
         <div class="overflow-x-auto"><table id="brandTable" class="w-full text-sm text-right excel-table"><thead><tr class="sort-row"><th class="w-1/4"></th><th></th><th><button onclick="sortTable('brandTable',2,this,'num')" class="sort-btn px-2 py-1 border rounded text-[11px]">Sort <span class="sort-icon">⇅</span></button></th><th><button onclick="sortTable('brandTable',3,this,'num')" class="sort-btn px-2 py-1 border rounded text-[11px]">Sort <span class="sort-icon">⇅</span></button></th><th><button onclick="sortTable('brandTable',4,this,'currency')" class="sort-btn px-2 py-1 border rounded text-[11px]">Sort <span class="sort-icon">⇅</span></button></th><th><button onclick="sortTable('brandTable',5,this,'ratio')" class="sort-btn px-2 py-1 border rounded text-[11px]">Sort <span class="sort-icon">⇅</span></button></th></tr><tr class="theme-header-aff text-white text-xs uppercase font-semibold"><th class="py-2.5 px-4 text-left">Brand</th><th class="py-2.5 px-4 text-left">Advertiser</th><th class="py-2.5 px-4">Signups</th><th class="py-2.5 px-4">FTD / Users</th><th class="py-2.5 px-4">Revenue</th><th class="py-2.5 px-4">S2P (Ratio)</th></tr></thead><tbody id="brandTableBody"></tbody><tfoot class="border-t-2 border-slate-900 bg-slate-50 font-bold"><tr><td colspan="2" class="py-2.5 px-4 text-left">Grand total</td><td id="brandGrandSignups" class="font-mono text-amber-600">0</td><td id="brandGrandUsers" class="font-mono text-indigo-600">0</td><td id="brandGrandRevenue" class="font-mono text-emerald-600">$0</td><td id="brandGrandS2p" class="font-mono text-emerald-600">0:0</td></tr></tfoot></table></div>
       </section>
     </div>
-
-    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <h2 class="text-base font-bold text-slate-900 mb-4 tracking-tight">Main Takeaways</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 font-bold">
-              <th class="w-1/2 py-2.5 px-4 border border-slate-200">Main takeaways</th>
-              <th class="w-1/2 py-2.5 px-4 border border-slate-200">Propose action items</th>
-            </tr>
-          </thead>
-          <tbody id="mainTakeawaysBody">
-            <tr class="h-12 bg-white">
-              <td class="py-3 px-4 border border-slate-200 align-top"></td>
-              <td class="py-3 px-4 border border-slate-200 align-top"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </div>
 
   <div id="domainsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs" onclick="if(event.target===this)closeDomainsModal()">
@@ -376,7 +356,7 @@
     }
 
     function aggJson(s, e) {
-      const agg = { budget:0, signups:0, users:0, revenue:0, daysElapsedInRange:0, totalMonthDays:0, kpi:{ budget:0, signups:0, users:0, revenue:0, profit:0 }, advertisers:{}, brands:{}, esp_ip_breakdown:[], main_takeaways_action_items:[] };
+      const agg = { budget:0, signups:0, users:0, revenue:0, daysElapsedInRange:0, totalMonthDays:0, kpi:{ budget:0, signups:0, users:0, revenue:0, profit:0 }, advertisers:{}, brands:{}, esp_ip_breakdown:[] };
       const months = globalLoadedMonths.filter(m => (m.daily_records || []).some(r => { const d = normDate(r.date); return d >= s && d <= e; }));
       let monthRealUsers = 0, monthRealRev = 0, monthRealSig = 0, mtdBdUsers = 0; const espIpMap = {}, brandMap = {};
       const addBd = (espRaw, advRaw, brRaw, sig, ftd) => {
@@ -388,7 +368,6 @@
       };
       months.forEach(m => {
         if (m.kpis) ['budget','signups','users','revenue','profit'].forEach(k => agg.kpi[k] += m.kpis[k] || 0);
-        if (Array.isArray(m.main_takeaways_action_items)) agg.main_takeaways_action_items.push(...m.main_takeaways_action_items);
         agg.totalMonthDays += m.total_days_in_month || 0;
         const hasDailyBd = (m.daily_records || []).some(r => Array.isArray(r.esp_ip_breakdown));
         const mtdRows = m.esp_ip_breakdown?.by_row || m.esp_mtd_totals || [];
@@ -508,7 +487,7 @@
       setT('kpiClickRate', `${agg.delivered > 0 ? ((agg.clicked/agg.delivered)*100).toFixed(2) : '0.00'}% Click Rate`);
       setT('kpiBounceRate', `${agg.delivered > 0 ? ((agg.bounced/agg.delivered)*100).toFixed(2) : '0.00'}% bounce`);
       setT('cardRrClicksSub', `RR: ${Math.round((agg.clicked || 0)*rrF).toLocaleString()}`); setT('dateRangeNotice', `${s} – ${e}`);
-      renderEspTable(agg.esp, agg); renderBrandTable(agg); renderMainTakeaways(agg.main_takeaways_action_items); updateCharts(agg);
+      renderEspTable(agg.esp, agg); renderBrandTable(agg); updateCharts(agg);
     }
 
     const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
@@ -658,11 +637,6 @@
       let bHtml = ''; Object.entries(agg.brands).sort((a,b) => b[1].revenue - a[1].revenue).forEach(([bn, d]) => { bHtml += `<tr class="hover:bg-slate-50 bg-white"><td class="py-2 px-4 text-left">${bn}</td><td class="py-2 px-4 text-left font-medium">${d.advertiser}</td><td class="py-2 px-4 font-mono font-bold text-amber-600">${d.signups}</td><td class="py-2 px-4 font-mono font-bold text-indigo-600">${d.users}</td><td class="py-2.5 px-4 font-mono font-bold text-emerald-600">$${Math.round(d.revenue).toLocaleString()}</td><td class="py-2.5 px-4 font-mono">${formatS2P(d.signups, d.users)}</td></tr>`; });
       $('brandTableBody').innerHTML = initialTableState['brandTable'] = bHtml;
       setT('brandGrandSignups', agg.signups); setT('brandGrandUsers', agg.users); setT('brandGrandRevenue', `$${Math.round(agg.revenue).toLocaleString()}`); setT('brandGrandS2p', formatS2P(agg.signups, agg.users));
-    }
-
-    function renderMainTakeaways(items) {
-      const tb = $('mainTakeawaysBody'); if (!tb) return;
-      tb.innerHTML = items?.length ? items.map(it => `<tr class="bg-white hover:bg-slate-50"><td class="py-3 px-4 border border-slate-200 align-top text-slate-700 leading-relaxed">${escHtml(it.main_takeaways || '')}</td><td class="py-3 px-4 border border-slate-200 align-top text-slate-700 leading-relaxed">${escHtml(it.propose_action_items || '')}</td></tr>`).join('') : '<tr class="h-12 bg-white"><td colspan="2" class="py-3 px-4 border border-slate-200 text-center text-slate-400 italic">No takeaways available for this period.</td></tr>';
     }
 
     function getStateFill(ctx, raw) {
