@@ -376,7 +376,7 @@
     }
 
     function aggJson(s, e) {
-      const agg = { budget:0, signups:0, users:0, revenue:0, daysElapsedInRange:0, totalMonthDays:0, kpi:{ budget:0, signups:0, users:0, revenue:0, profit:0 }, advertisers:{}, brands:{}, esp_ip_breakdown:[] };
+      const agg = { budget:0, signups:0, users:0, revenue:0, daysElapsedInRange:0, totalMonthDays:0, kpi:{ budget:0, signups:0, users:0, revenue:0, profit:0 }, advertisers:{}, brands:{}, esp_ip_breakdown:[], main_takeaways_action_items:[] };
       const months = globalLoadedMonths.filter(m => (m.daily_records || []).some(r => { const d = normDate(r.date); return d >= s && d <= e; }));
       let monthRealUsers = 0, monthRealRev = 0, monthRealSig = 0, mtdBdUsers = 0; const espIpMap = {}, brandMap = {};
       const addBd = (espRaw, advRaw, brRaw, sig, ftd) => {
@@ -388,6 +388,7 @@
       };
       months.forEach(m => {
         if (m.kpis) ['budget','signups','users','revenue','profit'].forEach(k => agg.kpi[k] += m.kpis[k] || 0);
+        if (Array.isArray(m.main_takeaways_action_items)) agg.main_takeaways_action_items.push(...m.main_takeaways_action_items);
         agg.totalMonthDays += m.total_days_in_month || 0;
         const hasDailyBd = (m.daily_records || []).some(r => Array.isArray(r.esp_ip_breakdown));
         const mtdRows = m.esp_ip_breakdown?.by_row || m.esp_mtd_totals || [];
@@ -507,7 +508,7 @@
       setT('kpiClickRate', `${agg.delivered > 0 ? ((agg.clicked/agg.delivered)*100).toFixed(2) : '0.00'}% Click Rate`);
       setT('kpiBounceRate', `${agg.delivered > 0 ? ((agg.bounced/agg.delivered)*100).toFixed(2) : '0.00'}% bounce`);
       setT('cardRrClicksSub', `RR: ${Math.round((agg.clicked || 0)*rrF).toLocaleString()}`); setT('dateRangeNotice', `${s} – ${e}`);
-      renderEspTable(agg.esp, agg); renderBrandTable(agg); updateCharts(agg);
+      renderEspTable(agg.esp, agg); renderBrandTable(agg); renderMainTakeaways(agg.main_takeaways_action_items); updateCharts(agg);
     }
 
     const getOrderedDomainEsps = () => { const fl = (lastRenderedEspList || []).map(i => i.esp).filter(e => espDomainStats[e] !== undefined || espBrandStats[e] !== undefined || espCampaignStats[e] !== undefined); return [...fl, ...Object.keys(espDomainStats).filter(e => !fl.includes(e))]; };
@@ -657,6 +658,11 @@
       let bHtml = ''; Object.entries(agg.brands).sort((a,b) => b[1].revenue - a[1].revenue).forEach(([bn, d]) => { bHtml += `<tr class="hover:bg-slate-50 bg-white"><td class="py-2 px-4 text-left">${bn}</td><td class="py-2 px-4 text-left font-medium">${d.advertiser}</td><td class="py-2 px-4 font-mono font-bold text-amber-600">${d.signups}</td><td class="py-2 px-4 font-mono font-bold text-indigo-600">${d.users}</td><td class="py-2.5 px-4 font-mono font-bold text-emerald-600">$${Math.round(d.revenue).toLocaleString()}</td><td class="py-2.5 px-4 font-mono">${formatS2P(d.signups, d.users)}</td></tr>`; });
       $('brandTableBody').innerHTML = initialTableState['brandTable'] = bHtml;
       setT('brandGrandSignups', agg.signups); setT('brandGrandUsers', agg.users); setT('brandGrandRevenue', `$${Math.round(agg.revenue).toLocaleString()}`); setT('brandGrandS2p', formatS2P(agg.signups, agg.users));
+    }
+
+    function renderMainTakeaways(items) {
+      const tb = $('mainTakeawaysBody'); if (!tb) return;
+      tb.innerHTML = items?.length ? items.map(it => `<tr class="bg-white hover:bg-slate-50"><td class="py-3 px-4 border border-slate-200 align-top text-slate-700 leading-relaxed">${escHtml(it.main_takeaways || '')}</td><td class="py-3 px-4 border border-slate-200 align-top text-slate-700 leading-relaxed">${escHtml(it.propose_action_items || '')}</td></tr>`).join('') : '<tr class="h-12 bg-white"><td colspan="2" class="py-3 px-4 border border-slate-200 text-center text-slate-400 italic">No takeaways available for this period.</td></tr>';
     }
 
     function getStateFill(ctx, raw) {
