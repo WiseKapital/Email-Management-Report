@@ -329,35 +329,11 @@
       "ftds": 0
     },
     {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
-      "advertiser": "",
-      "brand": "",
-      "signups": 3,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
       "esp_ip": "MLJ (Mailjet) IP 2",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "LavishLuck",
       "signups": 1,
       "ftds": 0
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
-      "advertiser": "",
-      "brand": "",
-      "signups": 1,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
-      "advertiser": "",
-      "brand": "",
-      "signups": 0,
-      "ftds": 0,
-      "is_total": true
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
@@ -372,14 +348,6 @@
       "brand": "Rolla",
       "signups": 1,
       "ftds": 0
-    },
-    {
-      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
-      "advertiser": "",
-      "brand": "",
-      "signups": 4,
-      "ftds": 0,
-      "is_total": true
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -401,6 +369,38 @@
       "brand": "Big Pirates",
       "signups": 8,
       "ftds": 0
+    },
+    {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
+      "advertiser": "",
+      "brand": "",
+      "signups": 3,
+      "ftds": 0,
+      "is_total": true
+    },
+    {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
+      "advertiser": "",
+      "brand": "",
+      "signups": 1,
+      "ftds": 0,
+      "is_total": true
+    },
+    {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
+      "advertiser": "",
+      "brand": "",
+      "signups": 0,
+      "ftds": 0,
+      "is_total": true
+    },
+    {
+      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
+      "advertiser": "",
+      "brand": "",
+      "signups": 4,
+      "ftds": 0,
+      "is_total": true
     },
     {
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
@@ -444,35 +444,11 @@
         "ftds": 0
       },
       {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
-        "advertiser": "",
-        "brand": "",
-        "signups": 3,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
         "esp_ip": "MLJ (Mailjet) IP 2",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "LavishLuck",
         "signups": 1,
         "ftds": 0
-      },
-      {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
-        "advertiser": "",
-        "brand": "",
-        "signups": 1,
-        "ftds": 0,
-        "is_total": true
-      },
-      {
-        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
-        "advertiser": "",
-        "brand": "",
-        "signups": 0,
-        "ftds": 0,
-        "is_total": true
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
@@ -482,4 +458,27 @@
         "ftds": 0
       },
       {
-        "esp_ip": "SEG
+        "esp_ip": "SEG (Sendgrid) IP 1",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Rolla",
+        "signups": 1,
+        "ftds": 0
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "CardCrush",
+        "brand": "cardcrush_direct",
+        "signups": 3,
+        "ftds": 0
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Casinio",
+        "signups": 0,
+        "ftds": 1
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "SWEEPDREAMS",
+        "brand": "Big
