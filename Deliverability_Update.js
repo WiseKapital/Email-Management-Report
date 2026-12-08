@@ -122,7 +122,7 @@ function resolverBrandPorTitulo(titulo, codeToBrand) {
     const exactCode = extraerCodigoCampana(clean);
     if (exactCode && codeToBrand[exactCode]) return codeToBrand[exactCode];
 
-    const mTail = clean.match(/\d{3,4}([A-Za-z]+)$/);
+    const mTail = clean.match(/\d{3,4}([A-Za-z]+)/);
     const tail = mTail ? mTail[1].toUpperCase() : clean.toUpperCase();
     for (const code of codigosOrdenados) {
         if (tail === code || tail.startsWith(code)) return codeToBrand[code];
