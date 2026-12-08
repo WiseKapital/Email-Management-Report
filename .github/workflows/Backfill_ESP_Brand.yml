@@ -1,32 +1,31 @@
 name: Backfill_ESP_Brand
+
 on:
   workflow_dispatch:
     inputs:
-      start_date:
-        description: 'Fecha inicio (YYYY-MM-DD)'
+      fecha:
+        description: 'Fecha a extraer (YYYY-MM-DD)'
         required: true
-        default: '2026-11-01'
-      end_date:
-        description: 'Fecha fin (YYYY-MM-DD)'
-        required: true
-        default: '2026-11-29'
+        default: '2026-12-06'
 
 permissions:
   contents: write
 
 jobs:
-  backfill:
+  generar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Generar ESP-Brand y ESP-Campaign CSVs
+      - name: Instalar dependencias
+        run: npm install geoip-lite --no-save
+
+      - name: Generar CSV del 6 de diciembre
         env:
-          START_DATE: ${{ inputs.start_date }}
-          END_DATE: ${{ inputs.end_date }}
           MJ_KEY_1: ${{ secrets.MLJ1 }}
           MJ_SECRET_1: ${{ secrets.MLJ1_SECRET }}
           MJ_KEY_2: ${{ secrets.MLJ2 }}
@@ -35,269 +34,36 @@ jobs:
           MJ_SECRET_3: ${{ secrets.MLJSH_SECRET }}
           SG_KEY_1: ${{ secrets.SEG }}
           SG_KEY_2: ${{ secrets.SEGSH }}
+          CLOUDFLARE_WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
+          FECHA_MANUAL: ${{ github.event.inputs.fecha || '2026-12-06' }}
+        run: node Deliverability_Update.js
+
+      - name: Guardar CSV en Git
         run: |
-          node -e '
-          const fs = require("fs");
-          const path = require("path");
-          const MESES_CAP = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-          const ESPS = ["MLJ (Mailjet) IP 1","MLJ (Mailjet) IP 2","MLJ (Mailjet) IP 3 / SH","SEG (Sendgrid) IP 1","SEG (Sendgrid) IP 2 / SH"];
-          const wait = ms => new Promise(r => setTimeout(r, ms));
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add [0-9][0-9][0-9][0-9]/
+          git commit -m "CSV diario (${{ github.event.inputs.fecha || '2026-12-06' }}) [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push; then
+              exit 0
+            fi
+            echo "Push fallo (intento $i/5), reintentando en 10s..."
+            sleep 10
+          done
+          exit 1
 
-          const startStr = (process.env.START_DATE || "2026-11-01").trim();
-          const endStr = (process.env.END_DATE || "2026-11-29").trim();
-
-          const dateList = [];
-          for (let cur = new Date(startStr + "T12:00:00Z"), end = new Date(endStr + "T12:00:00Z"); cur <= end; cur.setUTCDate(cur.getUTCDate() + 1)) {
-            dateList.push(cur.toISOString().slice(0, 10));
-          }
-          const dailyData = {};
-          for (const f of dateList) {
-            dailyData[f] = {};
-            for (const e of ESPS) dailyData[f][e] = { brand: {}, camp: {}, campDomW: {}, campDom: {} };
-          }
-
-          const codeToBrand = {};
-          for (const rc of ["campaign_codes.json", "2026/Campaign codes/November/campaign_codes.json"]) {
-            if (fs.existsSync(rc)) {
-              const raw = JSON.parse(fs.readFileSync(rc, "utf8"));
-              const mapa = raw?.brands || raw || {};
-              for (const [brand, codesStr] of Object.entries(mapa)) {
-                for (const c of String(codesStr || "").split(/[,;\s]+/)) {
-                  const cc = c.trim().toUpperCase();
-                  if (cc) codeToBrand[cc] = brand.trim();
-                }
-              }
-              console.log("Codigos cargados desde", rc, Object.keys(codeToBrand).length);
-              break;
-            }
-          }
-
-          const getDom = val => {
-            let t = String(val || "").trim().toLowerCase();
-            const m = t.match(/<([^>]+)>/); if (m) t = m[1].trim();
-            if (t.includes("@")) t = t.split("@").pop().trim();
-            return t || "Unknown";
-          };
-          const extractCode = t => {
-            const c = String(t || "").replace(/^Copy of\s+/i,"").replace(/\s*-\s*Draft$/i,"").replace(/\s*\(Copy\)$/i,"").trim();
-            const m = c.match(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?\d{3,4}([A-Za-z]+?)(?:[a-z]+)?$/) || c.match(/\d{3,4}([A-Za-z]+?)(?:[a-z])?$/);
-            return m ? m[1].toUpperCase() : "";
-          };
-          const resolveBrand = t => {
-            if (!t) return "Unknown";
-            const c = String(t).replace(/^Copy of\s+/i,"").replace(/\s*-\s*Draft$/i,"").replace(/\s*\(Copy\)$/i,"").trim();
-            const ex = extractCode(c);
-            if (ex && codeToBrand[ex]) return codeToBrand[ex];
-            const mt = c.match(/\d{3,4}([A-Za-z]+)$/);
-            const tail = mt ? mt[1].toUpperCase() : c.toUpperCase();
-            for (const code of Object.keys(codeToBrand).sort((a,b) => b.length - a.length)) {
-              if (tail === code || tail.startsWith(code)) return codeToBrand[code];
-            }
-            return ex || c || "Unknown";
-          };
-          const colDate = iso => {
-            if (!iso) return "";
-            const t = Date.parse(iso);
-            return Number.isNaN(t) ? "" : new Date(t - 5 * 3600 * 1000).toISOString().slice(0, 10);
-          };
-          const fmtDomW = dm => {
-            const ent = Object.entries(dm || {}).filter(([d]) => d && d !== "Unknown");
-            if (!ent.length) return "";
-            if (ent.length === 1) return ent[0][0];
-            return ent.map(([d,w]) => [d, (w.clicks||0) > 0 ? w.clicks : (w.deliv||1)]).sort((a,b) => b[1]-a[1]).map(([d,v]) => `${d}:${v}`).join("|");
-          };
-
-          async function mjFetch(u, h, tries = 3) {
-            for (let i = 1; i <= tries; i++) {
-              try {
-                const r = await fetch(u, { headers: h, signal: AbortSignal.timeout(30000) });
-                if (r.ok) return JSON.parse((await r.text()).replace(/:\s*(\d{16,})(?=[,\s}\]])/g, ":\"$1\""));
-                if ([429,500,502,503,504].includes(r.status) && i < tries) { await wait(i * 2000); continue; }
-                throw new Error("MJ HTTP " + r.status);
-              } catch (e) { if (i === tries) throw e; await wait(i * 2000); }
-            }
-          }
-          async function mjAll(base, h) {
-            const out = []; let off = 0;
-            while (true) {
-              const sep = base.includes("?") ? "&" : "?";
-              const j = await mjFetch(`${base}${sep}Limit=1000&Offset=${off}`, h);
-              const d = j.Data || []; out.push(...d);
-              if (d.length < 1000) break; off += 1000;
-            }
-            return out;
-          }
-
-          async function runMailjet(espName, k, s) {
-            if (!k || !s) return;
-            const h = { Authorization: "Basic " + Buffer.from(`${k}:${s}`).toString("base64") };
-            const senderMap = {};
-            try {
-              for (const sd of await mjAll("https://api.mailjet.com/v3/REST/sender", h)) {
-                if (sd.ID != null && sd.Email) senderMap[String(sd.ID)] = getDom(sd.Email);
-              }
-            } catch {}
-            const campBrand = {}, campTitle = {};
-            for (let idx = 0; idx < dateList.length; idx += 4) {
-              const chunk = dateList.slice(idx, idx + 4);
-              const [y1,m1,d1] = chunk[0].split("-").map(Number);
-              const [y2,m2,d2] = chunk[chunk.length - 1].split("-").map(Number);
-              const fromTS = new Date(Date.UTC(y1, m1-1, d1, 5, 0, 0)).toISOString().slice(0,19) + "Z";
-              const toTS = new Date(Date.UTC(y2, m2-1, d2+1, 5, 0, 0)).toISOString().slice(0,19) + "Z";
-              const msgs = await mjAll(`https://api.mailjet.com/v3/REST/message?FromTS=${fromTS}&ToTS=${toTS}&ShowSubject=true`, h);
-              const cids = [...new Set(msgs.map(x => String(x.CampaignID || "")).filter(id => id && id !== "0"))];
-              for (const cid of cids) {
-                if (campBrand[cid]) continue;
-                try {
-                  const cr = await mjFetch(`https://api.mailjet.com/v3/REST/campaign/${cid}`, h);
-                  const co = cr?.Data?.[0]; let title = co?.Subject || "";
-                  const nl = co?.NewsLetterID || String(co?.CustomValue || "").match(/mj\.nl=(\d+)/i)?.[1];
-                  if (nl) { const dr = await mjFetch(`https://api.mailjet.com/v3/REST/campaigndraft/${nl}`, h).catch(() => null); if (dr?.Data?.[0]?.Title) title = dr.Data[0].Title; }
-                  campTitle[cid] = String(title || cid).replace(/\s*-\s*Draft$/i, "").trim();
-                  campBrand[cid] = resolveBrand(title);
-                } catch { campTitle[cid] = cid; campBrand[cid] = "Unknown"; }
-              }
-              let opens = null, clicks = null;
-              try { opens = new Set((await mjAll(`https://api.mailjet.com/v3/REST/openinformation?FromTS=${fromTS}&ToTS=${toTS}`, h)).map(o => String(o.MessageID))); } catch {}
-              try { clicks = new Set((await mjAll(`https://api.mailjet.com/v3/REST/clickstatistics?FromTS=${fromTS}&ToTS=${toTS}`, h)).map(c => String(c.MessageID))); } catch {}
-              for (const msg of msgs) {
-                const cid = Number(msg.CampaignID || 0);
-                if (cid === 0 || /\[test\]|\btest\b/i.test(String(msg.Subject || ""))) continue;
-                const f = colDate(msg.ArrivedAt); if (!f || !dailyData[f]) continue;
-                const st = String(msg.Status || "").toLowerCase(), idStr = String(msg.ID), cidStr = String(cid);
-                const br = campBrand[cidStr] || "Unknown", ct = campTitle[cidStr] || cidStr, dom = (msg.SenderID != null && senderMap[String(msg.SenderID)]) || "Unknown";
-                const blocked = st === "blocked", soft = st.includes("soft") || (st === "bounce" && !msg.StatePermanent), hard = st.includes("hard") || (st === "bounce" && Boolean(msg.StatePermanent));
-                const clicked = (clicks ? clicks.has(idStr) : false) || st === "clicked";
-                const opened = (opens ? opens.has(idStr) : st === "clicked") || st === "opened";
-                const delivered = !(hard || soft || blocked);
-                for (const [mObj, key] of [[dailyData[f][espName].brand, br], [dailyData[f][espName].camp, ct]]) {
-                  const row = mObj[key] || (mObj[key] = { Delivered:0, SoftBounce:0, HardBounce:0, Open:0, Click:0 });
-                  if (delivered) row.Delivered++; if (soft) row.SoftBounce++; if (hard) row.HardBounce++; if (opened) row.Open++; if (clicked) row.Click++;
-                }
-                if (dom !== "Unknown") {
-                  const cdm = dailyData[f][espName].campDomW[ct] || (dailyData[f][espName].campDomW[ct] = {});
-                  const dw = cdm[dom] || (cdm[dom] = { deliv:0, clicks:0 });
-                  if (delivered) dw.deliv++; if (clicked) dw.clicks++;
-                }
-              }
-              console.log(espName, chunk[0], "->", chunk[chunk.length-1], "msgs:", msgs.length);
-            }
-          }
-
-          async function runSendgrid(espName, k) {
-            if (!k) return;
-            const h = { Authorization: `Bearer ${k}` }, softByDay = {}, senderIdToDom = {};
-            try {
-              const [rIsp, rMs, rVs] = await Promise.all([
-                fetch(`https://api.sendgrid.com/v3/mailbox_providers/stats?start_date=${startStr}&end_date=${endStr}&aggregated_by=day`, { headers: h, signal: AbortSignal.timeout(15000) }).catch(() => null),
-                fetch("https://api.sendgrid.com/v3/marketing/senders", { headers: h, signal: AbortSignal.timeout(15000) }).catch(() => null),
-                fetch("https://api.sendgrid.com/v3/verified_senders?limit=500", { headers: h, signal: AbortSignal.timeout(15000) }).catch(() => null)
-              ]);
-              if (rIsp && rIsp.ok) for (const d of (await rIsp.json() || [])) softByDay[d.date] = (d.stats || []).reduce((a, s) => a + (s.metrics?.blocks || 0), 0);
-              if (rMs && rMs.ok) { const ms = await rMs.json(); for (const s of (Array.isArray(ms) ? ms : (ms.results || []))) { const em = s.from?.email || s.from_email; if (s.id != null && em) senderIdToDom[String(s.id)] = getDom(em); } }
-              if (rVs && rVs.ok) { const vs = await rVs.json(); for (const s of (vs.results || [])) if (s.id != null && s.from_email && !senderIdToDom[String(s.id)]) senderIdToDom[String(s.id)] = getDom(s.from_email); }
-            } catch {}
-
-            const sList = []; let nxt = "https://api.sendgrid.com/v3/marketing/singlesends?page_size=100";
-            for (let p = 0; p < 6 && nxt; p++) {
-              const r = await fetch(nxt, { headers: h, signal: AbortSignal.timeout(15000) }); if (!r.ok) break;
-              const j = await r.json(); sList.push(...(j.result || []));
-              const nx = j._metadata?.next; nxt = nx ? (nx.startsWith("http") ? nx : `https://api.sendgrid.com${nx}`) : null;
-            }
-            const minMs = Date.parse(startStr + "T00:00:00Z") - 10 * 86400000, maxMs = Date.parse(endStr + "T23:59:59Z") + 2 * 86400000;
-            const cands = sList.filter(ss => ss.status === "triggered" && ss.id && ss.send_at && Date.parse(ss.send_at) >= minMs && Date.parse(ss.send_at) <= maxMs);
-            console.log(espName, "SingleSends candidatos:", cands.length);
-
-            for (const ss of cands) {
-              const r = await fetch(`https://api.sendgrid.com/v3/marketing/stats/singlesends/${ss.id}?aggregated_by=day&start_date=${startStr}&end_date=${endStr}`, { headers: h, signal: AbortSignal.timeout(15000) });
-              if (!r.ok) continue;
-              const j = await r.json(), br = resolveBrand(ss.name), ct = String(ss.name || ss.id).trim();
-              let ssDom = "", ssDomChecked = false;
-              const getSsDom = async () => {
-                if (ssDomChecked) return ssDom; ssDomChecked = true;
-                let sid = ss.email_config?.sender_id;
-                if (sid == null) { const det = await fetch(`https://api.sendgrid.com/v3/marketing/singlesends/${ss.id}`, { headers: h, signal: AbortSignal.timeout(12000) }).catch(() => null); if (det && det.ok) sid = (await det.json().catch(() => ({}))).email_config?.sender_id; }
-                if (sid != null) {
-                  let dm = senderIdToDom[String(sid)];
-                  if (!dm) { const sd = await fetch(`https://api.sendgrid.com/v3/marketing/senders/${sid}`, { headers: h, signal: AbortSignal.timeout(12000) }).catch(() => null); if (sd && sd.ok) { const sj = await sd.json().catch(() => ({})); const em = sj.from?.email || sj.from_email; if (em) dm = senderIdToDom[String(sid)] = getDom(em); } }
-                  if (dm && dm !== "Unknown") ssDom = dm;
-                }
-                return ssDom;
-              };
-              for (const res of (j.results || [])) {
-                const f = res.aggregation; if (!dailyData[f]) continue;
-                const m = res.stats || {}, del = Number(m.delivered || 0), hard = Number(m.bounces || 0) + Number(m.invalid_emails || 0) + Number(m.bounce_drops || 0), op = Number(m.opens || 0), cl = Number(m.clicks || 0);
-                if (del + hard + op + cl > 0) {
-                  const dom = await getSsDom();
-                  for (const [mObj, key] of [[dailyData[f][espName].brand, br], [dailyData[f][espName].camp, ct]]) {
-                    const row = mObj[key] || (mObj[key] = { Delivered:0, SoftBounce:0, HardBounce:0, Open:0, Click:0 });
-                    row.Delivered += del; row.HardBounce += hard; row.Open += op; row.Click += cl;
-                  }
-                  if (dom) dailyData[f][espName].campDom[ct] = dom;
-                }
-              }
-            }
-
-            const distSoft = (map, sTot) => {
-              const ent = Object.entries(map); if (sTot <= 0 || !ent.length) return;
-              if (ent.length === 1) { ent[0][1].SoftBounce += sTot; return; }
-              const totD = ent.reduce((a,[,v]) => a + v.Delivered, 0); let rem = sTot;
-              ent.forEach(([,v], idx) => {
-                if (idx === ent.length - 1) v.SoftBounce += rem;
-                else { const p = totD > 0 ? Math.round((v.Delivered / totD) * sTot) : Math.floor(sTot / ent.length); v.SoftBounce += p; rem -= p; }
-              });
-            };
-            for (const f of dateList) {
-              const sTot = softByDay[f] || 0;
-              distSoft(dailyData[f][espName].brand, sTot);
-              distSoft(dailyData[f][espName].camp, sTot);
-            }
-          }
-
-          const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g,"\"\"")}"` : s; };
-          const rowCsv = (n, m, ex = null) => {
-            const cols = [n, (m.Delivered||0)+(m.SoftBounce||0)+(m.HardBounce||0), m.Delivered||0, m.SoftBounce||0, m.HardBounce||0, m.Open||0, m.Click||0];
-            if (ex !== null) cols.push(ex);
-            return cols.map(cell).join(",");
-          };
-          const writeBd = (ruta, hdr, getMap, getDomStr = null) => {
-            const lines = [hdr];
-            for (const esp of ESPS) {
-              const map = getMap(esp) || {}, tot = { Delivered:0, SoftBounce:0, HardBounce:0, Open:0, Click:0 };
-              for (const mv of Object.values(map)) for (const k of Object.keys(tot)) tot[k] += mv[k] || 0;
-              lines.push(rowCsv(esp, tot, getDomStr ? "" : null));
-              const sorted = Object.entries(map).sort((a,b) => ((b[1].Delivered+b[1].SoftBounce+b[1].HardBounce) - (a[1].Delivered+a[1].SoftBounce+a[1].HardBounce)) || a[0].localeCompare(b[0]));
-              for (const [k, mv] of sorted) lines.push(rowCsv(k, mv, getDomStr ? getDomStr(esp, k) : null));
-            }
-            fs.mkdirSync(path.dirname(ruta), { recursive: true });
-            fs.writeFileSync(ruta, "\uFEFF" + lines.join("\r\n"), "utf8");
-          };
-
-          (async () => {
-            await Promise.all([
-              runMailjet("MLJ (Mailjet) IP 1", process.env.MJ_KEY_1, process.env.MJ_SECRET_1),
-              runMailjet("MLJ (Mailjet) IP 2", process.env.MJ_KEY_2, process.env.MJ_SECRET_2),
-              runMailjet("MLJ (Mailjet) IP 3 / SH", process.env.MJ_KEY_3, process.env.MJ_SECRET_3),
-              runSendgrid("SEG (Sendgrid) IP 1", process.env.SG_KEY_1),
-              runSendgrid("SEG (Sendgrid) IP 2 / SH", process.env.SG_KEY_2)
-            ]);
-            for (const f of dateList) {
-              const [y, m, d] = f.split("-").map(Number), dia2 = String(d).padStart(2, "0");
-              writeBd(path.join(String(y), "ESP-Brand", MESES_CAP[m-1], `${dia2}.csv`), "ESP/Brand,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks", esp => dailyData[f][esp].brand);
-              writeBd(path.join(String(y), "ESP - Campaign", MESES_CAP[m-1], `${dia2}.csv`), "ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain", esp => dailyData[f][esp].camp, (esp, k) => dailyData[f][esp].campDom[k] || fmtDomW(dailyData[f][esp].campDomW[k]));
-            }
-            console.log("Backfill completado:", dateList.length, "dias guardados en ESP-Brand y ESP - Campaign");
-          })();
-          '
-
-      - name: Guardar CSVs en GitHub
+      - name: Limpiar logs ya guardados en Cloudflare D1
+        env:
+          CLOUDFLARE_WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "2026/ESP-Brand" "2026/ESP - Campaign"
-          if git diff --staged --quiet; then
-            echo "Sin cambios nuevos"
-          else
-            git commit -m "Backfill ESP-Brand & ESP-Campaign CSVs (Nov 01 - Nov 29)"
-            git push
+          if [ -n "$CLOUDFLARE_WEBHOOK_URL" ]; then
+            SEP="?"
+            if [[ "$CLOUDFLARE_WEBHOOK_URL" == *"?"* ]]; then
+              SEP="&"
+            fi
+            FECHA="${{ github.event.inputs.fecha || '2026-12-06' }}"
+            echo "Limpiando logs en Cloudflare D1 hasta $FECHA..."
+            curl -fsS -4 --http1.1 --connect-timeout 10 --max-time 20 -A "Mozilla/5.0" "${CLOUDFLARE_WEBHOOK_URL}${SEP}borrar=${FECHA}" || echo "Aviso: Cloudflare no respondio"
           fi
