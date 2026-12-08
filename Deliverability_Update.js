@@ -104,31 +104,30 @@ function cargarMapaCodigos(anioNum, mesNum) {
     return codeToBrand;
 }
 
-function extraerCodigoCampana(titulo) {
-    if (!titulo) return '';
-    const clean = String(titulo).replace(/^Copy of\s+/i, '').replace(/\s*-\s*Draft$/i, '').replace(/\s*\(Copy\)$/i, '').trim();
-    const m = clean.match(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?\d{3,4}([A-Za-z]+?)(?:[a-z]+)?$/);
-    if (m) return m[1].toUpperCase();
-    const m2 = clean.match(/\d{3,4}([A-Za-z]+?)(?:[a-z])?$/);
-    if (m2) return m2[1].toUpperCase();
-    return '';
-}
-
 function resolverBrandPorTitulo(titulo, codeToBrand) {
     if (!titulo) return 'Unknown';
-    const clean = String(titulo).replace(/^Copy of\s+/i, '').replace(/\s*-\s*Draft$/i, '').replace(/\s*\(Copy\)$/i, '').trim();
-    const codigosOrdenados = Object.keys(codeToBrand).sort((a, b) => b.length - a.length);
+    const clean = String(titulo)
+        .replace(/^Copy of\s+/i, '').replace(/\s*-\s*Draft$/i, '').replace(/\s*\(Copy\)$/i, '')
+        .replace(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?(?=\d|[A-Za-z_])/i, '').trim();
+    const upper = clean.toUpperCase();
+    const codigos = Object.keys(codeToBrand).sort((a, b) => b.length - a.length);
 
-    const exactCode = extraerCodigoCampana(clean);
-    if (exactCode && codeToBrand[exactCode]) return codeToBrand[exactCode];
+    const buscar = (allowUnderscoreAfter) => {
+        for (const code of codigos) {
+            let pos = 0, idx;
+            while ((idx = upper.indexOf(code, pos)) !== -1) {
+                const prev = clean[idx - 1] || '';
+                const next = clean[idx + code.length] || '';
+                if (!/[A-Za-z]/.test(prev) && (allowUnderscoreAfter ? !/[A-Z]/.test(next) : !/[A-Z_]/.test(next))) {
+                    return codeToBrand[code];
+                }
+                pos = idx + 1;
+            }
+        }
+        return '';
+    };
 
-    const mTail = clean.match(/\d{3,4}([A-Za-z]+)/);
-    const tail = mTail ? mTail[1].toUpperCase() : clean.toUpperCase();
-    for (const code of codigosOrdenados) {
-        if (tail === code || tail.startsWith(code)) return codeToBrand[code];
-    }
-
-    return exactCode || clean || 'Unknown';
+    return buscar(false) || buscar(true) || clean || 'Unknown';
 }
 
 function formatCampDomains(domMap) {
