@@ -498,12 +498,22 @@
 
     function buildCodeMap() { const m = {}; Object.entries(currentCampaignCodesMap || {}).forEach(([br, str]) => String(str || '').split(/[,;\s]+/).forEach(c => { const cc = c.trim().toUpperCase(); if (cc) m[cc] = br; })); return m; }
     function resolveBrandFromCId(cid, codeMap) {
-      const c = String(cid || '').replace(/^Copy of\s+/i,'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'').trim();
-      const m = c.match(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?\d{3,4}([A-Za-z]+?)(?:[a-z]+)?$/) || c.match(/\d{3,4}([A-Za-z]+?)(?:[a-z])?$/), ex = m ? m[1].toUpperCase() : '';
-      if (ex && codeMap[ex]) return codeMap[ex];
-      const mt = c.match(/\d{3,4}([A-Za-z]+)/), tail = mt ? mt[1].toUpperCase() : c.toUpperCase();
-      for (const code of Object.keys(codeMap).sort((a,b) => b.length - a.length)) if (tail === code || tail.startsWith(code)) return codeMap[code];
-      return '';
+      const clean = String(cid || '')
+        .replace(/^Copy of\s+/i,'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'')
+        .replace(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?(?=\d|[A-Za-z_])/i,'').trim();
+      const upper = clean.toUpperCase(), codes = Object.keys(codeMap).sort((a,b) => b.length - a.length);
+      const find = allowUnd => {
+        for (const code of codes) {
+          let pos = 0, idx;
+          while ((idx = upper.indexOf(code, pos)) !== -1) {
+            const prev = clean[idx - 1] || '', next = clean[idx + code.length] || '';
+            if (!/[A-Za-z]/.test(prev) && (allowUnd ? !/[A-Z]/.test(next) : !/[A-Z_]/.test(next))) return codeMap[code];
+            pos = idx + 1;
+          }
+        }
+        return '';
+      };
+      return find(false) || find(true);
     }
     function getMergedEspCampaigns(esp) {
       const codeMap = buildCodeMap(), list = Object.values(espCampaignStats[esp] || {}).map(x => ({ ...x, brand:resolveBrandFromCId(x.domain, codeMap), signups:0, players:0 })), byB = {};
