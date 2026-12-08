@@ -135,25 +135,16 @@
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
-    }
-  ],
-  "brands_mtd": [
-    {
-      "brand": "LuckyBunny direct",
-      "advertiser": "LuckyBunny direct",
-      "signups": 9,
-      "users": 1,
-      "revenue": 150.0,
-      "s2p": "1:9"
     },
     {
-      "brand": "Lucky.Me",
-      "advertiser": "GAMETIME DIGITAL",
+      "advertiser": "Pulsz",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
-    },
+    }
+  ],
+  "brands_mtd": [
     {
       "brand": "Casinio",
       "advertiser": "GAMETIME DIGITAL",
@@ -163,64 +154,16 @@
       "s2p": "1:3"
     },
     {
-      "brand": "hellomillions",
-      "advertiser": "B2S",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
+      "brand": "LuckyBunny direct",
+      "advertiser": "LuckyBunny direct",
+      "signups": 9,
+      "users": 1,
+      "revenue": 150.0,
+      "s2p": "1:9"
     },
     {
-      "brand": "cardcrush_direct",
-      "advertiser": "CardCrush",
-      "signups": 7,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:7"
-    },
-    {
-      "brand": "spinblitz",
-      "advertiser": "B2S",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "CrashMania",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "CardCrush",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Mega Spinz",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Big Pirates",
-      "advertiser": "SWEEPDREAMS",
-      "signups": 12,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:12"
-    },
-    {
-      "brand": "Baba",
-      "advertiser": "GAMETIME DIGITAL",
+      "brand": "7Bit Casino",
+      "advertiser": "ALL IN AFFILIATES",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
@@ -235,60 +178,20 @@
       "s2p": "0:0"
     },
     {
-      "brand": "7Bit Casino",
-      "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
+      "brand": "cardcrush_direct",
+      "advertiser": "CardCrush",
+      "signups": 7,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:0"
+      "s2p": "0:7"
     },
     {
-      "brand": "Ice Casino",
-      "advertiser": "ALL IN AFFILIATES",
-      "signups": 3,
+      "brand": "Big Pirates",
+      "advertiser": "SWEEPDREAMS",
+      "signups": 12,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:3"
-    },
-    {
-      "brand": "Coins Royale sweeps",
-      "advertiser": "COINSROYALE",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "LavishLuck Sweepstakes Casino",
-      "advertiser": "BASHER AGENCY",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "LavishLuck",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 1,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:1"
-    },
-    {
-      "brand": "LoneStar sweepstake casino",
-      "advertiser": "Eskhol_Real_LoneS",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "LuckyBunny",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 1,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:1"
+      "s2p": "0:12"
     },
     {
       "brand": "Chanced",
@@ -307,32 +210,64 @@
       "s2p": "0:0"
     },
     {
-      "brand": "mcluck",
-      "advertiser": "B2S",
+      "brand": "FieryPlay Casino",
+      "advertiser": "ALL IN AFFILIATES",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
     },
     {
-      "brand": "LuckyZino",
+      "brand": "Ice Casino",
+      "advertiser": "ALL IN AFFILIATES",
+      "signups": 3,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:3"
+    },
+    {
+      "brand": "LavishLuck",
       "advertiser": "GAMETIME DIGITAL",
+      "signups": 1,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:1"
+    },
+    {
+      "brand": "Coins Royale sweeps",
+      "advertiser": "COINSROYALE",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
     },
     {
-      "brand": "PolyCasino",
+      "brand": "LoneStar sweepstake casino",
+      "advertiser": "Eskhol_Real_LoneS",
+      "signups": 0,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:0"
+    },
+    {
+      "brand": "LuckyBunny",
       "advertiser": "GAMETIME DIGITAL",
+      "signups": 1,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:1"
+    },
+    {
+      "brand": "pulsz",
+      "advertiser": "Pulsz",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:0"
     },
     {
-      "brand": "playfame",
-      "advertiser": "B2S",
+      "brand": "Punt",
+      "advertiser": "CHANCED",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
@@ -347,52 +282,12 @@
       "s2p": "0:0"
     },
     {
-      "brand": "Rivo",
-      "advertiser": "ALL IN AFFILIATES",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
       "brand": "Rolla",
       "advertiser": "GAMETIME DIGITAL",
       "signups": 1,
       "users": 0,
       "revenue": 0.0,
       "s2p": "0:1"
-    },
-    {
-      "brand": "Punt",
-      "advertiser": "CHANCED",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Rolling Riches",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "RoxyMoxy",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Sixty6",
-      "advertiser": "AFF 66",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
     },
     {
       "brand": "Smash Casino",
@@ -403,32 +298,8 @@
       "s2p": "0:0"
     },
     {
-      "brand": "Spinblitz SEO",
-      "advertiser": "GAMETIME DIGITAL",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "splashcoins",
-      "advertiser": "SPLASH",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "SweepJungle",
-      "advertiser": "AFF 66",
-      "signups": 0,
-      "users": 0,
-      "revenue": 0.0,
-      "s2p": "0:0"
-    },
-    {
-      "brand": "Sweet Sweeps",
-      "advertiser": "BASHER AGENCY",
+      "brand": "spinblitz",
+      "advertiser": "B2S",
       "signups": 0,
       "users": 0,
       "revenue": 0.0,
@@ -458,11 +329,35 @@
       "ftds": 0
     },
     {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
+      "advertiser": "",
+      "brand": "",
+      "signups": 3,
+      "ftds": 0,
+      "is_total": true
+    },
+    {
       "esp_ip": "MLJ (Mailjet) IP 2",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "LavishLuck",
       "signups": 1,
       "ftds": 0
+    },
+    {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
+      "advertiser": "",
+      "brand": "",
+      "signups": 1,
+      "ftds": 0,
+      "is_total": true
+    },
+    {
+      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
+      "advertiser": "",
+      "brand": "",
+      "signups": 0,
+      "ftds": 0,
+      "is_total": true
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
@@ -477,6 +372,14 @@
       "brand": "Rolla",
       "signups": 1,
       "ftds": 0
+    },
+    {
+      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
+      "advertiser": "",
+      "brand": "",
+      "signups": 4,
+      "ftds": 0,
+      "is_total": true
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -498,38 +401,6 @@
       "brand": "Big Pirates",
       "signups": 8,
       "ftds": 0
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
-      "advertiser": "",
-      "brand": "",
-      "signups": 3,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
-      "advertiser": "",
-      "brand": "",
-      "signups": 1,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
-      "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
-      "advertiser": "",
-      "brand": "",
-      "signups": 0,
-      "ftds": 0,
-      "is_total": true
-    },
-    {
-      "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
-      "advertiser": "",
-      "brand": "",
-      "signups": 4,
-      "ftds": 0,
-      "is_total": true
     },
     {
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
@@ -573,6 +444,14 @@
         "ftds": 0
       },
       {
+        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
+        "advertiser": "",
+        "brand": "",
+        "signups": 3,
+        "ftds": 0,
+        "is_total": true
+      },
+      {
         "esp_ip": "MLJ (Mailjet) IP 2",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "LavishLuck",
@@ -580,34 +459,27 @@
         "ftds": 0
       },
       {
-        "esp_ip": "SEG (Sendgrid) IP 1",
-        "advertiser": "CardCrush",
-        "brand": "cardcrush_direct",
-        "signups": 3,
-        "ftds": 0
-      },
-      {
-        "esp_ip": "SEG (Sendgrid) IP 1",
-        "advertiser": "GAMETIME DIGITAL",
-        "brand": "Rolla",
+        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 2",
+        "advertiser": "",
+        "brand": "",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "is_total": true
       },
       {
-        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 3 / SH",
+        "advertiser": "",
+        "brand": "",
+        "signups": 0,
+        "ftds": 0,
+        "is_total": true
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "CardCrush",
         "brand": "cardcrush_direct",
         "signups": 3,
         "ftds": 0
       },
       {
-        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-        "advertiser": "GAMETIME DIGITAL",
-        "brand": "Casinio",
-        "signups": 0,
-        "ftds": 1
-      },
-      {
-        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-        "advertiser": "SWEEPDREAMS",
-       
+        "esp_ip": "SEG
