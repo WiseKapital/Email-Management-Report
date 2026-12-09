@@ -2,7 +2,7 @@
   "month": "December",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 8,
+  "days_elapsed": 9,
   "kpis": {
     "budget": 934,
     "signups": 450,
@@ -16,12 +16,12 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 241.04,
-    "signups": 40,
-    "users": 3,
-    "revenue": 326.0,
-    "profit": 84.96,
-    "s2p_ratio": "1:13"
+    "budget": 271.17,
+    "signups": 52,
+    "users": 5,
+    "revenue": 502.0,
+    "profit": 230.83,
+    "s2p_ratio": "1:10"
   },
   "advertisers_mtd": [
     {
@@ -68,9 +68,9 @@
     },
     {
       "advertiser": "GameTime Digital",
-      "signups": 9,
-      "users": 2,
-      "revenue": 176.0,
+      "signups": 18,
+      "users": 4,
+      "revenue": 352.0,
       "s2p": "1:4"
     },
     {
@@ -131,10 +131,10 @@
     },
     {
       "advertiser": "SWEEPDREAMS",
-      "signups": 12,
+      "signups": 15,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:12"
+      "s2p": "0:15"
     },
     {
       "advertiser": "Pulsz",
@@ -148,9 +148,9 @@
     {
       "brand": "Casinio",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 6,
-      "users": 2,
-      "revenue": 176.0,
+      "signups": 15,
+      "users": 4,
+      "revenue": 352.0,
       "s2p": "1:3"
     },
     {
@@ -188,10 +188,10 @@
     {
       "brand": "Big Pirates",
       "advertiser": "SWEEPDREAMS",
-      "signups": 12,
+      "signups": 15,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:12"
+      "s2p": "0:15"
     },
     {
       "brand": "Chanced",
@@ -318,7 +318,7 @@
       "esp_ip": "MLJ (Mailjet) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
-      "signups": 1,
+      "signups": 2,
       "ftds": 0
     },
     {
@@ -353,8 +353,8 @@
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
-      "signups": 5,
-      "ftds": 1
+      "signups": 11,
+      "ftds": 2
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
@@ -367,7 +367,7 @@
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
-      "signups": 4,
+      "signups": 5,
       "ftds": 0
     },
     {
@@ -381,21 +381,21 @@
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
-      "signups": 0,
-      "ftds": 1
+      "signups": 2,
+      "ftds": 2
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
-      "signups": 8,
+      "signups": 10,
       "ftds": 0
     },
     {
       "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 3,
+      "signups": 4,
       "ftds": 0,
       "is_total": true
     },
@@ -419,24 +419,24 @@
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 13,
-      "ftds": 1,
+      "signups": 20,
+      "ftds": 2,
       "is_total": true
     },
     {
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
       "advertiser": "",
       "brand": "",
-      "signups": 11,
-      "ftds": 1,
+      "signups": 15,
+      "ftds": 2,
       "is_total": true
     },
     {
       "esp_ip": "OVERALL GRAND TOTAL",
       "advertiser": "",
       "brand": "",
-      "signups": 28,
-      "ftds": 2,
+      "signups": 40,
+      "ftds": 4,
       "is_total": true,
       "is_overall": true
     }
@@ -454,7 +454,7 @@
         "esp_ip": "MLJ (Mailjet) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
-        "signups": 1,
+        "signups": 2,
         "ftds": 0
       },
       {
@@ -489,8 +489,8 @@
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
-        "signups": 5,
-        "ftds": 1
+        "signups": 11,
+        "ftds": 2
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
@@ -503,7 +503,7 @@
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
-        "signups": 4,
+        "signups": 5,
         "ftds": 0
       },
       {
@@ -517,21 +517,21 @@
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
-        "signups": 0,
-        "ftds": 1
+        "signups": 2,
+        "ftds": 2
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
-        "signups": 8,
+        "signups": 10,
         "ftds": 0
       },
       {
         "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 3,
+        "signups": 4,
         "ftds": 0,
         "is_total": true
       },
@@ -555,37 +555,37 @@
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 13,
-        "ftds": 1,
+        "signups": 20,
+        "ftds": 2,
         "is_total": true
       },
       {
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
         "advertiser": "",
         "brand": "",
-        "signups": 11,
-        "ftds": 1,
+        "signups": 15,
+        "ftds": 2,
         "is_total": true
       },
       {
         "esp_ip": "OVERALL GRAND TOTAL",
         "advertiser": "",
         "brand": "",
-        "signups": 28,
-        "ftds": 2,
+        "signups": 40,
+        "ftds": 4,
         "is_total": true,
         "is_overall": true
       }
     ],
     "overall": {
-      "signups": 28,
-      "ftds": 2
+      "signups": 40,
+      "ftds": 4
     }
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 40,
-      "users": 3
+      "signups": 52,
+      "users": 5
     },
     "jessie": {
       "signups": 0,
@@ -643,9 +643,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 9,
+        "andrea": 18,
         "jessie": 0,
-        "total": 9
+        "total": 18
       },
       "LuckyBunny direct": {
         "andrea": 9,
@@ -663,9 +663,9 @@
         "total": 0
       },
       "SWEEPDREAMS": {
-        "andrea": 12,
+        "andrea": 15,
         "jessie": 0,
-        "total": 12
+        "total": 15
       },
       "PULSZ": {
         "andrea": 0,
@@ -725,9 +725,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 2,
+        "andrea": 4,
         "jessie": 0,
-        "total": 2
+        "total": 4
       },
       "LuckyBunny direct": {
         "andrea": 1,
@@ -1447,6 +1447,96 @@
       "esp_ip_summary": {
         "signups": 6,
         "ftds": 0
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 30.13,
+      "signups": 12,
+      "users": 2,
+      "revenue": 176.0,
+      "profit": 145.87,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 9,
+          "users": 2,
+          "revenue": 176.0
+        },
+        "SWEEPDREAMS": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "Casinio": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 9,
+          "users": 2,
+          "revenue": 176.0
+        },
+        "Big Pirates": {
+          "advertiser": "SWEEPDREAMS",
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 12,
+          "users": 2
+        },
+        "jessie": {
+          "signups": 0,
+          "users": 0
+        }
+      },
+      "esp_ip_breakdown": [
+        {
+          "esp_ip": "MLJ (Mailjet) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Casinio",
+          "signups": 1,
+          "ftds": 0
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Casinio",
+          "signups": 6,
+          "ftds": 1
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Casinio",
+          "signups": 2,
+          "ftds": 1
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
+          "signups": 1,
+          "ftds": 0
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
+          "signups": 2,
+          "ftds": 0
+        }
+      ],
+      "esp_ip_summary": {
+        "signups": 12,
+        "ftds": 2
       }
     }
   ]
