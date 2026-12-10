@@ -320,98 +320,136 @@
       "advertiser": "CardCrush",
       "brand": "cardcrush_direct",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "MLJ11110CRASa"
     },
     {
       "esp_ip": "MLJ (Mailjet) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "MLJ10512IMPw"
     },
     {
       "esp_ip": "MLJ (Mailjet) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "LuckyBunny",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "MLJ10212IMP"
     },
     {
       "esp_ip": "MLJ (Mailjet) IP 2",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "LavishLuck",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "MLJ22411LAVa"
     },
     {
       "esp_ip": "MLJ (Mailjet) IP 3 / SH",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "MLJSH2511BIGa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "CardCrush",
       "brand": "cardcrush_direct",
       "signups": 3,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEG1106CARDa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
-      "signups": 15,
-      "ftds": 4
+      "signups": 6,
+      "ftds": 1,
+      "c_id": "SEG0612CASI"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 1",
+      "advertiser": "GAMETIME DIGITAL",
+      "brand": "Casinio",
+      "signups": 9,
+      "ftds": 2,
+      "c_id": "SEG0812CASI"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 1",
+      "advertiser": "GAMETIME DIGITAL",
+      "brand": "Casinio",
+      "signups": 0,
+      "ftds": 1,
+      "c_id": "SEG2911CASIa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "LavishLuck",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEG0909a"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Rolla",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEG1115ROLLa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
       "signups": 4,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEG0112BIGa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "CHANCED",
       "brand": "Punt",
       "signups": 1,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEGSH0812PUN"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "CardCrush",
       "brand": "cardcrush_direct",
       "signups": 3,
-      "ftds": 0
-    },
-    {
-      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-      "advertiser": "GAMETIME DIGITAL",
-      "brand": "Casinio",
-      "signups": 0,
-      "ftds": 0
+      "ftds": 0,
+      "c_id": "SEGSH3011CARDa"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
-      "signups": 10,
-      "ftds": 0
+      "signups": 4,
+      "ftds": 0,
+      "c_id": "SEGSH0412BIG"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+      "advertiser": "SWEEPDREAMS",
+      "brand": "Big Pirates",
+      "signups": 5,
+      "ftds": 0,
+      "c_id": "SEGSH0512BIG"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+      "advertiser": "SWEEPDREAMS",
+      "brand": "Big Pirates",
+      "signups": 1,
+      "ftds": 0,
+      "c_id": "SEGSH2611BIGa"
     },
     {
       "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
@@ -419,6 +457,7 @@
       "brand": "",
       "signups": 3,
       "ftds": 0,
+      "c_id": "",
       "is_total": true
     },
     {
@@ -427,6 +466,7 @@
       "brand": "",
       "signups": 1,
       "ftds": 0,
+      "c_id": "",
       "is_total": true
     },
     {
@@ -435,6 +475,7 @@
       "brand": "",
       "signups": 1,
       "ftds": 0,
+      "c_id": "",
       "is_total": true
     },
     {
@@ -443,6 +484,7 @@
       "brand": "",
       "signups": 24,
       "ftds": 4,
+      "c_id": "",
       "is_total": true
     },
     {
@@ -451,6 +493,7 @@
       "brand": "",
       "signups": 14,
       "ftds": 0,
+      "c_id": "",
       "is_total": true
     },
     {
@@ -459,6 +502,7 @@
       "brand": "",
       "signups": 43,
       "ftds": 4,
+      "c_id": "",
       "is_total": true,
       "is_overall": true
     }
@@ -470,98 +514,136 @@
         "advertiser": "CardCrush",
         "brand": "cardcrush_direct",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "MLJ11110CRASa"
       },
       {
         "esp_ip": "MLJ (Mailjet) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "MLJ10512IMPw"
       },
       {
         "esp_ip": "MLJ (Mailjet) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "LuckyBunny",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "MLJ10212IMP"
       },
       {
         "esp_ip": "MLJ (Mailjet) IP 2",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "LavishLuck",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "MLJ22411LAVa"
       },
       {
         "esp_ip": "MLJ (Mailjet) IP 3 / SH",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "MLJSH2511BIGa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "CardCrush",
         "brand": "cardcrush_direct",
         "signups": 3,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEG1106CARDa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
-        "signups": 15,
-        "ftds": 4
+        "signups": 6,
+        "ftds": 1,
+        "c_id": "SEG0612CASI"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 1",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Casinio",
+        "signups": 9,
+        "ftds": 2,
+        "c_id": "SEG0812CASI"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 1",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "Casinio",
+        "signups": 0,
+        "ftds": 1,
+        "c_id": "SEG2911CASIa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "LavishLuck",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEG0909a"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Rolla",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEG1115ROLLa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
         "signups": 4,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEG0112BIGa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "CHANCED",
         "brand": "Punt",
         "signups": 1,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEGSH0812PUN"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "CardCrush",
         "brand": "cardcrush_direct",
         "signups": 3,
-        "ftds": 0
-      },
-      {
-        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-        "advertiser": "GAMETIME DIGITAL",
-        "brand": "Casinio",
-        "signups": 0,
-        "ftds": 0
+        "ftds": 0,
+        "c_id": "SEGSH3011CARDa"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
-        "signups": 10,
-        "ftds": 0
+        "signups": 4,
+        "ftds": 0,
+        "c_id": "SEGSH0412BIG"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "SWEEPDREAMS",
+        "brand": "Big Pirates",
+        "signups": 5,
+        "ftds": 0,
+        "c_id": "SEGSH0512BIG"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "SWEEPDREAMS",
+        "brand": "Big Pirates",
+        "signups": 1,
+        "ftds": 0,
+        "c_id": "SEGSH2611BIGa"
       },
       {
         "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
@@ -569,6 +651,7 @@
         "brand": "",
         "signups": 3,
         "ftds": 0,
+        "c_id": "",
         "is_total": true
       },
       {
@@ -577,6 +660,7 @@
         "brand": "",
         "signups": 1,
         "ftds": 0,
+        "c_id": "",
         "is_total": true
       },
       {
@@ -585,6 +669,7 @@
         "brand": "",
         "signups": 1,
         "ftds": 0,
+        "c_id": "",
         "is_total": true
       },
       {
@@ -593,6 +678,7 @@
         "brand": "",
         "signups": 24,
         "ftds": 4,
+        "c_id": "",
         "is_total": true
       },
       {
@@ -601,6 +687,7 @@
         "brand": "",
         "signups": 14,
         "ftds": 0,
+        "c_id": "",
         "is_total": true
       },
       {
@@ -609,6 +696,7 @@
         "brand": "",
         "signups": 43,
         "ftds": 4,
+        "c_id": "",
         "is_total": true,
         "is_overall": true
       }
@@ -901,28 +989,32 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "MLJ10512IMPw"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 2,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0612CASI"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0112BIGa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0412BIG"
         }
       ],
       "esp_ip_summary": {
@@ -995,21 +1087,24 @@
           "advertiser": "CardCrush",
           "brand": "cardcrush_direct",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "MLJ11110CRASa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0112BIGa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0412BIG"
         }
       ],
       "esp_ip_summary": {
@@ -1082,21 +1177,24 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "LuckyBunny",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "MLJ10212IMP"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0112BIGa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 2,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0412BIG"
         }
       ],
       "esp_ip_summary": {
@@ -1169,14 +1267,24 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 3,
-          "ftds": 2
+          "ftds": 1,
+          "c_id": "SEG0612CASI"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Casinio",
+          "signups": 0,
+          "ftds": 1,
+          "c_id": "SEG2911CASIa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "CardCrush",
           "brand": "cardcrush_direct",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG1106CARDa"
         }
       ],
       "esp_ip_summary": {
@@ -1249,14 +1357,16 @@
           "advertiser": "CardCrush",
           "brand": "cardcrush_direct",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG1106CARDa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 2,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0512BIG"
         }
       ],
       "esp_ip_summary": {
@@ -1340,21 +1450,24 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "LavishLuck",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "MLJ22411LAVa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "CardCrush",
           "brand": "cardcrush_direct",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG1106CARDa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0512BIG"
         }
       ],
       "esp_ip_summary": {
@@ -1449,28 +1562,32 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Rolla",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG1115ROLLa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0112BIGa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "CardCrush",
           "brand": "cardcrush_direct",
           "signups": 3,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH3011CARDa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0512BIG"
         }
       ],
       "esp_ip_summary": {
@@ -1538,28 +1655,40 @@
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "MLJSH2511BIGa"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 9,
-          "ftds": 2
+          "ftds": 2,
+          "c_id": "SEG0812CASI"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "LavishLuck",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0909a"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "SWEEPDREAMS",
           "brand": "Big Pirates",
-          "signups": 2,
-          "ftds": 0
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGSH0512BIG"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGSH2611BIGa"
         }
       ],
       "esp_ip_summary": {
@@ -1621,14 +1750,16 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEG0612CASI"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "CHANCED",
           "brand": "Punt",
           "signups": 1,
-          "ftds": 0
+          "ftds": 0,
+          "c_id": "SEGSH0812PUN"
         }
       ],
       "esp_ip_summary": {
