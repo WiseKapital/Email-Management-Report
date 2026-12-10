@@ -362,7 +362,7 @@
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
       "signups": 15,
-      "ftds": 3
+      "ftds": 4
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 1",
@@ -404,7 +404,7 @@
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Casinio",
       "signups": 0,
-      "ftds": 1
+      "ftds": 0
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -442,7 +442,7 @@
       "advertiser": "",
       "brand": "",
       "signups": 24,
-      "ftds": 3,
+      "ftds": 4,
       "is_total": true
     },
     {
@@ -450,7 +450,7 @@
       "advertiser": "",
       "brand": "",
       "signups": 14,
-      "ftds": 1,
+      "ftds": 0,
       "is_total": true
     },
     {
@@ -512,7 +512,7 @@
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
         "signups": 15,
-        "ftds": 3
+        "ftds": 4
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 1",
@@ -554,7 +554,7 @@
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Casinio",
         "signups": 0,
-        "ftds": 1
+        "ftds": 0
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -592,7 +592,7 @@
         "advertiser": "",
         "brand": "",
         "signups": 24,
-        "ftds": 3,
+        "ftds": 4,
         "is_total": true
       },
       {
@@ -600,7 +600,7 @@
         "advertiser": "",
         "brand": "",
         "signups": 14,
-        "ftds": 1,
+        "ftds": 0,
         "is_total": true
       },
       {
@@ -1169,14 +1169,7 @@
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Casinio",
           "signups": 3,
-          "ftds": 1
-        },
-        {
-          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "Casinio",
-          "signups": 0,
-          "ftds": 1
+          "ftds": 2
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
