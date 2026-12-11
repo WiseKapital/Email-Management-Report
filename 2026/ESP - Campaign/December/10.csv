@@ -1,0 +1,31 @@
+﻿ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain
+MLJ (Mailjet) IP 1,1000,999,1,0,214,13,
+MLJ11012LUCK,1000,999,1,0,214,13,vx.imperialsweeps.com
+MLJ (Mailjet) IP 2,1000,1000,0,0,236,4,
+MLJ21012IMP,1000,1000,0,0,236,4,wl.sweepzkings.com
+MLJ (Mailjet) IP 3 / SH,1000,1000,0,0,221,0,
+MLJSH1012HEL_D,1000,1000,0,0,221,0,ty.superslotz.net
+SEG (Sendgrid) IP 1,7015,6981,17,17,1086,28,
+SEG1012BABA,7014,6980,17,17,992,10,royalzclub.com
+SEG0912GOGO,1,1,0,0,76,9,newz4today.com
+SEG0112BIGa,0,0,0,0,0,1,am.royalzclub.com
+SEG0212PUN,0,0,0,0,1,1,am.royalzclub.com
+SEG0312FAM,0,0,0,0,1,0,igamingnewz.com
+SEG0312FAMw,0,0,0,0,1,0,am.royalzclub.com
+SEG0412MEG_D,0,0,0,0,1,0,igamingnewz.com
+SEG0512MEG_D,0,0,0,0,1,0,igamingnewz.com
+SEG0612CASI,0,0,0,0,1,1,royalzclub.com
+SEG0712BIG,0,0,0,0,3,0,royalzclub.com
+SEG0812CASI,0,0,0,0,8,6,royalzclub.com
+SEG3011BLZa,0,0,0,0,1,0,am.royalzclub.com
+SEG (Sendgrid) IP 2 / SH,7013,6983,14,16,235,17,
+SEGSH1012BIG,7013,6983,14,16,115,4,ad.igamingnewz.com
+SEGSH0112CHAa,0,0,0,0,1,0,newz4today.com
+SEGSH0212BUN_D,0,0,0,0,1,0,royalzclub.com
+SEGSH0312MEG_D,0,0,0,0,1,0,newz4today.com
+SEGSH0412BIG,0,0,0,0,6,0,ad.igamingnewz.com
+SEGSH0512BIG,0,0,0,0,6,0,ad.igamingnewz.com
+SEGSH0612PUL,0,0,0,0,4,0,ad.igamingnewz.com
+SEGSH0712SWEE,0,0,0,0,11,1,newz4today.com
+SEGSH0812PUN,0,0,0,0,4,1,ad.igamingnewz.com
+SEGSH0912LEGZ,0,0,0,0,86,11,ad.igamingnewz.com
