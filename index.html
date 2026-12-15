@@ -212,22 +212,21 @@
     function aggJson(s,e){
       const agg={budget:0,signups:0,users:0,revenue:0,daysElapsedInRange:0,totalMonthDays:0,kpi:{budget:0,signups:0,users:0,revenue:0,profit:0},advertisers:{},brands:{},esp_ip_breakdown:[]};
       const months=globalLoadedMonths.filter(m=>(m.daily_records||[]).some(r=>{const d=normDate(r.date);return d>=s&&d<=e;}));
-      let monthRealUsers=0,monthRealRev=0,monthRealSig=0,mtdBdUsers=0;const espIpMap={},brandMap={};
+      let hasDailyUsers=false,monthRealRev=0,mtdBdUsers=0;const espIpMap={},brandMap={};
       const addBd=(espRaw,advRaw,brRaw,sig,ftd,cidRaw='')=>{const esp=(espRaw||'Other').trim(),adv=(advRaw||'-').trim(),br=(brRaw||'-').trim(),cid=(cidRaw||'').trim();if(!esp||esp.toUpperCase().includes('TOTAL')||isExcludedEsp(esp))return;const k=`${adv}___${br}___${cid}`,g=espIpMap[esp]||={items:{},order:[]};if(!g.items[k]){g.items[k]={esp_ip:esp,advertiser:adv,brand:br,c_id:cid,signups:0,ftds:0};g.order.push(k);}g.items[k].signups+=sig||0;g.items[k].ftds+=ftd||0;};
       months.forEach(m=>{
         if(m.kpis)['budget','signups','users','revenue','profit'].forEach(k=>agg.kpi[k]+=m.kpis[k]||0);agg.totalMonthDays+=m.total_days_in_month||0;
         const hasDailyBd=(m.daily_records||[]).some(r=>Array.isArray(r.esp_ip_breakdown)),mtdRows=m.esp_ip_breakdown?.by_row||m.esp_mtd_totals||[];
         if(!hasDailyBd)mtdRows.forEach(it=>{if(!it.is_total&&!it.is_overall){addBd(it.esp_ip,it.advertiser,it.brand,it.signups,it.ftds,it.c_id);if(!isExcludedEsp(it.esp_ip))mtdBdUsers+=it.ftds||0;}});
         (m.daily_records||[]).forEach(r=>{
-          const d=normDate(r.date);if(d&&d<=e){monthRealUsers+=extractDayUsers(r);monthRealRev+=r.revenue||0;monthRealSig+=r.signups||0;}if(d<s||d>e)return;
-          agg.daysElapsedInRange++;agg.budget+=r.budget||0;agg.signups+=r.signups||0;agg.users+=extractDayUsers(r);agg.revenue+=r.revenue||0;
+          const d=normDate(r.date),du=extractDayUsers(r);if(du>0)hasDailyUsers=true;if(d&&d<=e)monthRealRev+=r.revenue||0;if(d<s||d>e)return;
+          agg.daysElapsedInRange++;agg.budget+=r.budget||0;agg.signups+=r.signups||0;agg.users+=du;agg.revenue+=r.revenue||0;
           Object.entries(r.advertisers||{}).forEach(([adv,v])=>{const c=(adv||'-').trim(),a=agg.advertisers[c]||={signups:0,users:0,revenue:0};a.signups+=v.signups||0;a.users+=(v.users??v.ftds??v.players??0);a.revenue+=v.revenue||0;});
           Object.entries(r.brands||{}).forEach(([br,v])=>{const c=(br||'-').trim(),cb=brandMap[c.toLowerCase()]||=c,b=agg.brands[cb]||={advertiser:v.advertiser||'-',signups:0,users:0,revenue:0};if(b.advertiser==='-'&&v.advertiser)b.advertiser=v.advertiser;b.signups+=v.signups||0;b.users+=(v.users??v.ftds??v.players??0);b.revenue+=v.revenue||0;});
           if(hasDailyBd&&Array.isArray(r.esp_ip_breakdown))r.esp_ip_breakdown.forEach(it=>addBd(it.esp_ip,it.advertiser,it.brand,it.signups,it.ftds,it.c_id));
         });
       });
-      if(monthRealUsers===0&&mtdBdUsers>0)monthRealUsers=mtdBdUsers;
-      if(monthRealUsers>0&&(agg.revenue>0||agg.signups>0)){const rSh=monthRealRev>0?agg.revenue/monthRealRev:0,sSh=monthRealSig>0?agg.signups/monthRealSig:0,sh=Math.min(1,Math.max(0,(rSh>0&&sSh>0)?(rSh*.65+sSh*.35):(rSh||sSh)));if(sh>0)agg.users=Math.max(agg.users,Math.min(monthRealUsers,Math.max(1,Math.round(monthRealUsers*sh))));}
+      if(!hasDailyUsers&&mtdBdUsers>0&&agg.revenue>0&&monthRealRev>0)agg.users=Math.min(mtdBdUsers,Math.round(mtdBdUsers*(agg.revenue/monthRealRev)));
       agg.signups=Math.round(agg.signups);agg.users=Math.round(agg.users);const advVals=Object.values(agg.advertisers),brandVals=Object.values(agg.brands);
       reconcile(advVals,agg.signups,'signups',[v=>v.signups,v=>v.revenue]);let bSig=brandVals.reduce((a,b)=>a+(b.signups||0),0);
       if(agg.signups>bSig&&(brandVals.length||Object.keys(espIpMap).length)){
