@@ -2034,25 +2034,15 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 7,
+      "signups": 1,
       "users": 1,
       "revenue": 88.0,
       "profit": 57.87,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 4,
+          "signups": 1,
           "users": 1,
           "revenue": 88.0
-        },
-        "LuckyBunny direct": {
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "SWEEPDREAMS": {
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "brands": {
@@ -2061,35 +2051,11 @@
           "signups": 1,
           "users": 1,
           "revenue": 88.0
-        },
-        "Baba": {
-          "advertiser": "GAMETIME DIGITAL",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "Sweet Sweep": {
-          "advertiser": "GAMETIME DIGITAL",
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "LuckyBunny direct": {
-          "advertiser": "LuckyBunny direct",
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "Big Pirates": {
-          "advertiser": "SWEEPDREAMS",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "ops": {
         "andrea": {
-          "signups": 7,
+          "signups": 1,
           "users": 1
         },
         "jessie": {
@@ -2105,34 +2071,10 @@
           "signups": 1,
           "ftds": 1,
           "c_id": "SEG0612CASI"
-        },
-        {
-          "esp_ip": "MLJ (Mailjet) IP 2",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "Baba",
-          "signups": 1,
-          "ftds": 0,
-          "c_id": "MLJ22911BABAa"
-        },
-        {
-          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "Sweet Sweep",
-          "signups": 2,
-          "ftds": 0,
-          "c_id": "SEGSH0712SWEE"
-        },
-        {
-          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-          "advertiser": "SWEEPDREAMS",
-          "brand": "Big Pirates",
-          "signups": 1,
-          "ftds": 0,
-          "c_id": "SEGSH2611BIGa"
         }
       ],
       "esp_ip_summary": {
-        "signups": 5,
+        "signups": 1,
         "ftds": 1
       }
     },
@@ -2144,13 +2086,13 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 3,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 3,
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2163,21 +2105,10 @@
           "signups": 1,
           "users": 0,
           "revenue": 0.0
-        },
-        "B2S": {
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "brands": {
         "Sweet Sweep": {
-          "advertiser": "GAMETIME DIGITAL",
-          "signups": 2,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "Baba": {
           "advertiser": "GAMETIME DIGITAL",
           "signups": 1,
           "users": 0,
@@ -2194,17 +2125,11 @@
           "signups": 1,
           "users": 0,
           "revenue": 0.0
-        },
-        "hellomillions": {
-          "advertiser": "B2S",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "ops": {
         "andrea": {
-          "signups": 6,
+          "signups": 3,
           "users": 0
         },
         "jessie": {
@@ -2217,17 +2142,9 @@
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Sweet Sweep",
-          "signups": 2,
-          "ftds": 0,
-          "c_id": "SEGSH0712SWEE"
-        },
-        {
-          "esp_ip": "SEG (Sendgrid) IP 1",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "Baba",
           "signups": 1,
           "ftds": 0,
-          "c_id": "SEGS1012BABA"
+          "c_id": "SEGSH0712SWEE"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -2236,18 +2153,10 @@
           "signups": 1,
           "ftds": 0,
           "c_id": "SEGSH2611BIGa"
-        },
-        {
-          "esp_ip": "MLJ (Mailjet) IP 2",
-          "advertiser": "B2S",
-          "brand": "hellomillions",
-          "signups": 1,
-          "ftds": 0,
-          "c_id": "MLJ21028HELa"
         }
       ],
       "esp_ip_summary": {
-        "signups": 5,
+        "signups": 2,
         "ftds": 0
       }
     },
@@ -2259,23 +2168,13 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 12,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 3,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "CardCrush": {
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "LuckyBunny direct": {
-          "signups": 1,
+          "signups": 6,
           "users": 0,
           "revenue": 0.0
         },
@@ -2283,17 +2182,50 @@
           "signups": 1,
           "users": 0,
           "revenue": 0.0
+        },
+        "LuckyBunny direct": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "B2S": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CardCrush": {
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
         }
       },
       "brands": {
-        "Sweet Sweep": {
+        "Baba": {
           "advertiser": "GAMETIME DIGITAL",
           "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
-        "Baba": {
+        "Sweet Sweep": {
           "advertiser": "GAMETIME DIGITAL",
+          "signups": 4,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Big Pirates": {
+          "advertiser": "SWEEPDREAMS",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny direct": {
+          "advertiser": "LuckyBunny direct",
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "hellomillions": {
+          "advertiser": "B2S",
           "signups": 1,
           "users": 0,
           "revenue": 0.0
@@ -2303,23 +2235,11 @@
           "signups": 1,
           "users": 0,
           "revenue": 0.0
-        },
-        "LuckyBunny direct": {
-          "advertiser": "LuckyBunny direct",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
-        },
-        "Big Pirates": {
-          "advertiser": "SWEEPDREAMS",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
         }
       },
       "ops": {
         "andrea": {
-          "signups": 6,
+          "signups": 12,
           "users": 0
         },
         "jessie": {
@@ -2329,10 +2249,26 @@
       },
       "esp_ip_breakdown": [
         {
+          "esp_ip": "MLJ (Mailjet) IP 2",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Baba",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "MLJ22911BABAa"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Baba",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGS1012BABA"
+        },
+        {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Sweet Sweep",
-          "signups": 1,
+          "signups": 3,
           "ftds": 0,
           "c_id": "SEGSH0712SWEE"
         },
@@ -2345,12 +2281,20 @@
           "c_id": "SEGSH2511SWEEta"
         },
         {
-          "esp_ip": "SEG (Sendgrid) IP 1",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "Baba",
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
           "signups": 1,
           "ftds": 0,
-          "c_id": "SEGS1012BABA"
+          "c_id": "SEGSH0512BIG"
+        },
+        {
+          "esp_ip": "MLJ (Mailjet) IP 2",
+          "advertiser": "B2S",
+          "brand": "hellomillions",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "MLJ21028HELa"
         },
         {
           "esp_ip": "MLJ (Mailjet) IP 2",
@@ -2359,18 +2303,10 @@
           "signups": 1,
           "ftds": 0,
           "c_id": "MLJ21118CARDa"
-        },
-        {
-          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
-          "advertiser": "SWEEPDREAMS",
-          "brand": "Big Pirates",
-          "signups": 1,
-          "ftds": 0,
-          "c_id": "SEGSH0512BIG"
         }
       ],
       "esp_ip_summary": {
-        "signups": 5,
+        "signups": 9,
         "ftds": 0
       }
     },
@@ -2382,13 +2318,18 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 9,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 3,
+          "signups": 5,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SWEEPDREAMS": {
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2399,14 +2340,26 @@
         }
       },
       "brands": {
+        "Baba": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
         "Sweet Sweep": {
           "advertiser": "GAMETIME DIGITAL",
-          "signups": 2,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
         "LuckyBunny": {
           "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Big Pirates": {
+          "advertiser": "SWEEPDREAMS",
           "signups": 1,
           "users": 0,
           "revenue": 0.0
@@ -2420,7 +2373,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 6,
+          "signups": 9,
           "users": 0
         },
         "jessie": {
@@ -2430,10 +2383,18 @@
       },
       "esp_ip_breakdown": [
         {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Baba",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGS1012BABA"
+        },
+        {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Sweet Sweep",
-          "signups": 2,
+          "signups": 3,
           "ftds": 0,
           "c_id": "SEGSH0712SWEE"
         },
@@ -2444,10 +2405,18 @@
           "signups": 1,
           "ftds": 0,
           "c_id": "MLJ11012LUCK"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGSH2611BIGa"
         }
       ],
       "esp_ip_summary": {
-        "signups": 3,
+        "signups": 6,
         "ftds": 0
       }
     }
