@@ -2,7 +2,7 @@
   "month": "December",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 14,
+  "days_elapsed": 15,
   "kpis": {
     "budget": 934,
     "signups": 450,
@@ -16,11 +16,11 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 421.82,
+    "budget": 451.95,
     "signups": 82,
     "users": 6,
     "revenue": 590.0,
-    "profit": 168.18,
+    "profit": 138.05,
     "s2p_ratio": "1:13"
   },
   "advertisers_mtd": [
@@ -2034,18 +2034,18 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 9,
+      "signups": 7,
       "users": 1,
       "revenue": 88.0,
       "profit": 57.87,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 5,
+          "signups": 4,
           "users": 1,
           "revenue": 88.0
         },
         "LuckyBunny direct": {
-          "signups": 3,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2074,15 +2074,9 @@
           "users": 0,
           "revenue": 0.0
         },
-        "LuckyBunny": {
-          "advertiser": "GAMETIME DIGITAL",
-          "signups": 1,
-          "users": 0,
-          "revenue": 0.0
-        },
         "LuckyBunny direct": {
           "advertiser": "LuckyBunny direct",
-          "signups": 3,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2095,7 +2089,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 9,
+          "signups": 7,
           "users": 1
         },
         "jessie": {
@@ -2104,14 +2098,6 @@
         }
       },
       "esp_ip_breakdown": [
-        {
-          "esp_ip": "MLJ (Mailjet) IP 1",
-          "advertiser": "GAMETIME DIGITAL",
-          "brand": "LuckyBunny",
-          "signups": 1,
-          "ftds": 0,
-          "c_id": "MLJ11012LUCK"
-        },
         {
           "esp_ip": "SEG (Sendgrid) IP 1",
           "advertiser": "GAMETIME DIGITAL",
@@ -2146,7 +2132,7 @@
         }
       ],
       "esp_ip_summary": {
-        "signups": 6,
+        "signups": 5,
         "ftds": 1
       }
     },
@@ -2158,13 +2144,13 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 8,
+      "signups": 6,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 4,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
@@ -2174,7 +2160,7 @@
           "revenue": 0.0
         },
         "LuckyBunny direct": {
-          "signups": 2,
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2187,7 +2173,7 @@
       "brands": {
         "Sweet Sweep": {
           "advertiser": "GAMETIME DIGITAL",
-          "signups": 3,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2205,7 +2191,7 @@
         },
         "LuckyBunny direct": {
           "advertiser": "LuckyBunny direct",
-          "signups": 2,
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2218,7 +2204,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 8,
+          "signups": 6,
           "users": 0
         },
         "jessie": {
@@ -2231,7 +2217,7 @@
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Sweet Sweep",
-          "signups": 3,
+          "signups": 2,
           "ftds": 0,
           "c_id": "SEGSH0712SWEE"
         },
@@ -2261,7 +2247,7 @@
         }
       ],
       "esp_ip_summary": {
-        "signups": 6,
+        "signups": 5,
         "ftds": 0
       }
     },
@@ -2273,13 +2259,13 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 8,
+      "signups": 6,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "GameTime Digital": {
-          "signups": 4,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
@@ -2289,7 +2275,7 @@
           "revenue": 0.0
         },
         "LuckyBunny direct": {
-          "signups": 2,
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2302,7 +2288,7 @@
       "brands": {
         "Sweet Sweep": {
           "advertiser": "GAMETIME DIGITAL",
-          "signups": 3,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2320,7 +2306,7 @@
         },
         "LuckyBunny direct": {
           "advertiser": "LuckyBunny direct",
-          "signups": 2,
+          "signups": 1,
           "users": 0,
           "revenue": 0.0
         },
@@ -2333,7 +2319,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 8,
+          "signups": 6,
           "users": 0
         },
         "jessie": {
@@ -2346,7 +2332,7 @@
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "GAMETIME DIGITAL",
           "brand": "Sweet Sweep",
-          "signups": 2,
+          "signups": 1,
           "ftds": 0,
           "c_id": "SEGSH0712SWEE"
         },
@@ -2384,7 +2370,84 @@
         }
       ],
       "esp_ip_summary": {
-        "signups": 6,
+        "signups": 5,
+        "ftds": 0
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 30.13,
+      "signups": 6,
+      "users": 0,
+      "revenue": 0.0,
+      "profit": -30.13,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny direct": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "Sweet Sweep": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny direct": {
+          "advertiser": "LuckyBunny direct",
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 6,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 0,
+          "users": 0
+        }
+      },
+      "esp_ip_breakdown": [
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Sweet Sweep",
+          "signups": 2,
+          "ftds": 0,
+          "c_id": "SEGSH0712SWEE"
+        },
+        {
+          "esp_ip": "MLJ (Mailjet) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "LuckyBunny",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "MLJ11012LUCK"
+        }
+      ],
+      "esp_ip_summary": {
+        "signups": 3,
         "ftds": 0
       }
     }
