@@ -1,0 +1,29 @@
+﻿ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain
+MLJ (Mailjet) IP 1,1987,1987,0,0,480,9,
+MLJ11712HIGH,1987,1987,0,0,480,9,vx.imperialsweeps.com
+MLJ (Mailjet) IP 2,2000,2000,0,0,396,12,
+MLJ21712CHA,2000,2000,0,0,396,12,wl.sweepzkings.com
+MLJ (Mailjet) IP 3 / SH,2000,1997,1,2,225,4,
+MLJSH1712FIER,2000,1997,1,2,225,4,ty.superslotz.net
+SEG (Sendgrid) IP 1,6,0,6,0,74,15,
+SEG0712BIG,6,0,6,0,0,1,royalzclub.com
+SEG0812CASI,0,0,0,0,2,0,royalzclub.com
+SEG0912GOGO,0,0,0,0,2,0,newz4today.com
+SEG1012BABA,0,0,0,0,5,2,royalzclub.com
+SEG1112MEG_D,0,0,0,0,1,2,newz4today.com
+SEG1412LAVI,0,0,0,0,5,0,am.royalzclub.com
+SEG1512ICE,0,0,0,0,13,9,newz4today.com
+SEG1612CAZ,0,0,0,0,45,0,royalzclub.com
+SEGS1312PUL,0,0,0,0,1,1,am.royalzclub.com
+SEG (Sendgrid) IP 2 / SH,8,2,6,0,58,17,
+SEGSH1712TEST,8,2,6,0,1,5,newz4today.com
+SEGSH0712SWEE,0,0,0,0,1,0,newz4today.com
+SEGSH0812PUN,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH0912LEGZ,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH1112CASI,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH1212CASI,0,0,0,0,0,3,kt.wannnasee.com
+SEGSH1312PUN,0,0,0,0,2,0,ad.igamingnewz.com
+SEGSH1412ROLL,0,0,0,0,4,1,ad.igamingnewz.com
+SEGSH1512SPRE,0,0,0,0,4,2,ad.igamingnewz.com
+SEGSH161212BLZ,0,0,0,0,41,5,newz4today.com
+SEGSH1612TEST,0,0,0,0,2,1,newz4today.com
