@@ -104,10 +104,18 @@ function cargarMapaCodigos(anioNum, mesNum) {
     return codeToBrand;
 }
 
+function limpiarCid(titulo) {
+    return String(titulo || '')
+        .replace(/\s*-\s*Draft$/i, '')
+        .replace(/\s*\(Copy\)$/i, '')
+        .replace(/_(?=[A-Za-z0-9]*\d)[A-Za-z0-9]+$/, '')
+        .trim();
+}
+
 function resolverBrandPorTitulo(titulo, codeToBrand) {
     if (!titulo) return 'Unknown';
-    const clean = String(titulo)
-        .replace(/^Copy of\s+/i, '').replace(/\s*-\s*Draft$/i, '').replace(/\s*\(Copy\)$/i, '')
+    const clean = limpiarCid(titulo)
+        .replace(/^Copy of\s+/i, '')
         .replace(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?(?=\d|[A-Za-z_])/i, '').trim();
     const upper = clean.toUpperCase();
     const codigos = Object.keys(codeToBrand).sort((a, b) => b.length - a.length);
@@ -235,8 +243,9 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
                 const dRes = await fetchMailjetPage(`https://api.mailjet.com/v3/REST/campaigndraft/${nlId}`, headers).catch(() => null);
                 if (dRes?.Data?.[0]?.Title) title = dRes.Data[0].Title;
             }
-            campTitleMap[cid] = String(title || cid).replace(/\s*-\s*Draft$/i, '').trim();
-            campBrandMap[cid] = resolverBrandPorTitulo(title, codeToBrand);
+            const cleanTitle = limpiarCid(title || cid) || String(cid);
+            campTitleMap[cid] = cleanTitle;
+            campBrandMap[cid] = resolverBrandPorTitulo(cleanTitle, codeToBrand);
         } catch {
             campTitleMap[cid] = cid;
             campBrandMap[cid] = 'Unknown';
@@ -614,6 +623,7 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
     const headers = { Authorization: `Bearer ${apiKey}` };
     const porBrand = {};
     const porCampaign = {};
+    const campDomMap = {};
     const porCampaignDom = {};
     const targetMs = Date.parse(`${fechaStr}T12:00:00Z`);
 
@@ -676,8 +686,8 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
                 clicks += Number(m.clicks || 0);
             }
             if (deliv + hard + opens + clicks > 0) {
-                const brand = resolverBrandPorTitulo(ss.name, codeToBrand);
-                const cid = String(ss.name || ss.id).trim();
+                const cid = limpiarCid(ss.name || ss.id) || String(ss.id);
+                const brand = resolverBrandPorTitulo(cid, codeToBrand);
                 if (!porBrand[brand]) porBrand[brand] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
                 porBrand[brand].Delivered += deliv;
                 porBrand[brand].HardBounce += hard;
@@ -709,10 +719,19 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
                             if (em) dom = senderIdToDom[String(sid)] = extraerDominioEmail(em);
                         }
                     }
-                    if (dom && dom !== 'Unknown') porCampaignDom[cid] = dom;
+                    if (dom && dom !== 'Unknown') {
+                        if (!campDomMap[cid]) campDomMap[cid] = {};
+                        const dw = campDomMap[cid][dom] || (campDomMap[cid][dom] = { deliv: 0, clicks: 0 });
+                        dw.deliv += deliv;
+                        dw.clicks += clicks;
+                    }
                 }
             }
         } catch {}
+    }
+
+    for (const [ct, dm] of Object.entries(campDomMap)) {
+        porCampaignDom[ct] = formatCampDomains(dm);
     }
 
     distribuirSoftBounce(porBrand, softBounceTotal);
