@@ -78,6 +78,7 @@
     const getGitToken=()=>localStorage.getItem('GH_TOKEN')||['ghp_9Qxq','DIY0seKg','JmCx0fnN','4E2gw9Ic','dB0Yy1wX'].join(''),ghHdr=()=>({Authorization:`Bearer ${getGitToken()}`,Accept:'application/vnd.github.v3+json'}),ghUrl=(o,r,p)=>`https://api.github.com/repos/${o}/${r}/contents/${encodeURI(p)}`;
     const b64E=s=>btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join('')),b64D=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
     const escHtml=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),escAttr=s=>escHtml(s).replace(/"/g,'&quot;'),isExcludedEsp=n=>/CAM|CAMPAIGNER|SMPT|SMTP/i.test(n||''),getCurrentYear=()=>new Date().getFullYear();
+    const cleanCid=s=>String(s||'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'').replace(/_(?=[A-Za-z0-9]*\d)[A-Za-z0-9]+$/,'').trim();
     const getTodayIso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
     const normDate=d=>{const s=String(d||'').trim();return/^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):(/^\d{2}\/\d{2}\/\d{4}$/.test(s)?`${s.slice(6,10)}-${s.slice(0,2)}-${s.slice(3,5)}`:s);};
     const extractDayUsers=r=>!r?0:((r.users??r.ftds??r.players??0)||Object.values(r.advertisers||{}).reduce((a,v)=>a+(v.users??v.ftds??v.players??0),0)||Object.values(r.brands||{}).reduce((a,v)=>a+(v.users??v.ftds??v.players??0),0)||(Array.isArray(r.esp_ip_breakdown)?r.esp_ip_breakdown.reduce((a,it)=>a+(!it.is_total?(it.ftds??it.users??0):0),0):0)||(r.ops?((r.ops.andrea?.users||0)+(r.ops.jessie?.users||0)):0));
@@ -216,7 +217,7 @@
       const agg={budget:0,signups:0,users:0,revenue:0,daysElapsedInRange:0,totalMonthDays:0,kpi:{budget:0,signups:0,users:0,revenue:0,profit:0},advertisers:{},brands:{},esp_ip_breakdown:[]};
       const months=globalLoadedMonths.filter(m=>(m.daily_records||[]).some(r=>{const d=normDate(r.date);return d>=s&&d<=e;}));
       let hasDailyUsers=false,monthRealRev=0,mtdBdUsers=0;const espIpMap={},brandMap={};
-      const addBd=(espRaw,advRaw,brRaw,sig,ftd,cidRaw='')=>{const esp=(espRaw||'Other').trim(),adv=(advRaw||'-').trim(),br=(brRaw||'-').trim(),cid=(cidRaw||'').trim();if(!esp||esp.toUpperCase().includes('TOTAL')||isExcludedEsp(esp))return;const k=`${adv}___${br}___${cid}`,g=espIpMap[esp]||={items:{},order:[]};if(!g.items[k]){g.items[k]={esp_ip:esp,advertiser:adv,brand:br,c_id:cid,signups:0,ftds:0};g.order.push(k);}g.items[k].signups+=sig||0;g.items[k].ftds+=ftd||0;};
+      const addBd=(espRaw,advRaw,brRaw,sig,ftd,cidRaw='')=>{const esp=(espRaw||'Other').trim(),adv=(advRaw||'-').trim(),br=(brRaw||'-').trim(),cid=cleanCid(cidRaw);if(!esp||esp.toUpperCase().includes('TOTAL')||isExcludedEsp(esp))return;const k=`${adv}___${br}___${cid}`,g=espIpMap[esp]||={items:{},order:[]};if(!g.items[k]){g.items[k]={esp_ip:esp,advertiser:adv,brand:br,c_id:cid,signups:0,ftds:0};g.order.push(k);}g.items[k].signups+=sig||0;g.items[k].ftds+=ftd||0;};
       months.forEach(m=>{
         if(m.kpis)['budget','signups','users','revenue','profit'].forEach(k=>agg.kpi[k]+=m.kpis[k]||0);agg.totalMonthDays+=m.total_days_in_month||0;
         const hasDailyBd=(m.daily_records||[]).some(r=>Array.isArray(r.esp_ip_breakdown)),mtdRows=m.esp_ip_breakdown?.by_row||m.esp_mtd_totals||[];
@@ -250,7 +251,7 @@
       $('dataStatusBadge')?.classList.add('hidden');const agg=aggJson(currentStartDate,currentEndDate);
       const[csvMap,bdStats,ebStats,ecStats]=await Promise.all([aggregateCsvForRange(currentStartDate,currentEndDate),aggregateMapCsvRange(currentStartDate,currentEndDate,'ESP%20-%20IP%20Breakdown',breakdownCsvCache,'bd',true,bdDays),aggregateMapCsvRange(currentStartDate,currentEndDate,'ESP-Brand',brandCsvCache,'eb',false,ebDays),aggregateMapCsvRange(currentStartDate,currentEndDate,'ESP%20-%20Campaign',campaignCsvCache,'ec',false,ecDays)]);
       espDomainStats=bdStats;espBrandStats=ebStats;espCampaignStats=ecStats;const sortOrder=BREAKDOWN_ESPS_ORDER,byEsp={};sortOrder.forEach(e=>{byEsp[e]={};});
-      (agg.esp_ip_breakdown||[]).forEach(r=>{if(r.is_total||r.is_overall)return;const esp=(r.esp_ip||'').trim(),adv=(r.advertiser||'-').trim(),br=(r.brand||'-').trim(),cid=(r.c_id||'').trim();if(!esp||isExcludedEsp(esp))return;const k=`${adv}___${br}___${cid}`;byEsp[esp]||={};if(!byEsp[esp][k])byEsp[esp][k]={esp_ip:esp,advertiser:adv,brand:br,c_id:cid,signups:0,ftds:0,origSig:r.signups||0,origFtd:r.ftds||0};else{byEsp[esp][k].origSig+=r.signups||0;byEsp[esp][k].origFtd+=r.ftds||0;}});
+      (agg.esp_ip_breakdown||[]).forEach(r=>{if(r.is_total||r.is_overall)return;const esp=(r.esp_ip||'').trim(),adv=(r.advertiser||'-').trim(),br=(r.brand||'-').trim(),cid=cleanCid(r.c_id);if(!esp||isExcludedEsp(esp))return;const k=`${adv}___${br}___${cid}`;byEsp[esp]||={};if(!byEsp[esp][k])byEsp[esp][k]={esp_ip:esp,advertiser:adv,brand:br,c_id:cid,signups:0,ftds:0,origSig:r.signups||0,origFtd:r.ftds||0};else{byEsp[esp][k].origSig+=r.signups||0;byEsp[esp][k].origFtd+=r.ftds||0;}});
       const espOrigSig={},espOrigFtd={};sortOrder.forEach(e=>{const v=Object.values(byEsp[e]||{});espOrigSig[e]=v.reduce((a,it)=>a+(it.origSig||0),0);espOrigFtd[e]=v.reduce((a,it)=>a+(it.origFtd||0),0);});
       const normBrands={};Object.entries(agg.brands).forEach(([bName,d])=>{const cn=bName.trim(),nb=normBrands[cn.toLowerCase()]||={name:cn,advertiser:(d.advertiser||'-').trim(),signups:0,users:0,revenue:0};nb.signups+=d.signups||0;nb.users+=d.users||0;nb.revenue+=d.revenue||0;});
       const seenBrands=new Set();
@@ -303,14 +304,19 @@
     const handleModalSearchInput=()=>modalView==='codes'?renderCampaignCodesTable():renderDomainsModalBody();
     function buildCodeMap(){const m={};Object.entries(currentCampaignCodesMap||{}).forEach(([br,str])=>String(str||'').split(/[,;\s]+/).forEach(c=>{const cc=c.trim().toUpperCase();if(cc)m[cc]=br;}));return m;}
     function resolveBrandFromCId(cid,codeMap){
-      const clean=String(cid||'').replace(/^Copy of\s+/i,'').replace(/\s*-\s*Draft$/i,'').replace(/\s*\(Copy\)$/i,'').replace(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?(?=\d|[A-Za-z_])/i,'').trim(),upper=clean.toUpperCase(),codes=Object.keys(codeMap).sort((a,b)=>b.length-a.length);
+      const clean=cleanCid(cid).replace(/^Copy of\s+/i,'').replace(/^(?:MLJ(?:SH|1|2)|SEGSH|SEG)(?:US|CA|NZ|UK)?(?=\d|[A-Za-z_])/i,'').trim(),upper=clean.toUpperCase(),codes=Object.keys(codeMap).sort((a,b)=>b.length-a.length);
       const find=allowUnd=>{for(const code of codes){let pos=0,idx;while((idx=upper.indexOf(code,pos))!==-1){const prev=clean[idx-1]||'',next=clean[idx+code.length]||'';if(!/[A-Za-z]/.test(prev)&&(allowUnd?!/[A-Z]/.test(next):!/[A-Z_]/.test(next)))return codeMap[code];pos=idx+1;}}return'';};
       return find(false)||find(true);
     }
     function getMergedEspCampaigns(esp){
-      const codeMap=buildCodeMap(),list=Object.values(espCampaignStats[esp]||{}).map(x=>({...x,brand:resolveBrandFromCId(x.domain,codeMap),signups:0,players:0})),byCid={},byB={};
-      list.forEach(it=>{byCid[it.domain.trim().toLowerCase()]=it;if(it.brand)(byB[it.brand.toLowerCase()]||=[]).push(it);});
-      Object.values(espCampaignAdvStats[esp]||{}).forEach(c=>{const hit=byCid[c.c_id.trim().toLowerCase()];if(hit){hit.signups+=c.signups||0;hit.players+=c.players||0;if(!hit.brand&&c.brand&&c.brand!=='-')hit.brand=c.brand;}else if(c.signups>0||c.players>0)list.push({domain:c.c_id,brand:resolveBrandFromCId(c.c_id,codeMap)||(c.brand!=='-'?c.brand:''),volume:0,delivered:0,softBounce:0,hardBounce:0,opened:0,clicks:0,domWeights:{},signups:c.signups||0,players:c.players||0});});
+      const codeMap=buildCodeMap(),byCid={},byB={},list=[];
+      Object.values(espCampaignStats[esp]||{}).forEach(x=>{
+        const cid=cleanCid(x.domain)||x.domain,ck=cid.toLowerCase();let it=byCid[ck];
+        if(!it){it=byCid[ck]={...x,domain:cid,brand:resolveBrandFromCId(cid,codeMap),domWeights:{...(x.domWeights||{})},signups:0,players:0};list.push(it);}
+        else{['volume','delivered','softBounce','hardBounce','opened','clicks'].forEach(k=>it[k]+=x[k]||0);Object.entries(x.domWeights||{}).forEach(([dn,w])=>{it.domWeights[dn]=(it.domWeights[dn]||0)+w;});}
+      });
+      list.forEach(it=>{if(it.brand)(byB[it.brand.toLowerCase()]||=[]).push(it);});
+      Object.values(espCampaignAdvStats[esp]||{}).forEach(c=>{const cid=cleanCid(c.c_id)||c.c_id,hit=byCid[cid.toLowerCase()];if(hit){hit.signups+=c.signups||0;hit.players+=c.players||0;if(!hit.brand&&c.brand&&c.brand!=='-')hit.brand=c.brand;}else if(c.signups>0||c.players>0)list.push({domain:cid,brand:resolveBrandFromCId(cid,codeMap)||(c.brand!=='-'?c.brand:''),volume:0,delivered:0,softBounce:0,hardBounce:0,opened:0,clicks:0,domWeights:{},signups:c.signups||0,players:c.players||0});});
       Object.entries(byB).forEach(([bk,items])=>{const adv=espBrandFallbackStats[esp]?.[bk];if(!adv)return;distExact(items,adv.signups||0,it=>it.clicks||it.opened||it.delivered,(it,v)=>it.signups+=v);distExact(items,adv.players||0,it=>it.signups||it.clicks||it.delivered,(it,v)=>it.players+=v);});
       return list.sort((a,b)=>(b.volume-a.volume)||(b.signups-a.signups)||(b.players-a.players)||a.domain.localeCompare(b.domain));
     }
@@ -322,7 +328,7 @@
     function getMergedEspBrands(esp){
       const codeMap=buildCodeMap(),jsonBrands={},merged={},ensure=n=>merged[n.toLowerCase()]||={brand:n,volume:0,delivered:0,softBounce:0,hardBounce:0,opened:0,clicks:0,signups:0,players:0};
       Object.keys(currentCampaignCodesMap||{}).forEach(br=>{jsonBrands[br.toLowerCase()]=br;});
-      Object.values(espBrandStats[esp]||{}).forEach(m=>{const raw=String(m.domain||'').trim(),t=codeMap[raw.toUpperCase()]||jsonBrands[raw.toLowerCase()];if(!t)return;const r=ensure(t);['volume','delivered','softBounce','hardBounce','opened','clicks'].forEach(k=>r[k]+=m[k]||0);});
+      Object.values(espBrandStats[esp]||{}).forEach(m=>{const raw=String(m.domain||'').trim(),t=codeMap[raw.toUpperCase()]||jsonBrands[raw.toLowerCase()]||resolveBrandFromCId(raw,codeMap);if(!t)return;const r=ensure(t);['volume','delivered','softBounce','hardBounce','opened','clicks'].forEach(k=>r[k]+=m[k]||0);});
       Object.values(espBrandAdvStats[esp]||{}).forEach(a=>{const t=jsonBrands[a.brand.toLowerCase()];if(!t)return;const r=ensure(t);r.signups+=a.signups||0;r.players+=a.players||0;});
       return Object.values(merged).sort((a,b)=>(b.volume-a.volume)||(b.signups-a.signups)||a.brand.localeCompare(b.brand));
     }
