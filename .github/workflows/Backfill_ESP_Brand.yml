@@ -2,29 +2,16 @@ name: Backfill_ESP_Brand
 
 on:
   workflow_dispatch:
-    inputs:
-      fecha:
-        description: 'Fecha a extraer (YYYY-MM-DD)'
-        required: true
-        default: '2026-12-06'
-
-permissions:
-  contents: write
 
 jobs:
-  generar:
+  test_sources:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Instalar dependencias
-        run: npm install geoip-lite --no-save
-
-      - name: Generar CSV del 6 de diciembre
+      - name: Testear campos Source en Mailjet y SendGrid
         env:
           MJ_KEY_1: ${{ secrets.MLJ1 }}
           MJ_SECRET_1: ${{ secrets.MLJ1_SECRET }}
@@ -34,36 +21,127 @@ jobs:
           MJ_SECRET_3: ${{ secrets.MLJSH_SECRET }}
           SG_KEY_1: ${{ secrets.SEG }}
           SG_KEY_2: ${{ secrets.SEGSH }}
-          CLOUDFLARE_WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
-          FECHA_MANUAL: ${{ github.event.inputs.fecha || '2026-12-06' }}
-        run: node Deliverability_Update.js
-
-      - name: Guardar CSV en Git
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add [0-9][0-9][0-9][0-9]/
-          git commit -m "CSV diario (${{ github.event.inputs.fecha || '2026-12-06' }}) [skip ci]" || exit 0
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin main || true
-            if git push; then
-              exit 0
-            fi
-            echo "Push fallo (intento $i/5), reintentando en 10s..."
-            sleep 10
-          done
-          exit 1
+          node << 'EOF'
+          const zlib = require('zlib');
+          const esperar = ms => new Promise(r => setTimeout(r, ms));
 
-      - name: Limpiar logs ya guardados en Cloudflare D1
-        env:
-          CLOUDFLARE_WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
-        run: |
-          if [ -n "$CLOUDFLARE_WEBHOOK_URL" ]; then
-            SEP="?"
-            if [[ "$CLOUDFLARE_WEBHOOK_URL" == *"?"* ]]; then
-              SEP="&"
-            fi
-            FECHA="${{ github.event.inputs.fecha || '2026-12-06' }}"
-            echo "Limpiando logs en Cloudflare D1 hasta $FECHA..."
-            curl -fsS -4 --http1.1 --connect-timeout 10 --max-time 20 -A "Mozilla/5.0" "${CLOUDFLARE_WEBHOOK_URL}${SEP}borrar=${FECHA}" || echo "Aviso: Cloudflare no respondio"
-          fi
+          function parseCsvLine(line) {
+            const res = []; let cur = '', q = false;
+            for (const ch of line) {
+              if (ch === '"') q = !q;
+              else if (ch === ',' && !q) { res.push(cur.trim()); cur = ''; }
+              else cur += ch;
+            }
+            return [...res, cur.trim()].map(s => s.replace(/^"|"$/g, '').trim());
+          }
+
+          async function testMailjet(nombre, key, secret) {
+            console.log(`\n========== ${nombre} (Mailjet) ==========`);
+            if (!key || !secret) return console.log('Sin credenciales.');
+            const headers = { Authorization: 'Basic ' + Buffer.from(`${key}:${secret}`).toString('base64') };
+
+            const rMeta = await fetch('https://api.mailjet.com/v3/REST/contactmetadata?Limit=100', { headers });
+            console.log(`contactmetadata HTTP: ${rMeta.status}`);
+            if (rMeta.ok) {
+              const meta = (await rMeta.json()).Data || [];
+              console.log('Propiedades encontradas:', meta.map(m => `${m.Name} (${m.Datatype})`).join(', ') || 'ninguna');
+            }
+
+            const rData = await fetch('https://api.mailjet.com/v3/REST/contactdata?Limit=500', { headers });
+            console.log(`contactdata HTTP: ${rData.status}`);
+            if (rData.ok) {
+              const rows = (await rData.json()).Data || [];
+              const counts = {};
+              let conSource = 0;
+              for (const row of rows) {
+                const s = (row.Data || []).find(d => String(d.Name || '').toLowerCase() === 'source');
+                const val = s ? String(s.Value || '').trim() : '';
+                if (val) { conSource++; counts[val] = (counts[val] || 0) + 1; }
+              }
+              console.log(`Muestra: ${rows.length} contactos | con 'source': ${conSource}`);
+              console.log('Top sources (muestra):', Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 15));
+            }
+          }
+
+          async function testSendgrid(nombre, key) {
+            console.log(`\n========== ${nombre} (SendGrid) ==========`);
+            if (!key) return console.log('Sin credenciales.');
+            const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+
+            const rFields = await fetch('https://api.sendgrid.com/v3/marketing/field_definitions', { headers });
+            console.log(`field_definitions HTTP: ${rFields.status}`);
+            if (rFields.ok) {
+              const fj = await rFields.json();
+              const custom = (fj.custom_fields || []).map(f => `${f.name} (id=${f.id}, type=${f.field_type})`);
+              console.log('Custom fields:', custom.join(', ') || 'ninguno');
+            } else {
+              console.log('Error fields:', (await rFields.text()).slice(0, 200));
+            }
+
+            const rSeg = await fetch('https://api.sendgrid.com/v3/marketing/segments/2.0?page_size=50', { headers });
+            console.log(`segments/2.0 HTTP: ${rSeg.status}`);
+            if (rSeg.ok) {
+              const sj = await rSeg.json();
+              const segs = (sj.results || []).map(s => `${s.name} (${s.contacts_count})`);
+              console.log('Segmentos:', segs.join(' | ') || 'ninguno');
+            }
+
+            const rUnsub = await fetch('https://api.sendgrid.com/v3/suppression/unsubscribes?limit=5', { headers });
+            console.log(`suppression/unsubscribes HTTP: ${rUnsub.status}`);
+
+            const rExp = await fetch('https://api.sendgrid.com/v3/marketing/contacts/exports', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ file_type: 'csv' })
+            });
+            console.log(`contacts/exports POST HTTP: ${rExp.status}`);
+            if (!rExp.ok) {
+              console.log('Error export:', (await rExp.text()).slice(0, 300));
+              return;
+            }
+            const expId = (await rExp.json()).id;
+            let statusJson = null;
+            for (let i = 1; i <= 20; i++) {
+              await esperar(4000);
+              const rSt = await fetch(`https://api.sendgrid.com/v3/marketing/contacts/exports/${expId}`, { headers });
+              if (!rSt.ok) break;
+              statusJson = await rSt.json();
+              console.log(`Export poll ${i}: status=${statusJson.status}`);
+              if (statusJson.status === 'ready' || statusJson.status === 'failure') break;
+            }
+            if (!statusJson || statusJson.status !== 'ready' || !statusJson.urls?.length) {
+              console.log('No termino export a tiempo:', statusJson?.status, statusJson?.message || '');
+              return;
+            }
+
+            const counts = {};
+            let total = 0, conSource = 0, headerPrinted = false;
+            for (const url of statusJson.urls) {
+              const rFile = await fetch(url);
+              let buf = Buffer.from(await rFile.arrayBuffer());
+              if (buf[0] === 0x1f && buf[1] === 0x8b) buf = zlib.gunzipSync(buf);
+              const lines = buf.toString('utf8').split(/\r?\n/).filter(Boolean);
+              if (!lines.length) continue;
+              const headersCsv = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+              if (!headerPrinted) { console.log('CSV Headers:', headersCsv.join(', ')); headerPrinted = true; }
+              const idxSrc = headersCsv.findIndex(h => h === 'source' || h.includes('source'));
+              for (let i = 1; i < lines.length; i++) {
+                total++;
+                const cols = parseCsvLine(lines[i]);
+                const val = idxSrc >= 0 ? String(cols[idxSrc] || '').trim() : '';
+                if (val) { conSource++; counts[val] = (counts[val] || 0) + 1; }
+              }
+            }
+            console.log(`Total contactos exportados: ${total} | con 'source': ${conSource}`);
+            console.log('Top sources:', Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 20));
+          }
+
+          (async () => {
+            await testMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1);
+            await testMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2);
+            await testMailjet('MLJSH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3);
+            await testSendgrid('SEG', process.env.SG_KEY_1);
+            await testSendgrid('SEGSH', process.env.SG_KEY_2);
+          })();
+          EOF
