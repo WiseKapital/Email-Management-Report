@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
 
@@ -76,7 +77,21 @@ function nuevoMapaISPs() {
     return mapa;
 }
 
+function parseCsvLine(line) {
+    const res = []; let cur = '', q = false;
+    for (const ch of line) {
+        if (ch === '"') q = !q;
+        else if (ch === ',' && !q) { res.push(cur.trim()); cur = ''; }
+        else cur += ch;
+    }
+    return [...res, cur.trim()].map(s => s.replace(/^"|"$/g, '').trim());
+}
+
 const esperar = (ms) => new Promise(r => setTimeout(r, ms));
+const cleanSourceVal = (v) => {
+    const s = String(v ?? '').trim();
+    return (!s || s.toLowerCase() === 'null') ? '' : s;
+};
 
 // =======================================================
 // 0. MAPA ÚNICO DE CÓDIGOS DE CAMPAÑA -> BRAND (RAÍZ)
@@ -150,7 +165,7 @@ function formatCampDomains(domMap) {
 }
 
 // =======================================================
-// 1. MAILJET (ISP + Dominio + Brand + Campaign C_ID + Dominio/Campaña)
+// 1. MAILJET (ISP + Dominio + Brand + Campaign + Source)
 // =======================================================
 async function fetchMailjetPage(url, headers, intentos = 3) {
     for (let i = 1; i <= intentos; i++) {
@@ -187,6 +202,33 @@ async function fetchAllMailjet(urlBase, headers) {
     return todos;
 }
 
+async function obtenerSourcesMailjet(nombreCuenta, headers) {
+    const emailToSource = new Map();
+    const sourceCounts = {};
+    try {
+        const [contacts, contactData] = await Promise.all([
+            fetchAllMailjet('https://api.mailjet.com/v3/REST/contact', headers),
+            fetchAllMailjet('https://api.mailjet.com/v3/REST/contactdata', headers)
+        ]);
+        const idToEmail = new Map();
+        for (const c of contacts) {
+            if (c.ID != null && c.Email) idToEmail.set(String(c.ID), String(c.Email).trim().toLowerCase());
+        }
+        for (const row of contactData) {
+            const sObj = (row.Data || []).find(d => String(d.Name || '').toLowerCase() === 'source');
+            const src = cleanSourceVal(sObj?.Value);
+            if (!src) continue;
+            sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+            const em = idToEmail.get(String(row.ContactID ?? row.ID));
+            if (em) emailToSource.set(em, src);
+        }
+        console.log(`${nombreCuenta} Sources Mailjet -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
+    } catch (e) {
+        console.warn(`${nombreCuenta} aviso sources Mailjet (${e.message})`);
+    }
+    return { emailToSource, sourceCounts };
+}
+
 async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeToBrand = {}) {
     const auth = Buffer.from(`${apiKey}:${secretKey}`).toString('base64');
     const headers = { Authorization: `Basic ${auth}` };
@@ -207,7 +249,13 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
     const porDominio = {};
     const porBrand = {};
     const porCampaign = {};
+    const porSource = {};
     const campDomainWeights = {};
+
+    const { emailToSource, sourceCounts } = await obtenerSourcesMailjet(nombreCuenta, headers);
+    for (const [src, cnt] of Object.entries(sourceCounts)) {
+        porSource[src] = { TotalLeads: cnt, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+    }
 
     const senderMap = {};
     try {
@@ -254,10 +302,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
 
     let openIds = null;
     try {
-        const opens = await fetchAllMailjet(
-            `https://api.mailjet.com/v3/REST/openinformation?FromTS=${fromTS}&ToTS=${toTS}`,
-            headers
-        );
+        const opens = await fetchAllMailjet(`https://api.mailjet.com/v3/REST/openinformation?FromTS=${fromTS}&ToTS=${toTS}`, headers);
         openIds = new Set(opens.filter(o => enAyer(o.OpenedAt)).map(o => String(o.MessageID)));
     } catch (e) {
         console.warn(`${nombreCuenta} aviso openinformation (${e.message}) -> usando Status del mensaje`);
@@ -265,10 +310,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
 
     let clickIds = null;
     try {
-        const clicks = await fetchAllMailjet(
-            `https://api.mailjet.com/v3/REST/clickstatistics?FromTS=${fromTS}&ToTS=${toTS}`,
-            headers
-        );
+        const clicks = await fetchAllMailjet(`https://api.mailjet.com/v3/REST/clickstatistics?FromTS=${fromTS}&ToTS=${toTS}`, headers);
         clickIds = new Set(clicks.filter(c => enAyer(c.ClickedAt)).map(c => String(c.MessageID)));
     } catch (e) {
         console.warn(`${nombreCuenta} aviso clickstatistics (${e.message}) -> usando Status del mensaje`);
@@ -293,6 +335,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         const idStr = String(msg.ID);
         const campIdStr = String(msg.CampaignID);
         const st = String(msg.Status || '').toLowerCase();
+        const emailLower = String(msg.ContactAlt || '').trim().toLowerCase();
         const isp = classifyISP(msg.ContactAlt);
         const domRemitente = (msg.SenderID != null && senderMap[String(msg.SenderID)]) || 'Unknown';
         const brandName = campBrandMap[campIdStr] || 'Unknown';
@@ -320,6 +363,15 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         sumarMetricas(porBrand, brandName, delivered, soft, hard, opened, clicked);
         sumarMetricas(porCampaign, campTitle, delivered, soft, hard, opened, clicked);
 
+        const srcName = emailToSource.get(emailLower);
+        if (srcName) {
+            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
+            if (delivered) sr.Emailed += 1;
+            if (opened) sr.Opened += 1;
+            if (clicked) sr.Clicked += 1;
+            if (unsub) sr.Unsub += 1;
+        }
+
         if (domRemitente && domRemitente !== 'Unknown') {
             if (!campDomainWeights[campTitle]) campDomainWeights[campTitle] = {};
             const dw = campDomainWeights[campTitle][domRemitente] || (campDomainWeights[campTitle][domRemitente] = { deliv: 0, clicks: 0 });
@@ -333,7 +385,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
         porCampaignDom[ct] = formatCampDomains(dm);
     }
 
-    return { porISP, porDominio, porBrand, porCampaign, porCampaignDom };
+    return { porISP, porDominio, porBrand, porCampaign, porCampaignDom, porSource };
 }
 
 // =======================================================
@@ -385,7 +437,58 @@ async function procesarSendgrid(apiKey, fechaStr) {
 }
 
 // =======================================================
-// 2B. SENDGRID - BREAKDOWN POR DOMINIO / SUBDOMINIO
+// 2A. SENDGRID - EXPORTAR CONTACTOS -> SOURCE
+// =======================================================
+async function obtenerSourcesSendgrid(nombreCuenta, apiKey) {
+    const emailToSource = new Map();
+    const sourceCounts = {};
+    const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+    try {
+        const rExp = await fetch('https://api.sendgrid.com/v3/marketing/contacts/exports', {
+            method: 'POST', headers, body: JSON.stringify({ file_type: 'csv' }), signal: AbortSignal.timeout(20000)
+        });
+        if (!rExp.ok) { console.warn(`${nombreCuenta} export HTTP ${rExp.status}`); return { emailToSource, sourceCounts }; }
+        const expId = (await rExp.json()).id;
+        let statusJson = null;
+        for (let i = 1; i <= 25; i++) {
+            await esperar(4000);
+            const rSt = await fetch(`https://api.sendgrid.com/v3/marketing/contacts/exports/${expId}`, { headers, signal: AbortSignal.timeout(20000) });
+            if (!rSt.ok) break;
+            statusJson = await rSt.json();
+            if (statusJson.status === 'ready' || statusJson.status === 'failure') break;
+        }
+        if (!statusJson || statusJson.status !== 'ready' || !statusJson.urls?.length) {
+            console.warn(`${nombreCuenta} export no listo: ${statusJson?.status}`);
+            return { emailToSource, sourceCounts };
+        }
+        for (const url of statusJson.urls) {
+            const rFile = await fetch(url, { signal: AbortSignal.timeout(60000) });
+            let buf = Buffer.from(await rFile.arrayBuffer());
+            if (buf[0] === 0x1f && buf[1] === 0x8b) buf = zlib.gunzipSync(buf);
+            const lines = buf.toString('utf8').split(/\r?\n/).filter(Boolean);
+            if (!lines.length) continue;
+            const hCsv = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+            const idxEmail = hCsv.findIndex(h => h === 'email');
+            const idxSrc = hCsv.findIndex(h => h === 'source');
+            if (idxEmail < 0 || idxSrc < 0) continue;
+            for (let i = 1; i < lines.length; i++) {
+                const cols = parseCsvLine(lines[i]);
+                const em = String(cols[idxEmail] || '').trim().toLowerCase();
+                const src = cleanSourceVal(cols[idxSrc]);
+                if (!src) continue;
+                sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+                if (em) emailToSource.set(em, src);
+            }
+        }
+        console.log(`${nombreCuenta} Sources SendGrid -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
+    } catch (e) {
+        console.warn(`${nombreCuenta} aviso sources SendGrid (${e.message})`);
+    }
+    return { emailToSource, sourceCounts };
+}
+
+// =======================================================
+// 2B. SENDGRID - BREAKDOWN POR DOMINIO Y SOURCE
 // =======================================================
 function parseResetMs(resetHeader) {
     if (!resetHeader) return 0;
@@ -403,12 +506,13 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
     const fromSec = Math.floor(fromMs / 1000);
     const toSec = Math.floor(toMs / 1000);
 
+    const sgSourcesPromise = obtenerSourcesSendgrid(nombreCuenta, apiKey);
+
     const porDominio = {};
+    const porSource = {};
     const asegurarDom = (dom) => {
         if (!dom || dom === 'Unknown') return null;
-        if (!porDominio[dom]) {
-            porDominio[dom] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-        }
+        if (!porDominio[dom]) porDominio[dom] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
         return porDominio[dom];
     };
 
@@ -420,20 +524,15 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         ]);
         if (rWl && rWl.ok) {
             const wl = await rWl.json().catch(() => []);
-            for (const item of (Array.isArray(wl) ? wl : [])) {
-                if (item.domain) asegurarDom(String(item.domain).trim().toLowerCase());
-            }
+            for (const item of (Array.isArray(wl) ? wl : [])) if (item.domain) asegurarDom(String(item.domain).trim().toLowerCase());
         }
         if (rVs && rVs.ok) {
             const vs = await rVs.json().catch(() => ({}));
-            for (const item of (Array.isArray(vs.results) ? vs.results : [])) {
-                if (item.from_email) asegurarDom(extraerDominioEmail(item.from_email));
-            }
+            for (const item of (Array.isArray(vs.results) ? vs.results : [])) if (item.from_email) asegurarDom(extraerDominioEmail(item.from_email));
         }
         if (rMs && rMs.ok) {
             const ms = await rMs.json().catch(() => []);
-            const arr = Array.isArray(ms) ? ms : (Array.isArray(ms.results) ? ms.results : []);
-            for (const item of arr) {
+            for (const item of (Array.isArray(ms) ? ms : (Array.isArray(ms.results) ? ms.results : []))) {
                 const em = item.from?.email || item.from_email;
                 if (em) asegurarDom(extraerDominioEmail(em));
             }
@@ -453,22 +552,19 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
                 if (!res.ok) break;
                 const data = await res.json();
                 if (!Array.isArray(data) || !data.length) break;
-                for (const item of data) {
-                    if (item.email) set.add(String(item.email).trim().toLowerCase());
-                }
+                for (const item of data) if (item.email) set.add(String(item.email).trim().toLowerCase());
                 if (data.length < limit) break;
                 offset += limit;
-            } catch {
-                break;
-            }
+            } catch { break; }
         }
         return set;
     }
 
-    const [bouncedEmails, invalidEmails, blockedEmails] = await Promise.all([
+    const [bouncedEmails, invalidEmails, blockedEmails, unsubEmails] = await Promise.all([
         fetchSuppresions('bounces'),
         fetchSuppresions('invalid_emails'),
-        fetchSuppresions('blocks')
+        fetchSuppresions('blocks'),
+        fetchSuppresions('unsubscribes')
     ]);
     for (const em of invalidEmails) bouncedEmails.add(em);
 
@@ -478,18 +574,12 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         for (let i = 1; i <= intentos; i++) {
             const esperaAntes = nextAllowedAt - Date.now();
             if (esperaAntes > 0) await esperar(esperaAntes);
-
             try {
                 const res = await fetch(url, { headers, signal: AbortSignal.timeout(60000) });
                 const rem = res.headers.get('x-ratelimit-remaining');
                 const resetMs = parseResetMs(res.headers.get('x-ratelimit-reset'));
-
-                if (rem !== null && Number(rem) <= 0) {
-                    nextAllowedAt = Math.max(Date.now() + 12000, resetMs > 0 ? resetMs + 2000 : 0);
-                }
-
+                if (rem !== null && Number(rem) <= 0) nextAllowedAt = Math.max(Date.now() + 12000, resetMs > 0 ? resetMs + 2000 : 0);
                 if (res.ok) return await res.json();
-
                 if (res.status === 429 && i < intentos) {
                     const backoff = Math.min(65000, i * 15000);
                     const waitMs = Math.max(backoff, resetMs > 0 ? (resetMs - Date.now() + 2000) : 0);
@@ -497,10 +587,7 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
                     nextAllowedAt = Date.now() + waitMs;
                     continue;
                 }
-                if ([500, 502, 503, 504].includes(res.status) && i < intentos) {
-                    await esperar(i * 3000);
-                    continue;
-                }
+                if ([500, 502, 503, 504].includes(res.status) && i < intentos) { await esperar(i * 3000); continue; }
                 const errTxt = await res.text().catch(() => '');
                 throw new Error(`SendGrid /v3/messages HTTP ${res.status} ${errTxt}`);
             } catch (err) {
@@ -521,18 +608,14 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         const endIso = new Date(endMs).toISOString().slice(0, 19) + 'Z';
         const query = `last_event_time BETWEEN TIMESTAMP "${startIso}" AND TIMESTAMP "${endIso}"${extraFilter}`;
         const url = `https://api.sendgrid.com/v3/messages?limit=1000&query=${encodeURIComponent(query)}`;
-
         const json = await sgActivityFetch(url);
         const msgs = Array.isArray(json.messages) ? json.messages : [];
-        for (const msg of msgs) {
-            if (msg.msg_id) msgMap.set(msg.msg_id, msg);
-        }
+        for (const msg of msgs) if (msg.msg_id) msgMap.set(msg.msg_id, msg);
 
         if (msgs.length >= 1000) {
             const spanSec = Math.floor((endMs - startMs) / 1000);
             if (spanSec > 1) {
-                const midSec = Math.floor((startMs + endMs) / 2000);
-                const midMs = midSec * 1000;
+                const midMs = Math.floor((startMs + endMs) / 2000) * 1000;
                 await fetchWindow(startMs, midMs, extraFilter);
                 await fetchWindow(midMs, endMs, extraFilter);
             } else if (!extraFilter) {
@@ -554,28 +637,45 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
     }
     console.log(`${nombreCuenta} mensajes recuperados por actividad: ${msgMap.size}`);
 
-    const unresolved = [];
+    const { emailToSource, sourceCounts } = await sgSourcesPromise;
+    for (const [src, cnt] of Object.entries(sourceCounts)) {
+        porSource[src] = { TotalLeads: cnt, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+    }
 
+    const unresolved = [];
     for (const msg of msgMap.values()) {
         const dom = extraerDominioEmail(msg.from_email);
         const dRow = asegurarDom(dom) || (porDominio.Unknown = porDominio.Unknown || { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 });
         const st = String(msg.status || '').toLowerCase();
+        const toEm = String(msg.to_email || '').trim().toLowerCase();
 
-        if (st === 'delivered') {
-            dRow.Delivered += 1;
-        } else if (st === 'not_delivered') {
-            const toEm = String(msg.to_email || '').trim().toLowerCase();
-            if (bouncedEmails.has(toEm)) {
-                dRow.HardBounce += 1;
-            } else if (blockedEmails.has(toEm)) {
-                dRow.SoftBounce += 1;
-            } else {
-                unresolved.push({ msgId: msg.msg_id, dom: dom || 'Unknown' });
-            }
+        if (st === 'delivered') dRow.Delivered += 1;
+        else if (st === 'not_delivered') {
+            if (bouncedEmails.has(toEm)) dRow.HardBounce += 1;
+            else if (blockedEmails.has(toEm)) dRow.SoftBounce += 1;
+            else unresolved.push({ msgId: msg.msg_id, dom: dom || 'Unknown' });
         }
 
-        dRow.Open += Number(msg.opens_count || 0);
-        dRow.Click += Number(msg.clicks_count || 0);
+        const opens = Number(msg.opens_count || 0);
+        const clicks = Number(msg.clicks_count || 0);
+        dRow.Open += opens;
+        dRow.Click += clicks;
+
+        const srcName = emailToSource.get(toEm);
+        if (srcName) {
+            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
+            if (st === 'delivered') sr.Emailed += 1;
+            sr.Opened += opens;
+            sr.Clicked += clicks;
+        }
+    }
+
+    for (const em of unsubEmails) {
+        const srcName = emailToSource.get(em);
+        if (srcName) {
+            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
+            sr.Unsub += 1;
+        }
     }
 
     for (let i = 0; i < unresolved.length; i++) {
@@ -593,7 +693,7 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         dRow.SoftBounce += 1;
     }
 
-    return porDominio;
+    return { porDominio, porSource };
 }
 
 // =======================================================
@@ -602,16 +702,12 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
 function distribuirSoftBounce(mapa, softBounceTotal) {
     const activeEntries = Object.entries(mapa || {});
     if (softBounceTotal <= 0 || activeEntries.length === 0) return;
-    if (activeEntries.length === 1) {
-        activeEntries[0][1].SoftBounce += softBounceTotal;
-        return;
-    }
+    if (activeEntries.length === 1) { activeEntries[0][1].SoftBounce += softBounceTotal; return; }
     const totDeliv = activeEntries.reduce((a, [, v]) => a + (v.Delivered || 0), 0);
     let rem = softBounceTotal;
     activeEntries.forEach(([, v], idx) => {
-        if (idx === activeEntries.length - 1) {
-            v.SoftBounce += rem;
-        } else {
+        if (idx === activeEntries.length - 1) v.SoftBounce += rem;
+        else {
             const part = totDeliv > 0 ? Math.round((v.Delivered / totDeliv) * softBounceTotal) : Math.floor(softBounceTotal / activeEntries.length);
             v.SoftBounce += part;
             rem -= part;
@@ -621,13 +717,9 @@ function distribuirSoftBounce(mapa, softBounceTotal) {
 
 async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, codeToBrand = {}, softBounceTotal = 0) {
     const headers = { Authorization: `Bearer ${apiKey}` };
-    const porBrand = {};
-    const porCampaign = {};
-    const campDomMap = {};
-    const porCampaignDom = {};
+    const porBrand = {}, porCampaign = {}, campDomMap = {}, porCampaignDom = {};
     const targetMs = Date.parse(`${fechaStr}T12:00:00Z`);
 
-    // Mapa sender_id -> dominio desde Marketing Senders y Verified Senders
     const senderIdToDom = {};
     try {
         const [rMs, rVs] = await Promise.all([
@@ -644,9 +736,7 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
         if (rVs && rVs.ok) {
             const vs = await rVs.json().catch(() => ({}));
             for (const s of (vs.results || [])) {
-                if (s.id != null && s.from_email && !senderIdToDom[String(s.id)]) {
-                    senderIdToDom[String(s.id)] = extraerDominioEmail(s.from_email);
-                }
+                if (s.id != null && s.from_email && !senderIdToDom[String(s.id)]) senderIdToDom[String(s.id)] = extraerDominioEmail(s.from_email);
             }
         }
     } catch {}
@@ -670,15 +760,11 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
 
     for (const ss of candidatos) {
         try {
-            const stRes = await fetch(
-                `https://api.sendgrid.com/v3/marketing/stats/singlesends/${ss.id}?aggregated_by=day&start_date=${fechaStr}&end_date=${fechaStr}`,
-                { headers, signal: AbortSignal.timeout(15000) }
-            );
+            const stRes = await fetch(`https://api.sendgrid.com/v3/marketing/stats/singlesends/${ss.id}?aggregated_by=day&start_date=${fechaStr}&end_date=${fechaStr}`, { headers, signal: AbortSignal.timeout(15000) });
             if (!stRes.ok) continue;
             const stJson = await stRes.json();
-            const results = Array.isArray(stJson.results) ? stJson.results : [];
             let deliv = 0, hard = 0, opens = 0, clicks = 0;
-            for (const r of results) {
+            for (const r of (Array.isArray(stJson.results) ? stJson.results : [])) {
                 const m = r.stats || {};
                 deliv += Number(m.delivered || 0);
                 hard += Number(m.bounces || 0) + Number(m.invalid_emails || 0) + Number(m.bounce_drops || 0);
@@ -689,25 +775,14 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
                 const cid = limpiarCid(ss.name || ss.id) || String(ss.id);
                 const brand = resolverBrandPorTitulo(cid, codeToBrand);
                 if (!porBrand[brand]) porBrand[brand] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-                porBrand[brand].Delivered += deliv;
-                porBrand[brand].HardBounce += hard;
-                porBrand[brand].Open += opens;
-                porBrand[brand].Click += clicks;
-
+                porBrand[brand].Delivered += deliv; porBrand[brand].HardBounce += hard; porBrand[brand].Open += opens; porBrand[brand].Click += clicks;
                 if (!porCampaign[cid]) porCampaign[cid] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-                porCampaign[cid].Delivered += deliv;
-                porCampaign[cid].HardBounce += hard;
-                porCampaign[cid].Open += opens;
-                porCampaign[cid].Click += clicks;
+                porCampaign[cid].Delivered += deliv; porCampaign[cid].HardBounce += hard; porCampaign[cid].Open += opens; porCampaign[cid].Click += clicks;
 
-                // Resolver Domain / Subdomain del Single Send via email_config.sender_id
                 let sid = ss.email_config?.sender_id;
                 if (sid == null) {
                     const det = await fetch(`https://api.sendgrid.com/v3/marketing/singlesends/${ss.id}`, { headers, signal: AbortSignal.timeout(12000) }).catch(() => null);
-                    if (det && det.ok) {
-                        const dj = await det.json().catch(() => ({}));
-                        sid = dj.email_config?.sender_id;
-                    }
+                    if (det && det.ok) sid = (await det.json().catch(() => ({}))).email_config?.sender_id;
                 }
                 if (sid != null) {
                     let dom = senderIdToDom[String(sid)];
@@ -722,21 +797,16 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
                     if (dom && dom !== 'Unknown') {
                         if (!campDomMap[cid]) campDomMap[cid] = {};
                         const dw = campDomMap[cid][dom] || (campDomMap[cid][dom] = { deliv: 0, clicks: 0 });
-                        dw.deliv += deliv;
-                        dw.clicks += clicks;
+                        dw.deliv += deliv; dw.clicks += clicks;
                     }
                 }
             }
         } catch {}
     }
 
-    for (const [ct, dm] of Object.entries(campDomMap)) {
-        porCampaignDom[ct] = formatCampDomains(dm);
-    }
-
+    for (const [ct, dm] of Object.entries(campDomMap)) porCampaignDom[ct] = formatCampDomains(dm);
     distribuirSoftBounce(porBrand, softBounceTotal);
     distribuirSoftBounce(porCampaign, softBounceTotal);
-
     console.log(`${nombreCuenta} Single Sends -> brands: ${Object.keys(porBrand).length} | campaign C_IDs: ${Object.keys(porCampaign).length}`);
     return { porBrand, porCampaign, porCampaignDom };
 }
@@ -747,18 +817,11 @@ async function procesarSendgridBrandsYCampaigns(nombreCuenta, apiKey, fechaStr, 
 async function obtenerEstadosCloudflare(urlBase, fechaStr) {
     const porCuenta = { MLJ1: {}, MLJ2: {}, MLJ_SH: {} };
     if (!urlBase || !urlBase.startsWith('http') || !geoip) return porCuenta;
-
     const sep = urlBase.includes('?') ? '&' : '?';
-    const res = await fetch(`${urlBase}${sep}fecha=${fechaStr}`, {
-        headers: { 'User-Agent': 'Mozilla/5.0' },
-        signal: AbortSignal.timeout(15000)
-    });
+    const res = await fetch(`${urlBase}${sep}fecha=${fechaStr}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const json = await res.json();
-    const clics = json.clics || [];
+    const clics = (await res.json()).clics || [];
     console.log(`Cloudflare D1 clics encontrados para ${fechaStr}: ${clics.length}`);
-
     for (const c of clics) {
         if (c.fecha !== fechaStr || !c.ip || Number(c.campaign_id || 0) === 0) continue;
         const geo = geoip.lookup(c.ip);
@@ -773,71 +836,61 @@ async function obtenerEstadosCloudflare(urlBase, fechaStr) {
 }
 
 // =======================================================
-// 4. GUARDAR CSVs:
-//    A) {año}/maildata/maildata_{mes}/{dia}.csv
-//    B) {año}/ESP - IP Breakdown/{Mes}/{dia}.csv
-//    C) {año}/ESP-Brand/{Mes}/{dia_2_digitos}.csv
-//    D) {año}/ESP - Campaign/{Mes}/{dia_2_digitos}.csv
+// 4. GUARDAR CSVs: maildata, ESP - IP Breakdown, ESP-Brand, ESP - Campaign, ESP - Segment
 // =======================================================
 const pct = (n, d) => (d > 0 ? ((n / d) * 100).toFixed(2) + '%' : '0.00%');
-
-function formatEstados(mapa) {
+const formatEstados = (mapa) => {
     const items = Object.entries(mapa || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
     return items.length ? items.map(([k, v]) => `${k}: ${v}`).join(' | ') : '';
-}
-
-function csvCell(v) {
-    const s = String(v ?? '');
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-function filaCSV(esp, domain, m, usStates = '') {
-    return [
-        esp, domain,
-        m.Delivered, m.SoftBounce, m.HardBounce,
-        m.Open, pct(m.Open, m.Delivered),
-        m.Click, pct(m.Click, m.Open), pct(m.Click, m.Delivered),
-        m.Complaint, m.UnsubBlocked,
-        '', '', '', usStates, ''
-    ].map(csvCell).join(',');
-}
+};
+const csvCell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const filaCSV = (esp, domain, m, usStates = '') => [
+    esp, domain, m.Delivered, m.SoftBounce, m.HardBounce, m.Open, pct(m.Open, m.Delivered),
+    m.Click, pct(m.Click, m.Open), pct(m.Click, m.Delivered), m.Complaint, m.UnsubBlocked,
+    '', '', '', usStates, ''
+].map(csvCell).join(',');
 
 function sumarBloque(porISP) {
     const tot = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0, Complaint: 0, UnsubBlocked: 0 };
-    for (const m of Object.values(porISP)) {
-        for (const k of Object.keys(tot)) tot[k] += m[k];
-    }
+    for (const m of Object.values(porISP)) for (const k of Object.keys(tot)) tot[k] += m[k];
     return tot;
 }
-
 function sumarBloqueMapa(porClave) {
     const tot = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
-    for (const m of Object.values(porClave || {})) {
-        for (const k of Object.keys(tot)) tot[k] += (m[k] || 0);
-    }
+    for (const m of Object.values(porClave || {})) for (const k of Object.keys(tot)) tot[k] += (m[k] || 0);
     return tot;
 }
-
 function filaBreakdownCSV(nombre, m, extra = null) {
     const vol = (m.Delivered || 0) + (m.SoftBounce || 0) + (m.HardBounce || 0);
     const cols = [nombre, vol, m.Delivered || 0, m.SoftBounce || 0, m.HardBounce || 0, m.Open || 0, m.Click || 0];
     if (extra !== null) cols.push(extra);
     return cols.map(csvCell).join(',');
 }
-
 function guardarBreakdownCSV(rutaArchivo, header, bloques, withDomainCol = false) {
     const lineas = [header];
     for (const blk of bloques) {
-        const tot = sumarBloqueMapa(blk.mapa);
-        lineas.push(filaBreakdownCSV(blk.nombre, tot, withDomainCol ? '' : null));
+        lineas.push(filaBreakdownCSV(blk.nombre, sumarBloqueMapa(blk.mapa), withDomainCol ? '' : null));
         const entries = Object.entries(blk.mapa || {}).sort((a, b) => {
             const va = (a[1].Delivered || 0) + (a[1].SoftBounce || 0) + (a[1].HardBounce || 0);
             const vb = (b[1].Delivered || 0) + (b[1].SoftBounce || 0) + (b[1].HardBounce || 0);
             return vb - va || a[0].localeCompare(b[0]);
         });
         for (const [clave, metrics] of entries) {
-            const domExtra = withDomainCol ? ((blk.doms && blk.doms[clave]) || '') : null;
-            lineas.push(filaBreakdownCSV(clave, metrics, domExtra));
+            lineas.push(filaBreakdownCSV(clave, metrics, withDomainCol ? ((blk.doms && blk.doms[clave]) || '') : null));
+        }
+    }
+    fs.mkdirSync(path.dirname(rutaArchivo), { recursive: true });
+    fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
+}
+function guardarSegmentCSV(rutaArchivo, bloques) {
+    const lineas = ['ESP/Source,Total leads,Emailed,Opened,Clicked,Unsub'];
+    for (const blk of bloques) {
+        const tot = { TotalLeads: 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+        for (const m of Object.values(blk.mapa || {})) for (const k of Object.keys(tot)) tot[k] += (m[k] || 0);
+        lineas.push([blk.nombre, tot.TotalLeads, tot.Emailed, tot.Opened, tot.Clicked, tot.Unsub].map(csvCell).join(','));
+        const entries = Object.entries(blk.mapa || {}).sort((a, b) => (b[1].TotalLeads - a[1].TotalLeads) || (b[1].Emailed - a[1].Emailed) || a[0].localeCompare(b[0]));
+        for (const [src, m] of entries) {
+            lineas.push([src, m.TotalLeads || 0, m.Emailed || 0, m.Opened || 0, m.Clicked || 0, m.Unsub || 0].map(csvCell).join(','));
         }
     }
     fs.mkdirSync(path.dirname(rutaArchivo), { recursive: true });
@@ -855,45 +908,27 @@ async function main() {
     const codeToBrand = cargarMapaCodigos(anioNum, mesNum);
 
     const webhookUrl = process.env.CLOUDFLARE_WEBHOOK_URL || process.env.GODADDY_WEBHOOK_URL;
-    const gd = await obtenerEstadosCloudflare(webhookUrl, fechaStr)
-        .catch(e => { console.error('Cloudflare D1:', e.message); return {}; });
+    const gd = await obtenerEstadosCloudflare(webhookUrl, fechaStr).catch(e => { console.error('Cloudflare D1:', e.message); return {}; });
 
-    const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {}, porCampaignDom: {} });
+    const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {}, porCampaignDom: {}, porSource: {} });
     const mlj1Res = (process.env.MJ_KEY_1 && process.env.MJ_SECRET_1)
-        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return mljDef(); })
-        : mljDef();
+        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return mljDef(); }) : mljDef();
     const mlj2Res = (process.env.MJ_KEY_2 && process.env.MJ_SECRET_2)
-        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand).catch(e => { console.error('MLJ2:', e.message); return mljDef(); })
-        : mljDef();
+        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand).catch(e => { console.error('MLJ2:', e.message); return mljDef(); }) : mljDef();
     const mlj3Res = (process.env.MJ_KEY_3 && process.env.MJ_SECRET_3)
-        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand).catch(e => { console.error('MLJ_SH:', e.message); return mljDef(); })
-        : mljDef();
+        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand).catch(e => { console.error('MLJ_SH:', e.message); return mljDef(); }) : mljDef();
 
-    const seg1 = process.env.SG_KEY_1
-        ? await procesarSendgrid(process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; })
-        : { porISP: nuevoMapaISPs(), estados: {} };
-    const seg2 = process.env.SG_KEY_2
-        ? await procesarSendgrid(process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; })
-        : { porISP: nuevoMapaISPs(), estados: {} };
+    const seg1 = process.env.SG_KEY_1 ? await procesarSendgrid(process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; }) : { porISP: nuevoMapaISPs(), estados: {} };
+    const seg2 = process.env.SG_KEY_2 ? await procesarSendgrid(process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; }) : { porISP: nuevoMapaISPs(), estados: {} };
 
-    // A) CSV diario por ISP (maildata)
-    const lineas = [];
-    lineas.push(',,,,,,,,,,,,,,,,');
-    lineas.push(`,,,,,,,,,,,,,,,Date From:,${fechaCorta}`);
-    lineas.push(`,,,,,,,,,,,,,,,Date To:,${fechaCorta}`);
-    lineas.push(',,,,,,,,,,,,,,,← Change dates to refresh the report,');
-    lineas.push('ESP,Domain,Delivered,Soft Bounce,Hard Bounce,Open,Open Rate,Click,Click-to-open Rate,Click Rate,Complaint,Unsubscribe/Blocked,Registration,Players,Throttling (emails per domain per hour),US States,');
-
-    const grandTotal = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0, Complaint: 0, UnsubBlocked: 0 };
-    const grandStates = {};
+    const lineas = [',,,,,,,,,,,,,,,,', `,,,,,,,,,,,,,,,Date From:,${fechaCorta}`, `,,,,,,,,,,,,,,,Date To:,${fechaCorta}`, ',,,,,,,,,,,,,,,← Change dates to refresh the report,', 'ESP,Domain,Delivered,Soft Bounce,Hard Bounce,Open,Open Rate,Click,Click-to-open Rate,Click Rate,Complaint,Unsubscribe/Blocked,Registration,Players,Throttling (emails per domain per hour),US States,'];
+    const grandTotal = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0, Complaint: 0, UnsubBlocked: 0 }, grandStates = {};
 
     function agregarBloque(tituloESP, subBloques, ordenISPs) {
         lineas.push(`${tituloESP},,,,,,,,,,,,,,,,`);
         for (const b of subBloques) {
             lineas.push(`${b.label},,,,,,,,,,,,,,,,`);
-            for (const isp of ordenISPs) {
-                lineas.push(filaCSV('', isp, b.porISP[isp]));
-            }
+            for (const isp of ordenISPs) lineas.push(filaCSV('', isp, b.porISP[isp]));
             const tot = sumarBloque(b.porISP);
             for (const k of Object.keys(grandTotal)) grandTotal[k] += tot[k];
             for (const [st, cnt] of Object.entries(b.estados || {})) grandStates[st] = (grandStates[st] || 0) + cnt;
@@ -907,12 +942,10 @@ async function main() {
         { label: 'IP 2', porISP: mlj2Res.porISP, estados: gd.MLJ2 || {} },
         { label: 'IP 3 / SH', porISP: mlj3Res.porISP, estados: gd.MLJ_SH || {} },
     ], ISPS_MLJ);
-
     agregarBloque('SEG (Sendgrid)', [
         { label: 'IP 1', porISP: seg1.porISP, estados: seg1.estados },
         { label: 'IP 2 / SH', porISP: seg2.porISP, estados: seg2.estados },
     ], ISPS_SEG);
-
     lineas.push(filaCSV('GRAND TOTAL', '', grandTotal, formatEstados(grandStates)));
 
     const carpetaDestino = path.join(String(anioNum), 'maildata', `maildata_${MESES_CARPETA[mesNum - 1]}`);
@@ -921,24 +954,14 @@ async function main() {
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
     console.log(`CSV de AYER guardado en: ${rutaArchivo}`);
 
-    // B) CSVs Breakdown por Dominio, Brand y Campaign C_ID (con su Dominio)
-    const seg1Soft = sumarBloque(seg1.porISP).SoftBounce;
-    const seg2Soft = sumarBloque(seg2.porISP).SoftBounce;
-    const sgBCDef = () => ({ porBrand: {}, porCampaign: {}, porCampaignDom: {} });
+    const seg1Soft = sumarBloque(seg1.porISP).SoftBounce, seg2Soft = sumarBloque(seg2.porISP).SoftBounce;
+    const sgDomDef = () => ({ porDominio: {}, porSource: {} }), sgBCDef = () => ({ porBrand: {}, porCampaign: {}, porCampaignDom: {} });
 
     const [segDom1, segDom2, segBC1, segBC2] = await Promise.all([
-        process.env.SG_KEY_1
-            ? procesarSendgridDominios('SEG1', process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1 Dominios:', e.message); return {}; })
-            : Promise.resolve({}),
-        process.env.SG_KEY_2
-            ? procesarSendgridDominios('SEG2', process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2 Dominios:', e.message); return {}; })
-            : Promise.resolve({}),
-        process.env.SG_KEY_1
-            ? procesarSendgridBrandsYCampaigns('SEG1', process.env.SG_KEY_1, fechaStr, codeToBrand, seg1Soft).catch(e => { console.error('SEG1 Brands/Camps:', e.message); return sgBCDef(); })
-            : Promise.resolve(sgBCDef()),
-        process.env.SG_KEY_2
-            ? procesarSendgridBrandsYCampaigns('SEG2', process.env.SG_KEY_2, fechaStr, codeToBrand, seg2Soft).catch(e => { console.error('SEG2 Brands/Camps:', e.message); return sgBCDef(); })
-            : Promise.resolve(sgBCDef())
+        process.env.SG_KEY_1 ? procesarSendgridDominios('SEG1', process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
+        process.env.SG_KEY_2 ? procesarSendgridDominios('SEG2', process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
+        process.env.SG_KEY_1 ? procesarSendgridBrandsYCampaigns('SEG1', process.env.SG_KEY_1, fechaStr, codeToBrand, seg1Soft).catch(e => { console.error('SEG1 Brands/Camps:', e.message); return sgBCDef(); }) : Promise.resolve(sgBCDef()),
+        process.env.SG_KEY_2 ? procesarSendgridBrandsYCampaigns('SEG2', process.env.SG_KEY_2, fechaStr, codeToBrand, seg2Soft).catch(e => { console.error('SEG2 Brands/Camps:', e.message); return sgBCDef(); }) : Promise.resolve(sgBCDef())
     ]);
 
     const rutaBreakdownDom = path.join(String(anioNum), 'ESP - IP Breakdown', MESES_CARPETA_CAP[mesNum - 1], `${diaNum}.csv`);
@@ -946,8 +969,8 @@ async function main() {
         { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porDominio },
         { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porDominio },
         { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porDominio },
-        { nombre: 'SEG (Sendgrid) IP 1', mapa: segDom1 },
-        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segDom2 }
+        { nombre: 'SEG (Sendgrid) IP 1', mapa: segDom1.porDominio },
+        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segDom2.porDominio }
     ]);
     console.log(`CSV Breakdown por dominio guardado en: ${rutaBreakdownDom}`);
 
@@ -970,6 +993,16 @@ async function main() {
         { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segBC2.porCampaign, doms: segBC2.porCampaignDom }
     ], true);
     console.log(`CSV Breakdown por Campaign C_ID + Domain guardado en: ${rutaBreakdownCampaign}`);
+
+    const rutaSegment = path.join(String(anioNum), 'ESP - Segment', MESES_CARPETA_CAP[mesNum - 1], `${diaNum}.csv`);
+    guardarSegmentCSV(rutaSegment, [
+        { nombre: 'MLJ (Mailjet) IP 1', mapa: mlj1Res.porSource },
+        { nombre: 'MLJ (Mailjet) IP 2', mapa: mlj2Res.porSource },
+        { nombre: 'MLJ (Mailjet) IP 3 / SH', mapa: mlj3Res.porSource },
+        { nombre: 'SEG (Sendgrid) IP 1', mapa: segDom1.porSource },
+        { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segDom2.porSource }
+    ]);
+    console.log(`CSV Segments (Source) guardado en: ${rutaSegment}`);
 }
 
 main();
