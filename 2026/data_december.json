@@ -2,7 +2,7 @@
   "month": "December",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 21,
+  "days_elapsed": 22,
   "kpis": {
     "budget": 934,
     "signups": 450,
@@ -16,12 +16,12 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 632.73,
-    "signups": 119,
+    "budget": 662.86,
+    "signups": 130,
     "users": 8,
     "revenue": 865.0,
-    "profit": 232.27,
-    "s2p_ratio": "1:14"
+    "profit": 202.14,
+    "s2p_ratio": "1:16"
   },
   "advertisers_mtd": [
     {
@@ -68,10 +68,10 @@
     },
     {
       "advertiser": "GameTime Digital",
-      "signups": 60,
+      "signups": 71,
       "users": 7,
       "revenue": 715.0,
-      "s2p": "1:8"
+      "s2p": "1:10"
     },
     {
       "advertiser": "CoinsRoyale",
@@ -243,10 +243,10 @@
     {
       "brand": "LavishLuck",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 15,
+      "signups": 16,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:15"
+      "s2p": "0:16"
     },
     {
       "brand": "FieryPlay Casino",
@@ -267,10 +267,10 @@
     {
       "brand": "LuckyBunny",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 2,
+      "signups": 5,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:2"
+      "s2p": "0:5"
     },
     {
       "brand": "pulsz",
@@ -299,10 +299,10 @@
     {
       "brand": "Rolla",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 12,
+      "signups": 13,
       "users": 1,
       "revenue": 125.0,
-      "s2p": "1:12"
+      "s2p": "1:13"
     },
     {
       "brand": "Smash Casino",
@@ -331,10 +331,10 @@
     {
       "brand": "Sweet Sweep",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 8,
+      "signups": 10,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:8"
+      "s2p": "0:10"
     },
     {
       "brand": "mcluck",
@@ -387,10 +387,18 @@
     {
       "brand": "Rolling Riches",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 1,
+      "signups": 4,
       "users": 1,
       "revenue": 150.0,
-      "s2p": "1:1"
+      "s2p": "1:4"
+    },
+    {
+      "brand": "CardCrush",
+      "advertiser": "GAMETIME DIGITAL",
+      "signups": 1,
+      "users": 0,
+      "revenue": 0.0,
+      "s2p": "0:1"
     }
   ],
   "esp_mtd_totals": [
@@ -574,7 +582,7 @@
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Rolla",
-      "signups": 7,
+      "signups": 8,
       "ftds": 0,
       "c_id": "SEG1812ROLL"
     },
@@ -590,9 +598,17 @@
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "B2S",
       "brand": "spinblitz",
-      "signups": 2,
+      "signups": 1,
       "ftds": 0,
-      "c_id": "SEGSH1712TEST"
+      "c_id": "SEGSH1712TEST_A1234"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+      "advertiser": "B2S",
+      "brand": "spinblitz",
+      "signups": 1,
+      "ftds": 0,
+      "c_id": "SEGSH1712TEST_J1234"
     },
     {
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -713,7 +729,7 @@
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 50,
+      "signups": 51,
       "ftds": 5,
       "c_id": "",
       "is_total": true
@@ -731,7 +747,7 @@
       "esp_ip": "OVERALL GRAND TOTAL",
       "advertiser": "",
       "brand": "",
-      "signups": 98,
+      "signups": 99,
       "ftds": 6,
       "c_id": "",
       "is_total": true,
@@ -920,7 +936,7 @@
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Rolla",
-        "signups": 7,
+        "signups": 8,
         "ftds": 0,
         "c_id": "SEG1812ROLL"
       },
@@ -936,9 +952,17 @@
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "B2S",
         "brand": "spinblitz",
-        "signups": 2,
+        "signups": 1,
         "ftds": 0,
-        "c_id": "SEGSH1712TEST"
+        "c_id": "SEGSH1712TEST_A1234"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "B2S",
+        "brand": "spinblitz",
+        "signups": 1,
+        "ftds": 0,
+        "c_id": "SEGSH1712TEST_J1234"
       },
       {
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -1059,7 +1083,7 @@
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 50,
+        "signups": 51,
         "ftds": 5,
         "c_id": "",
         "is_total": true
@@ -1077,7 +1101,7 @@
         "esp_ip": "OVERALL GRAND TOTAL",
         "advertiser": "",
         "brand": "",
-        "signups": 98,
+        "signups": 99,
         "ftds": 6,
         "c_id": "",
         "is_total": true,
@@ -1085,13 +1109,13 @@
       }
     ],
     "overall": {
-      "signups": 98,
+      "signups": 99,
       "ftds": 6
     }
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 119,
+      "signups": 130,
       "users": 8
     },
     "jessie": {
@@ -1150,9 +1174,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 60,
+        "andrea": 71,
         "jessie": 0,
-        "total": 60
+        "total": 71
       },
       "LuckyBunny direct": {
         "andrea": 16,
@@ -2914,9 +2938,17 @@
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
           "advertiser": "B2S",
           "brand": "spinblitz",
-          "signups": 2,
+          "signups": 1,
           "ftds": 0,
-          "c_id": "SEGSH1712TEST"
+          "c_id": "SEGSH1712TEST_A1234"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "B2S",
+          "brand": "spinblitz",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGSH1712TEST_J1234"
         },
         {
           "esp_ip": "SEG (Sendgrid) IP 2 / SH",
@@ -3143,6 +3175,88 @@
       ],
       "esp_ip_summary": {
         "signups": 2,
+        "ftds": 0
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 30.13,
+      "signups": 11,
+      "users": 0,
+      "revenue": 0.0,
+      "profit": -30.13,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 11,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "Rolling Riches": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Rolla": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "CardCrush": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LavishLuck": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Sweet Sweep": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 11,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 0,
+          "users": 0
+        }
+      },
+      "esp_ip_breakdown": [
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Rolla",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEG1812ROLL"
+        }
+      ],
+      "esp_ip_summary": {
+        "signups": 1,
         "ftds": 0
       }
     }
