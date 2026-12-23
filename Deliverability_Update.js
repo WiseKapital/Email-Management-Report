@@ -92,6 +92,7 @@ const cleanSourceVal = (v) => {
     const s = String(v ?? '').trim();
     return (!s || s.toLowerCase() === 'null') ? '' : s;
 };
+const nuevoSourceRow = (totalLeads = 0) => ({ TotalLeads: totalLeads, Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 });
 
 // =======================================================
 // 0. MAPA ÚNICO DE CÓDIGOS DE CAMPAÑA -> BRAND (RAÍZ)
@@ -254,7 +255,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
 
     const { emailToSource, sourceCounts } = await obtenerSourcesMailjet(nombreCuenta, headers);
     for (const [src, cnt] of Object.entries(sourceCounts)) {
-        porSource[src] = { TotalLeads: cnt, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+        porSource[src] = nuevoSourceRow(cnt);
     }
 
     const senderMap = {};
@@ -365,11 +366,12 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
 
         const srcName = emailToSource.get(emailLower);
         if (srcName) {
-            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
-            if (delivered) sr.Emailed += 1;
-            if (opened) sr.Opened += 1;
-            if (clicked) sr.Clicked += 1;
-            if (unsub) sr.Unsub += 1;
+            const sr = porSource[srcName] || (porSource[srcName] = nuevoSourceRow(sourceCounts[srcName] || 0));
+            if (delivered) sr.Delivered += 1;
+            if (soft) sr.SoftBounce += 1;
+            if (hard) sr.HardBounce += 1;
+            if (opened) sr.Open += 1;
+            if (clicked) sr.Click += 1;
         }
 
         if (domRemitente && domRemitente !== 'Unknown') {
@@ -560,11 +562,10 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         return set;
     }
 
-    const [bouncedEmails, invalidEmails, blockedEmails, unsubEmails] = await Promise.all([
+    const [bouncedEmails, invalidEmails, blockedEmails] = await Promise.all([
         fetchSuppresions('bounces'),
         fetchSuppresions('invalid_emails'),
-        fetchSuppresions('blocks'),
-        fetchSuppresions('unsubscribes')
+        fetchSuppresions('blocks')
     ]);
     for (const em of invalidEmails) bouncedEmails.add(em);
 
@@ -639,8 +640,9 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
 
     const { emailToSource, sourceCounts } = await sgSourcesPromise;
     for (const [src, cnt] of Object.entries(sourceCounts)) {
-        porSource[src] = { TotalLeads: cnt, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+        porSource[src] = nuevoSourceRow(cnt);
     }
+    const asegurarSrc = (src) => src ? (porSource[src] || (porSource[src] = nuevoSourceRow(sourceCounts[src] || 0))) : null;
 
     const unresolved = [];
     for (const msg of msgMap.values()) {
@@ -648,49 +650,54 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
         const dRow = asegurarDom(dom) || (porDominio.Unknown = porDominio.Unknown || { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 });
         const st = String(msg.status || '').toLowerCase();
         const toEm = String(msg.to_email || '').trim().toLowerCase();
+        const srcName = emailToSource.get(toEm) || '';
+        const sr = asegurarSrc(srcName);
 
-        if (st === 'delivered') dRow.Delivered += 1;
-        else if (st === 'not_delivered') {
-            if (bouncedEmails.has(toEm)) dRow.HardBounce += 1;
-            else if (blockedEmails.has(toEm)) dRow.SoftBounce += 1;
-            else unresolved.push({ msgId: msg.msg_id, dom: dom || 'Unknown' });
+        if (st === 'delivered') {
+            dRow.Delivered += 1;
+            if (sr) sr.Delivered += 1;
+        } else if (st === 'not_delivered') {
+            if (bouncedEmails.has(toEm)) {
+                dRow.HardBounce += 1;
+                if (sr) sr.HardBounce += 1;
+            } else if (blockedEmails.has(toEm)) {
+                dRow.SoftBounce += 1;
+                if (sr) sr.SoftBounce += 1;
+            } else {
+                unresolved.push({ msgId: msg.msg_id, dom: dom || 'Unknown', src: srcName });
+            }
         }
 
         const opens = Number(msg.opens_count || 0);
         const clicks = Number(msg.clicks_count || 0);
         dRow.Open += opens;
         dRow.Click += clicks;
-
-        const srcName = emailToSource.get(toEm);
-        if (srcName) {
-            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
-            if (st === 'delivered') sr.Emailed += 1;
-            sr.Opened += opens;
-            sr.Clicked += clicks;
-        }
-    }
-
-    for (const em of unsubEmails) {
-        const srcName = emailToSource.get(em);
-        if (srcName) {
-            const sr = porSource[srcName] || (porSource[srcName] = { TotalLeads: sourceCounts[srcName] || 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 });
-            sr.Unsub += 1;
+        if (sr) {
+            sr.Open += opens;
+            sr.Click += clicks;
         }
     }
 
     for (let i = 0; i < unresolved.length; i++) {
-        const { msgId, dom } = unresolved[i];
+        const { msgId, dom, src } = unresolved[i];
         const dRow = porDominio[dom] || (porDominio[dom] = { Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 });
+        const sr = asegurarSrc(src);
         if (i < 15 && msgId) {
             try {
                 const detail = await sgActivityFetch(`https://api.sendgrid.com/v3/messages/${encodeURIComponent(msgId)}`);
                 const evs = Array.isArray(detail.events) ? detail.events.map(e => String(e.event_name || '').toLowerCase()) : [];
-                if (evs.includes('bounce') || evs.includes('dropped')) dRow.HardBounce += 1;
-                else dRow.SoftBounce += 1;
+                if (evs.includes('bounce') || evs.includes('dropped')) {
+                    dRow.HardBounce += 1;
+                    if (sr) sr.HardBounce += 1;
+                } else {
+                    dRow.SoftBounce += 1;
+                    if (sr) sr.SoftBounce += 1;
+                }
                 continue;
             } catch {}
         }
         dRow.SoftBounce += 1;
+        if (sr) sr.SoftBounce += 1;
     }
 
     return { porDominio, porSource };
@@ -883,14 +890,20 @@ function guardarBreakdownCSV(rutaArchivo, header, bloques, withDomainCol = false
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
 }
 function guardarSegmentCSV(rutaArchivo, bloques) {
-    const lineas = ['ESP/Source,Total leads,Emailed,Opened,Clicked,Unsub'];
+    const lineas = ['ESP/Source,Total leads,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks'];
     for (const blk of bloques) {
-        const tot = { TotalLeads: 0, Emailed: 0, Opened: 0, Clicked: 0, Unsub: 0 };
+        const tot = { TotalLeads: 0, Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 };
         for (const m of Object.values(blk.mapa || {})) for (const k of Object.keys(tot)) tot[k] += (m[k] || 0);
-        lineas.push([blk.nombre, tot.TotalLeads, tot.Emailed, tot.Opened, tot.Clicked, tot.Unsub].map(csvCell).join(','));
-        const entries = Object.entries(blk.mapa || {}).sort((a, b) => (b[1].TotalLeads - a[1].TotalLeads) || (b[1].Emailed - a[1].Emailed) || a[0].localeCompare(b[0]));
+        const totVol = tot.Delivered + tot.SoftBounce + tot.HardBounce;
+        lineas.push([blk.nombre, tot.TotalLeads, totVol, tot.Delivered, tot.SoftBounce, tot.HardBounce, tot.Open, tot.Click].map(csvCell).join(','));
+        const entries = Object.entries(blk.mapa || {}).sort((a, b) => {
+            const va = (a[1].Delivered || 0) + (a[1].SoftBounce || 0) + (a[1].HardBounce || 0);
+            const vb = (b[1].Delivered || 0) + (b[1].SoftBounce || 0) + (b[1].HardBounce || 0);
+            return (b[1].TotalLeads - a[1].TotalLeads) || (vb - va) || a[0].localeCompare(b[0]);
+        });
         for (const [src, m] of entries) {
-            lineas.push([src, m.TotalLeads || 0, m.Emailed || 0, m.Opened || 0, m.Clicked || 0, m.Unsub || 0].map(csvCell).join(','));
+            const vol = (m.Delivered || 0) + (m.SoftBounce || 0) + (m.HardBounce || 0);
+            lineas.push([src, m.TotalLeads || 0, vol, m.Delivered || 0, m.SoftBounce || 0, m.HardBounce || 0, m.Open || 0, m.Click || 0].map(csvCell).join(','));
         }
     }
     fs.mkdirSync(path.dirname(rutaArchivo), { recursive: true });
