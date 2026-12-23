@@ -73,6 +73,11 @@ jobs:
             return out;
           }
 
+          function diasAtras(fechaStr) {
+            const hoyCol = new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+            return Math.round((Date.parse(`${hoyCol}T12:00:00Z`) - Date.parse(`${fechaStr}T12:00:00Z`)) / 86400000);
+          }
+
           function parseResetMs(h) {
             if (!h) return 0;
             const n = Number(h);
@@ -252,6 +257,10 @@ jobs:
             const porSource = {};
             for (const [src, cnt] of Object.entries(cache.sourceCounts)) porSource[src] = nuevoSourceRow(cnt);
             if (!cache.apiKey) return porSource;
+            if (diasAtras(fechaStr) > 3) {
+              console.log(`  [${nombre}] ${fechaStr}: omitido (fuera de retencion de 3 dias de SendGrid)`);
+              return porSource;
+            }
             const headers = { Authorization: `Bearer ${cache.apiKey}` };
             const [y, m, d] = fechaStr.split('-').map(Number);
             const fromMs = Date.UTC(y, m - 1, d, 5, 0, 0, 0);
@@ -390,7 +399,9 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- '*/ESP - Segment/'
+          for d in [0-9][0-9][0-9][0-9]/"ESP - Segment"; do
+            [ -d "$d" ] && git add -- "$d"
+          done
           git commit -m "Backfill ESP - Segment (${{ github.event.inputs.desde }} a ${{ github.event.inputs.hasta }}) [skip ci]" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase origin main || true
