@@ -2,7 +2,7 @@
   "month": "December",
   "year": 2026,
   "total_days_in_month": 31,
-  "days_elapsed": 22,
+  "days_elapsed": 23,
   "kpis": {
     "budget": 934,
     "signups": 450,
@@ -16,12 +16,12 @@
     "opened": 0,
     "clicked": 0,
     "unsub": 0,
-    "budget": 662.86,
-    "signups": 130,
+    "budget": 692.99,
+    "signups": 137,
     "users": 8,
     "revenue": 865.0,
-    "profit": 202.14,
-    "s2p_ratio": "1:16"
+    "profit": 172.01,
+    "s2p_ratio": "1:17"
   },
   "advertisers_mtd": [
     {
@@ -68,7 +68,7 @@
     },
     {
       "advertiser": "GameTime Digital",
-      "signups": 71,
+      "signups": 74,
       "users": 7,
       "revenue": 715.0,
       "s2p": "1:10"
@@ -131,10 +131,10 @@
     },
     {
       "advertiser": "SWEEPDREAMS",
-      "signups": 21,
+      "signups": 25,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:21"
+      "s2p": "0:25"
     },
     {
       "advertiser": "Pulsz",
@@ -179,10 +179,10 @@
     {
       "brand": "Big Pirates",
       "advertiser": "SWEEPDREAMS",
-      "signups": 21,
+      "signups": 25,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:21"
+      "s2p": "0:25"
     },
     {
       "brand": "Acebet",
@@ -267,10 +267,10 @@
     {
       "brand": "LuckyBunny",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 5,
+      "signups": 6,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:5"
+      "s2p": "0:6"
     },
     {
       "brand": "pulsz",
@@ -299,10 +299,10 @@
     {
       "brand": "Rolla",
       "advertiser": "GAMETIME DIGITAL",
-      "signups": 13,
+      "signups": 15,
       "users": 1,
       "revenue": 125.0,
-      "s2p": "1:13"
+      "s2p": "1:15"
     },
     {
       "brand": "Smash Casino",
@@ -433,6 +433,14 @@
       "signups": 1,
       "ftds": 0,
       "c_id": "MLJ11012LUCK"
+    },
+    {
+      "esp_ip": "MLJ (Mailjet) IP 1",
+      "advertiser": "GAMETIME DIGITAL",
+      "brand": "LuckyBunny",
+      "signups": 1,
+      "ftds": 0,
+      "c_id": "MLJ12212LUCK"
     },
     {
       "esp_ip": "MLJ (Mailjet) IP 2",
@@ -582,7 +590,7 @@
       "esp_ip": "SEG (Sendgrid) IP 1",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Rolla",
-      "signups": 8,
+      "signups": 9,
       "ftds": 0,
       "c_id": "SEG1812ROLL"
     },
@@ -646,7 +654,7 @@
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "GAMETIME DIGITAL",
       "brand": "Rolla",
-      "signups": 4,
+      "signups": 5,
       "ftds": 1,
       "c_id": "SEGSH1412ROLL"
     },
@@ -686,6 +694,14 @@
       "esp_ip": "SEG (Sendgrid) IP 2 / SH",
       "advertiser": "SWEEPDREAMS",
       "brand": "Big Pirates",
+      "signups": 4,
+      "ftds": 0,
+      "c_id": "SEGSH2212BIG"
+    },
+    {
+      "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+      "advertiser": "SWEEPDREAMS",
+      "brand": "Big Pirates",
       "signups": 3,
       "ftds": 0,
       "c_id": "SEGSH2611BIGa"
@@ -702,7 +718,7 @@
       "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 4,
+      "signups": 5,
       "ftds": 0,
       "c_id": "",
       "is_total": true
@@ -729,7 +745,7 @@
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
       "advertiser": "",
       "brand": "",
-      "signups": 51,
+      "signups": 52,
       "ftds": 5,
       "c_id": "",
       "is_total": true
@@ -738,7 +754,7 @@
       "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
       "advertiser": "",
       "brand": "",
-      "signups": 36,
+      "signups": 41,
       "ftds": 1,
       "c_id": "",
       "is_total": true
@@ -747,7 +763,7 @@
       "esp_ip": "OVERALL GRAND TOTAL",
       "advertiser": "",
       "brand": "",
-      "signups": 99,
+      "signups": 106,
       "ftds": 6,
       "c_id": "",
       "is_total": true,
@@ -787,6 +803,14 @@
         "signups": 1,
         "ftds": 0,
         "c_id": "MLJ11012LUCK"
+      },
+      {
+        "esp_ip": "MLJ (Mailjet) IP 1",
+        "advertiser": "GAMETIME DIGITAL",
+        "brand": "LuckyBunny",
+        "signups": 1,
+        "ftds": 0,
+        "c_id": "MLJ12212LUCK"
       },
       {
         "esp_ip": "MLJ (Mailjet) IP 2",
@@ -936,7 +960,7 @@
         "esp_ip": "SEG (Sendgrid) IP 1",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Rolla",
-        "signups": 8,
+        "signups": 9,
         "ftds": 0,
         "c_id": "SEG1812ROLL"
       },
@@ -1000,7 +1024,7 @@
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "GAMETIME DIGITAL",
         "brand": "Rolla",
-        "signups": 4,
+        "signups": 5,
         "ftds": 1,
         "c_id": "SEGSH1412ROLL"
       },
@@ -1040,6 +1064,14 @@
         "esp_ip": "SEG (Sendgrid) IP 2 / SH",
         "advertiser": "SWEEPDREAMS",
         "brand": "Big Pirates",
+        "signups": 4,
+        "ftds": 0,
+        "c_id": "SEGSH2212BIG"
+      },
+      {
+        "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+        "advertiser": "SWEEPDREAMS",
+        "brand": "Big Pirates",
         "signups": 3,
         "ftds": 0,
         "c_id": "SEGSH2611BIGa"
@@ -1056,7 +1088,7 @@
         "esp_ip": "GRAND TOTAL MLJ (Mailjet) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 4,
+        "signups": 5,
         "ftds": 0,
         "c_id": "",
         "is_total": true
@@ -1083,7 +1115,7 @@
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 1",
         "advertiser": "",
         "brand": "",
-        "signups": 51,
+        "signups": 52,
         "ftds": 5,
         "c_id": "",
         "is_total": true
@@ -1092,7 +1124,7 @@
         "esp_ip": "GRAND TOTAL SEG (Sendgrid) IP 2 / SH",
         "advertiser": "",
         "brand": "",
-        "signups": 36,
+        "signups": 41,
         "ftds": 1,
         "c_id": "",
         "is_total": true
@@ -1101,7 +1133,7 @@
         "esp_ip": "OVERALL GRAND TOTAL",
         "advertiser": "",
         "brand": "",
-        "signups": 99,
+        "signups": 106,
         "ftds": 6,
         "c_id": "",
         "is_total": true,
@@ -1109,13 +1141,13 @@
       }
     ],
     "overall": {
-      "signups": 99,
+      "signups": 106,
       "ftds": 6
     }
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 130,
+      "signups": 137,
       "users": 8
     },
     "jessie": {
@@ -1174,9 +1206,9 @@
         "total": 0
       },
       "GAMETIME DIGITAL": {
-        "andrea": 71,
+        "andrea": 74,
         "jessie": 0,
-        "total": 71
+        "total": 74
       },
       "LuckyBunny direct": {
         "andrea": 16,
@@ -1194,9 +1226,9 @@
         "total": 0
       },
       "SWEEPDREAMS": {
-        "andrea": 21,
+        "andrea": 25,
         "jessie": 0,
-        "total": 21
+        "total": 25
       },
       "PULSZ": {
         "andrea": 0,
@@ -3257,6 +3289,99 @@
       ],
       "esp_ip_summary": {
         "signups": 1,
+        "ftds": 0
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "delivered": 0,
+      "bounced": 0,
+      "opened": 0,
+      "clicked": 0,
+      "unsub": 0,
+      "budget": 30.13,
+      "signups": 7,
+      "users": 0,
+      "revenue": 0.0,
+      "profit": -30.13,
+      "advertisers": {
+        "GameTime Digital": {
+          "signups": 3,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "SWEEPDREAMS": {
+          "signups": 4,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "brands": {
+        "Rolla": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 2,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "LuckyBunny": {
+          "advertiser": "GAMETIME DIGITAL",
+          "signups": 1,
+          "users": 0,
+          "revenue": 0.0
+        },
+        "Big Pirates": {
+          "advertiser": "SWEEPDREAMS",
+          "signups": 4,
+          "users": 0,
+          "revenue": 0.0
+        }
+      },
+      "ops": {
+        "andrea": {
+          "signups": 7,
+          "users": 0
+        },
+        "jessie": {
+          "signups": 0,
+          "users": 0
+        }
+      },
+      "esp_ip_breakdown": [
+        {
+          "esp_ip": "MLJ (Mailjet) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "LuckyBunny",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "MLJ12212LUCK"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 1",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Rolla",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEG1812ROLL"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "GAMETIME DIGITAL",
+          "brand": "Rolla",
+          "signups": 1,
+          "ftds": 0,
+          "c_id": "SEGSH1412ROLL"
+        },
+        {
+          "esp_ip": "SEG (Sendgrid) IP 2 / SH",
+          "advertiser": "SWEEPDREAMS",
+          "brand": "Big Pirates",
+          "signups": 4,
+          "ftds": 0,
+          "c_id": "SEGSH2212BIG"
+        }
+      ],
+      "esp_ip_summary": {
+        "signups": 7,
         "ftds": 0
       }
     }
