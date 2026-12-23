@@ -95,7 +95,7 @@ const cleanSourceVal = (v) => {
 const nuevoSourceRow = (totalLeads = 0) => ({ TotalLeads: totalLeads, Delivered: 0, SoftBounce: 0, HardBounce: 0, Open: 0, Click: 0 });
 
 // =======================================================
-// 0. MAPA ÚNICO DE CÓDIGOS DE CAMPAÑA -> BRAND (RAÍZ)
+// 0. MAPA DE CÓDIGOS DE CAMPAÑA Y LISTA DE SEGMENTS PERMITIDOS
 // =======================================================
 function cargarMapaCodigos(anioNum, mesNum) {
     const codeToBrand = {};
@@ -118,6 +118,28 @@ function cargarMapaCodigos(anioNum, mesNum) {
         console.warn(`Aviso leyendo ${rutaCodes}: ${e.message}`);
     }
     return codeToBrand;
+}
+
+function cargarSegmentsNames() {
+    const ruta = 'Segments_names.json';
+    const allowedMap = new Map(); // lower -> nombre canonico
+    try {
+        if (fs.existsSync(ruta)) {
+            const raw = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+            const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.segments) ? raw.segments : []);
+            for (const item of list) {
+                const name = String(item || '').trim();
+                if (name) {
+                    const key = name.toLowerCase();
+                    if (!allowedMap.has(key)) allowedMap.set(key, name);
+                }
+            }
+        }
+    } catch (e) {
+        console.warn(`Aviso leyendo ${ruta}: ${e.message}`);
+    }
+    console.log(`Segments_names.json cargado (${allowedMap.size} segmentos): ${[...allowedMap.values()].join(', ') || 'ninguno'}`);
+    return allowedMap;
 }
 
 function limpiarCid(titulo) {
@@ -203,9 +225,11 @@ async function fetchAllMailjet(urlBase, headers) {
     return todos;
 }
 
-async function obtenerSourcesMailjet(nombreCuenta, headers) {
+async function obtenerSourcesMailjet(nombreCuenta, headers, allowedSegments) {
     const emailToSource = new Map();
     const sourceCounts = {};
+    if (!allowedSegments || allowedSegments.size === 0) return { emailToSource, sourceCounts };
+    for (const canonical of allowedSegments.values()) sourceCounts[canonical] = 0;
     try {
         const [contacts, contactData] = await Promise.all([
             fetchAllMailjet('https://api.mailjet.com/v3/REST/contact', headers),
@@ -217,20 +241,22 @@ async function obtenerSourcesMailjet(nombreCuenta, headers) {
         }
         for (const row of contactData) {
             const sObj = (row.Data || []).find(d => String(d.Name || '').toLowerCase() === 'source');
-            const src = cleanSourceVal(sObj?.Value);
-            if (!src) continue;
-            sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+            const rawSrc = cleanSourceVal(sObj?.Value);
+            if (!rawSrc) continue;
+            const canonical = allowedSegments.get(rawSrc.toLowerCase());
+            if (!canonical) continue;
+            sourceCounts[canonical] = (sourceCounts[canonical] || 0) + 1;
             const em = idToEmail.get(String(row.ContactID ?? row.ID));
-            if (em) emailToSource.set(em, src);
+            if (em) emailToSource.set(em, canonical);
         }
-        console.log(`${nombreCuenta} Sources Mailjet -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
+        console.log(`${nombreCuenta} Sources Mailjet (filtrados) -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
     } catch (e) {
         console.warn(`${nombreCuenta} aviso sources Mailjet (${e.message})`);
     }
     return { emailToSource, sourceCounts };
 }
 
-async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeToBrand = {}) {
+async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeToBrand = {}, allowedSegments = new Map()) {
     const auth = Buffer.from(`${apiKey}:${secretKey}`).toString('base64');
     const headers = { Authorization: `Basic ${auth}` };
     const [y, m, d] = fechaStr.split('-').map(Number);
@@ -253,7 +279,7 @@ async function procesarMailjet(nombreCuenta, apiKey, secretKey, fechaStr, codeTo
     const porSource = {};
     const campDomainWeights = {};
 
-    const { emailToSource, sourceCounts } = await obtenerSourcesMailjet(nombreCuenta, headers);
+    const { emailToSource, sourceCounts } = await obtenerSourcesMailjet(nombreCuenta, headers, allowedSegments);
     for (const [src, cnt] of Object.entries(sourceCounts)) {
         porSource[src] = nuevoSourceRow(cnt);
     }
@@ -439,11 +465,13 @@ async function procesarSendgrid(apiKey, fechaStr) {
 }
 
 // =======================================================
-// 2A. SENDGRID - EXPORTAR CONTACTOS -> SOURCE
+// 2A. SENDGRID - EXPORTAR CONTACTOS -> SOURCE (FILTRADO)
 // =======================================================
-async function obtenerSourcesSendgrid(nombreCuenta, apiKey) {
+async function obtenerSourcesSendgrid(nombreCuenta, apiKey, allowedSegments) {
     const emailToSource = new Map();
     const sourceCounts = {};
+    if (!allowedSegments || allowedSegments.size === 0) return { emailToSource, sourceCounts };
+    for (const canonical of allowedSegments.values()) sourceCounts[canonical] = 0;
     const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
     try {
         const rExp = await fetch('https://api.sendgrid.com/v3/marketing/contacts/exports', {
@@ -476,13 +504,15 @@ async function obtenerSourcesSendgrid(nombreCuenta, apiKey) {
             for (let i = 1; i < lines.length; i++) {
                 const cols = parseCsvLine(lines[i]);
                 const em = String(cols[idxEmail] || '').trim().toLowerCase();
-                const src = cleanSourceVal(cols[idxSrc]);
-                if (!src) continue;
-                sourceCounts[src] = (sourceCounts[src] || 0) + 1;
-                if (em) emailToSource.set(em, src);
+                const rawSrc = cleanSourceVal(cols[idxSrc]);
+                if (!rawSrc) continue;
+                const canonical = allowedSegments.get(rawSrc.toLowerCase());
+                if (!canonical) continue;
+                sourceCounts[canonical] = (sourceCounts[canonical] || 0) + 1;
+                if (em) emailToSource.set(em, canonical);
             }
         }
-        console.log(`${nombreCuenta} Sources SendGrid -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
+        console.log(`${nombreCuenta} Sources SendGrid (filtrados) -> ${Object.keys(sourceCounts).length} sources | ${emailToSource.size} emails mapeados`);
     } catch (e) {
         console.warn(`${nombreCuenta} aviso sources SendGrid (${e.message})`);
     }
@@ -499,7 +529,7 @@ function parseResetMs(resetHeader) {
     return n > 1e9 ? n * 1000 : Date.now() + n * 1000;
 }
 
-async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
+async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr, allowedSegments = new Map()) {
     const headers = { Authorization: `Bearer ${apiKey}` };
     const [y, m, d] = fechaStr.split('-').map(Number);
 
@@ -508,7 +538,7 @@ async function procesarSendgridDominios(nombreCuenta, apiKey, fechaStr) {
     const fromSec = Math.floor(fromMs / 1000);
     const toSec = Math.floor(toMs / 1000);
 
-    const sgSourcesPromise = obtenerSourcesSendgrid(nombreCuenta, apiKey);
+    const sgSourcesPromise = obtenerSourcesSendgrid(nombreCuenta, apiKey, allowedSegments);
 
     const porDominio = {};
     const porSource = {};
@@ -919,17 +949,18 @@ async function main() {
     const dia2 = String(diaNum).padStart(2, '0');
     const fechaCorta = `${MESES_CORTOS[mesNum - 1]}-${diaNum}`;
     const codeToBrand = cargarMapaCodigos(anioNum, mesNum);
+    const allowedSegments = cargarSegmentsNames();
 
     const webhookUrl = process.env.CLOUDFLARE_WEBHOOK_URL || process.env.GODADDY_WEBHOOK_URL;
     const gd = await obtenerEstadosCloudflare(webhookUrl, fechaStr).catch(e => { console.error('Cloudflare D1:', e.message); return {}; });
 
     const mljDef = () => ({ porISP: nuevoMapaISPs(), porDominio: {}, porBrand: {}, porCampaign: {}, porCampaignDom: {}, porSource: {} });
     const mlj1Res = (process.env.MJ_KEY_1 && process.env.MJ_SECRET_1)
-        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand).catch(e => { console.error('MLJ1:', e.message); return mljDef(); }) : mljDef();
+        ? await procesarMailjet('MLJ1', process.env.MJ_KEY_1, process.env.MJ_SECRET_1, fechaStr, codeToBrand, allowedSegments).catch(e => { console.error('MLJ1:', e.message); return mljDef(); }) : mljDef();
     const mlj2Res = (process.env.MJ_KEY_2 && process.env.MJ_SECRET_2)
-        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand).catch(e => { console.error('MLJ2:', e.message); return mljDef(); }) : mljDef();
+        ? await procesarMailjet('MLJ2', process.env.MJ_KEY_2, process.env.MJ_SECRET_2, fechaStr, codeToBrand, allowedSegments).catch(e => { console.error('MLJ2:', e.message); return mljDef(); }) : mljDef();
     const mlj3Res = (process.env.MJ_KEY_3 && process.env.MJ_SECRET_3)
-        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand).catch(e => { console.error('MLJ_SH:', e.message); return mljDef(); }) : mljDef();
+        ? await procesarMailjet('MLJ_SH', process.env.MJ_KEY_3, process.env.MJ_SECRET_3, fechaStr, codeToBrand, allowedSegments).catch(e => { console.error('MLJ_SH:', e.message); return mljDef(); }) : mljDef();
 
     const seg1 = process.env.SG_KEY_1 ? await procesarSendgrid(process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; }) : { porISP: nuevoMapaISPs(), estados: {} };
     const seg2 = process.env.SG_KEY_2 ? await procesarSendgrid(process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2:', e.message); return { porISP: nuevoMapaISPs(), estados: {} }; }) : { porISP: nuevoMapaISPs(), estados: {} };
@@ -971,8 +1002,8 @@ async function main() {
     const sgDomDef = () => ({ porDominio: {}, porSource: {} }), sgBCDef = () => ({ porBrand: {}, porCampaign: {}, porCampaignDom: {} });
 
     const [segDom1, segDom2, segBC1, segBC2] = await Promise.all([
-        process.env.SG_KEY_1 ? procesarSendgridDominios('SEG1', process.env.SG_KEY_1, fechaStr).catch(e => { console.error('SEG1 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
-        process.env.SG_KEY_2 ? procesarSendgridDominios('SEG2', process.env.SG_KEY_2, fechaStr).catch(e => { console.error('SEG2 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
+        process.env.SG_KEY_1 ? procesarSendgridDominios('SEG1', process.env.SG_KEY_1, fechaStr, allowedSegments).catch(e => { console.error('SEG1 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
+        process.env.SG_KEY_2 ? procesarSendgridDominios('SEG2', process.env.SG_KEY_2, fechaStr, allowedSegments).catch(e => { console.error('SEG2 Dominios:', e.message); return sgDomDef(); }) : Promise.resolve(sgDomDef()),
         process.env.SG_KEY_1 ? procesarSendgridBrandsYCampaigns('SEG1', process.env.SG_KEY_1, fechaStr, codeToBrand, seg1Soft).catch(e => { console.error('SEG1 Brands/Camps:', e.message); return sgBCDef(); }) : Promise.resolve(sgBCDef()),
         process.env.SG_KEY_2 ? procesarSendgridBrandsYCampaigns('SEG2', process.env.SG_KEY_2, fechaStr, codeToBrand, seg2Soft).catch(e => { console.error('SEG2 Brands/Camps:', e.message); return sgBCDef(); }) : Promise.resolve(sgBCDef())
     ]);
