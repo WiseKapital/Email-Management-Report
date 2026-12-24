@@ -1,0 +1,26 @@
+﻿ESP/Source,Total leads,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks
+MLJ (Mailjet) IP 1,232,130,129,0,1,21,0
+ImperialSweeps-Social,144,130,129,0,1,21,0
+WS,67,0,0,0,0,0,0
+NS,15,0,0,0,0,0,0
+SweepzKings-Social,6,0,0,0,0,0,0
+MLJ (Mailjet) IP 2,138,8,8,0,0,1,0
+WS,62,0,0,0,0,0,0
+ImperialSweeps-Social,55,0,0,0,0,0,0
+NS,13,0,0,0,0,0,0
+SweepzKings-Social,8,8,8,0,0,1,0
+MLJ (Mailjet) IP 3 / SH,81,3,3,0,0,1,0
+WS,49,0,0,0,0,0,0
+ImperialSweeps-Social,21,3,3,0,0,1,0
+SweepzKings-Social,7,0,0,0,0,0,0
+NS,4,0,0,0,0,0,0
+SEG (Sendgrid) IP 1,497,1,1,0,0,2,0
+WS,257,0,0,0,0,0,0
+NS,134,1,1,0,0,2,0
+ImperialSweeps-Social,98,0,0,0,0,0,0
+SweepzKings-Social,8,0,0,0,0,0,0
+SEG (Sendgrid) IP 2 / SH,512,375,374,1,0,10,4
+WS,260,253,253,0,0,5,2
+NS,122,121,120,1,0,5,1
+ImperialSweeps-Social,122,1,1,0,0,0,1
+SweepzKings-Social,8,0,0,0,0,0,0
