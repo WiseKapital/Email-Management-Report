@@ -1,0 +1,21 @@
+﻿ESP/Campaign,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks,Domain
+MLJ (Mailjet) IP 1,0,0,0,0,0,0,
+MLJ (Mailjet) IP 2,0,0,0,0,0,0,
+MLJ (Mailjet) IP 3 / SH,0,0,0,0,0,0,
+SEG (Sendgrid) IP 1,5003,4994,4,5,1173,45,
+SEG2412BLZ,5003,4994,4,5,1115,0,ad.wannnasee.com
+SEG1412LAVI,0,0,0,0,1,0,am.royalzclub.com
+SEG1512ICE,0,0,0,0,4,1,newz4today.com
+SEG1612CAZ,0,0,0,0,1,0,royalzclub.com
+SEG1912ROLL,0,0,0,0,2,11,royalzclub.com
+SEG2012PUL,0,0,0,0,1,0,am.royalzclub.com
+SEG2312BIG,0,0,0,0,49,29,royalzclub.com
+SEGSH1812ROLL,0,0,0,0,0,4,royalzclub.com
+SEG (Sendgrid) IP 2 / SH,5000,4994,3,3,206,54,
+SEGSH2412CARD,5000,4994,3,3,183,50,newz4today.com
+SEGSH1412ROLL,0,0,0,0,1,0,ad.igamingnewz.com
+SEGSH161212BLZ,0,0,0,0,2,1,newz4today.com
+SEGSH1812RICH,0,0,0,0,1,0,newz4today.com
+SEGSH1912RICH,0,0,0,0,1,0,newz4today.com
+SEGSH2212BIG,0,0,0,0,10,1,ad.igamingnewz.com
+SEGSH2312SWEE,0,0,0,0,8,2,newz4today.com
