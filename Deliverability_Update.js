@@ -940,6 +940,110 @@ function guardarSegmentCSV(rutaArchivo, bloques) {
     fs.writeFileSync(rutaArchivo, '\uFEFF' + lineas.join('\r\n'), 'utf8');
 }
 
+// =======================================================
+// 5. ENVIAR REG / PLAYER (con LEAD_ID y TOTAL_AMOUNT) A GOOGLE SHEETS
+// =======================================================
+function extraerLeadIdDeCid(cId) {
+    if (!cId) return '';
+    const s = String(cId).replace(/\s*-\s*Draft$/i, '').replace(/\s*\(Copy\)$/i, '').trim();
+    const m = s.match(/_((?=[A-Za-z0-9]*\d)[A-Za-z0-9]+)$/);
+    return m ? m[1].trim() : '';
+}
+
+function normIsoDate(d) {
+    const s = String(d || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return `${s.slice(6, 10)}-${s.slice(0, 2)}-${s.slice(3, 5)}`;
+    return s;
+}
+
+async function enviarLeadsAGoogleSheets(webhookUrl, fechaStr, anioNum, mesNum) {
+    if (!webhookUrl || !webhookUrl.startsWith('http')) {
+        console.log('GSHEETS_WEBHOOK_URL no configurado; omitiendo envio a LEADS_DB.');
+        return;
+    }
+    const cap = MESES_CARPETA_CAP[mesNum - 1];
+    const low = MESES_CARPETA[mesNum - 1];
+    const rutas = [
+        path.join(String(anioNum), `data_${low}.json`),
+        path.join(String(anioNum), `data_${cap}.json`),
+        `data_${low}.json`
+    ];
+    const rutaJson = rutas.find(r => fs.existsSync(r));
+    if (!rutaJson) {
+        console.log(`No se encontro JSON del mes para ${fechaStr}; omitiendo envio a LEADS_DB.`);
+        return;
+    }
+
+    const raw = JSON.parse(fs.readFileSync(rutaJson, 'utf8'));
+    const registros = (raw.daily_records || []).filter(r => normIsoDate(r.date) === fechaStr);
+    if (!registros.length) {
+        console.log(`Sin daily_records para ${fechaStr} en ${rutaJson}.`);
+        return;
+    }
+
+    const eventos = [];
+    for (const r of registros) {
+        const bd = Array.isArray(r.esp_ip_breakdown) ? r.esp_ip_breakdown : [];
+        if (!bd.length) continue;
+
+        const brandRevMap = {};
+        for (const [bn, bv] of Object.entries(r.brands || {})) {
+            brandRevMap[bn.trim().toLowerCase()] = {
+                revenue: Number(bv?.revenue || 0),
+                ftds: Number(bv?.users ?? bv?.ftds ?? bv?.players ?? 0)
+            };
+        }
+        const brandBdFtds = {};
+        for (const it of bd) {
+            if (it.is_total || it.is_overall) continue;
+            const bk = String(it.brand || '').trim().toLowerCase();
+            if (bk && bk !== '-') brandBdFtds[bk] = (brandBdFtds[bk] || 0) + Number(it.ftds ?? it.users ?? 0);
+        }
+
+        for (const it of bd) {
+            if (it.is_total || it.is_overall) continue;
+            const leadId = extraerLeadIdDeCid(it.c_id);
+            const brand = String(it.brand || '').trim();
+            if (!leadId || !brand || brand === '-') continue;
+
+            const sig = Number(it.signups || 0);
+            const ftd = Number(it.ftds ?? it.users ?? 0);
+
+            if (sig > 0) {
+                eventos.push({ lead_id: leadId, tipo: 'REG', brand, amount: 0 });
+            }
+            if (ftd > 0) {
+                let amount = Number(it.revenue ?? it.ftd_revenue ?? it.total_amount ?? it.amount ?? 0);
+                if (amount <= 0) {
+                    const brInfo = brandRevMap[brand.toLowerCase()];
+                    const denom = (brInfo && brInfo.ftds > 0) ? brInfo.ftds : (brandBdFtds[brand.toLowerCase()] || 0);
+                    if (brInfo && brInfo.revenue > 0 && denom > 0) {
+                        amount = Number((brInfo.revenue * (ftd / denom)).toFixed(2));
+                    }
+                }
+                eventos.push({ lead_id: leadId, tipo: 'PLAYER', brand, amount });
+            }
+        }
+    }
+
+    if (!eventos.length) {
+        console.log(`Sin LEAD_IDs de REG/PLAYER con '_' para ${fechaStr}.`);
+        return;
+    }
+
+    console.log(`Enviando ${eventos.length} eventos a LEADS_DB (ACTIVE)...`);
+    const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'follow',
+        body: JSON.stringify({ fecha: fechaStr, eventos }),
+        signal: AbortSignal.timeout(45000)
+    });
+    const txt = await res.text();
+    console.log(`Respuesta LEADS_DB HTTP ${res.status}: ${txt.slice(0, 500)}`);
+}
+
 async function main() {
     const { hoyCol, ayerCol } = obtenerAyerColombia();
     const fechaStr = (process.env.FECHA_MANUAL || '').trim() || ayerCol;
@@ -1047,6 +1151,9 @@ async function main() {
         { nombre: 'SEG (Sendgrid) IP 2 / SH', mapa: segDom2.porSource }
     ]);
     console.log(`CSV Segments (Source) guardado en: ${rutaSegment}`);
+
+    await enviarLeadsAGoogleSheets(process.env.GSHEETS_WEBHOOK_URL, fechaStr, anioNum, mesNum)
+        .catch(e => console.error('LEADS_DB Webhook:', e.message));
 }
 
 main();
