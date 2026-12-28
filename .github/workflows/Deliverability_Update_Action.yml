@@ -35,6 +35,7 @@ jobs:
           SG_KEY_1: ${{ secrets.SEG }}
           SG_KEY_2: ${{ secrets.SEGSH }}
           CLOUDFLARE_WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
+          GSHEETS_WEBHOOK_URL: ${{ secrets.GSHEETS_WEBHOOK_URL }}
           FECHA_MANUAL: ${{ github.event.inputs.fecha }}
         run: node Deliverability_Update.js
 
