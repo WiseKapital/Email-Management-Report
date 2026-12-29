@@ -17,11 +17,11 @@
     "clicked": 0,
     "unsub": 0,
     "budget": 873.77,
-    "signups": 156,
+    "signups": 173,
     "users": 10,
     "revenue": 1015.0,
     "profit": 141.23,
-    "s2p_ratio": "1:15"
+    "s2p_ratio": "1:17"
   },
   "advertisers_mtd": [
     {
@@ -117,10 +117,10 @@
     },
     {
       "advertiser": "CardCrush",
-      "signups": 16,
+      "signups": 33,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:16"
+      "s2p": "0:33"
     },
     {
       "advertiser": "B2S",
@@ -195,10 +195,10 @@
     {
       "brand": "cardcrush_direct",
       "advertiser": "CardCrush",
-      "signups": 16,
+      "signups": 33,
       "users": 0,
       "revenue": 0.0,
-      "s2p": "0:16"
+      "s2p": "0:33"
     },
     {
       "brand": "Casino Smartlink",
@@ -1395,7 +1395,7 @@
   },
   "team_ops_mtd": {
     "andrea": {
-      "signups": 156,
+      "signups": 173,
       "users": 10
     },
     "jessie": {
@@ -1439,9 +1439,9 @@
         "total": 0
       },
       "CardCrush": {
-        "andrea": 16,
+        "andrea": 33,
         "jessie": 0,
-        "total": 16
+        "total": 33
       },
       "EPC": {
         "andrea": 0,
@@ -1641,7 +1641,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 8,
+      "signups": 10,
       "users": 1,
       "revenue": 88.0,
       "profit": 57.87,
@@ -1657,7 +1657,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
@@ -1682,7 +1682,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
@@ -1695,7 +1695,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 8,
+          "signups": 10,
           "users": 1
         },
         "jessie": {
@@ -1758,7 +1758,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 4,
+      "signups": 5,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -1769,7 +1769,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -1788,7 +1788,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -1801,7 +1801,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 4,
+          "signups": 5,
           "users": 0
         },
         "jessie": {
@@ -1946,7 +1946,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 5,
+      "signups": 7,
       "users": 1,
       "revenue": 88.0,
       "profit": 57.87,
@@ -1962,7 +1962,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         }
@@ -1976,7 +1976,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         },
@@ -1989,7 +1989,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 5,
+          "signups": 7,
           "users": 1
         },
         "jessie": {
@@ -2044,7 +2044,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 4,
+      "signups": 5,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -2055,7 +2055,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2074,7 +2074,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2087,7 +2087,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 4,
+          "signups": 5,
           "users": 0
         },
         "jessie": {
@@ -2126,7 +2126,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 5,
+      "signups": 7,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -2137,7 +2137,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 2,
+          "signups": 4,
           "users": 0,
           "revenue": 0.0
         },
@@ -2156,7 +2156,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 2,
+          "signups": 4,
           "users": 0,
           "revenue": 0.0
         },
@@ -2169,7 +2169,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 5,
+          "signups": 7,
           "users": 0
         },
         "jessie": {
@@ -2216,7 +2216,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 4,
+      "signups": 5,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -2227,7 +2227,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2251,7 +2251,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2270,7 +2270,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 4,
+          "signups": 5,
           "users": 0
         },
         "jessie": {
@@ -2497,13 +2497,13 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 2,
+      "signups": 3,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
       "advertisers": {
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2516,7 +2516,7 @@
       "brands": {
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -2529,7 +2529,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 2,
+          "signups": 3,
           "users": 0
         },
         "jessie": {
@@ -3107,7 +3107,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 8,
+      "signups": 10,
       "users": 1,
       "revenue": 125.0,
       "profit": 94.87,
@@ -3123,7 +3123,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         }
@@ -3155,14 +3155,14 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 3,
           "users": 0,
           "revenue": 0.0
         }
       },
       "ops": {
         "andrea": {
-          "signups": 8,
+          "signups": 10,
           "users": 1
         },
         "jessie": {
@@ -3315,7 +3315,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 7,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -3326,7 +3326,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -3345,7 +3345,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -3358,7 +3358,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 6,
+          "signups": 7,
           "users": 0
         },
         "jessie": {
@@ -3698,7 +3698,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 6,
+      "signups": 8,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -3709,7 +3709,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 2,
+          "signups": 4,
           "users": 0,
           "revenue": 0.0
         },
@@ -3728,7 +3728,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 2,
+          "signups": 4,
           "users": 0,
           "revenue": 0.0
         },
@@ -3741,7 +3741,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 6,
+          "signups": 8,
           "users": 0
         },
         "jessie": {
@@ -3796,7 +3796,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 4,
+      "signups": 5,
       "users": 1,
       "revenue": 150.0,
       "profit": 119.87,
@@ -3807,7 +3807,7 @@
           "revenue": 150.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -3831,7 +3831,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -3850,7 +3850,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 4,
+          "signups": 5,
           "users": 1
         },
         "jessie": {
@@ -4133,7 +4133,7 @@
       "clicked": 0,
       "unsub": 0,
       "budget": 30.13,
-      "signups": 7,
+      "signups": 8,
       "users": 0,
       "revenue": 0.0,
       "profit": -30.13,
@@ -4144,7 +4144,7 @@
           "revenue": 0.0
         },
         "CardCrush": {
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -4180,7 +4180,7 @@
         },
         "cardcrush_direct": {
           "advertiser": "CardCrush",
-          "signups": 1,
+          "signups": 2,
           "users": 0,
           "revenue": 0.0
         },
@@ -4199,7 +4199,7 @@
       },
       "ops": {
         "andrea": {
-          "signups": 7,
+          "signups": 8,
           "users": 0
         },
         "jessie": {
