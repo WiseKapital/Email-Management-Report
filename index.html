@@ -537,6 +537,14 @@ distE(ts,es,wf,(x,v)=>x.signups+=v);distE(ts,Math.round(er),wf,(x,v)=>x.revenue+
 });
 return ls.sort((a,b)=>(b.totalLeads-a.totalLeads)||(b.volume-a.volume)||a.source.localeCompare(b.source));
 }
+function sSegsAll(){
+if(!segNames.length)return[];const g={};
+ordEsps().forEach(esp=>sSegs(esp).forEach(x=>{
+const k=x.source.toLowerCase(),r=g[k]||={source:x.source,brand:x.brand,totalLeads:0,volume:0,delivered:0,softBounce:0,hardBounce:0,opened:0,clicks:0,signups:0,revenue:0,players:0};
+['totalLeads','volume','delivered','softBounce','hardBounce','opened','clicks','signups','revenue','players'].forEach(f=>r[f]+=x[f]||0);
+}));
+return Object.values(g).sort((a,b)=>(b.totalLeads-a.totalLeads)||(b.volume-a.volume)||a.source.localeCompare(b.source));
+}
 function setModalView(v){
 modalView=v;const iCd=v==='codes',iB=v==='brands',iC=v==='campaigns',iS=v==='segments',s=$('domainsModalSearch');
 if(s){s.value='';s.placeholder=iCd?'Search brand, advertiser or code...':iB?'Search brand...':iC?'Search C_ID or brand...':iS?'Search source or brand...':'Search domain...';}
@@ -546,7 +554,7 @@ if(iS){renderSegChips();updCd();}
 if(iCd){setT('domainsModalTitle','Campaign codes');setT('domainsModalSubtitle',`Brand to campaign code mapping • ${P_COD}`);setT('domainsModalSource',`Storage: GitHub repository (${P_COD})`);renderCodesTbl();updCd();}else renderModal();
 }
 function copyEspDomains(btn){
-const esp=btn?.dataset?.copyEsp,ls=(modalView==='brands'?mBrs(esp).map(d=>d.brand):modalView==='segments'?sSegs(esp).map(d=>d.source):(modalView==='campaigns'?mCamps(esp):sDoms(esp)).map(d=>d.domain));if(!ls.length)return;
+const esp=btn?.dataset?.copyEsp,ls=(esp==='ALL_SEG'?sSegsAll().map(d=>d.source):modalView==='brands'?mBrs(esp).map(d=>d.brand):modalView==='segments'?sSegs(esp).map(d=>d.source):(modalView==='campaigns'?mCamps(esp):sDoms(esp)).map(d=>d.domain));if(!ls.length)return;
 const tx=ls.join('\n'),dn=()=>{const p=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=p,1200);};
 if(navigator.clipboard?.writeText)navigator.clipboard.writeText(tx).then(dn).catch(()=>{});else{const ta=Object.assign(document.createElement('textarea'),{value:tx,style:'position:fixed;opacity:0'});document.body.appendChild(ta);ta.select();try{if(document.execCommand('copy'))dn();}catch{}ta.remove();}
 }
@@ -582,16 +590,18 @@ function renderDomainsModalBody(){
 const body=$('domainsModalBody');if(!body)return;const iB=modalView==='brands',iC=modalView==='campaigns',iS=modalView==='segments',q=($('domainsModalSearch')?.value||'').trim().toLowerCase(),sng=actEsp!=='ALL',esps=sng?[actEsp]:ordEsps(),cs=[];
 if(iS&&!segNames.length){body.innerHTML='<div class="py-14 text-center text-slate-500 text-sm">Add the segment names you want to track above (e.g. <strong>WS</strong>, <strong>NS</strong>) and click <strong>Save Segments</strong>.</div>';return;}
 const tdR=(v,c='text-slate-700')=>`<td class="py-1.5 px-3 text-right text-xs font-mono ${c}">${typeof v==='string'?v:fmt(v)}</td>`,thR=t=>`<th class="py-1.5 px-3 text-right text-xs font-bold">${t}</th>`,cols=iS?12:10;
-esps.forEach(esp=>{
-const rw=iB?mBrs(esp):iC?mCamps(esp):iS?sSegs(esp):sDoms(esp),ls=rw.map((d,i)=>({...d,num:i+1,lb:iB?d.brand:iS?d.source:d.domain})).filter(x=>!q||x.lb.toLowerCase().includes(q)||((iC||iS||!iB)&&x.brand?.toLowerCase().includes(q))||(x.tip?.toLowerCase().includes(q)));
+const mkCard=(esp,rw,ttl=esp,hdr=SC[esp]||`ESP: ${esp}`)=>{
+const ls=rw.map((d,i)=>({...d,num:i+1,lb:iB?d.brand:iS?d.source:d.domain})).filter(x=>!q||x.lb.toLowerCase().includes(q)||((iC||iS||!iB)&&x.brand?.toLowerCase().includes(q))||(x.tip?.toLowerCase().includes(q)));
 if(q&&!ls.length&&!sng)return;
 const t=ls.reduce((a,x)=>({tl:a.tl+(x.totalLeads||0),v:a.v+x.volume,d:a.d+x.delivered,sb:a.sb+x.softBounce,hb:a.hb+x.hardBounce,o:a.o+x.opened,c:a.c+x.clicks,s:a.s+(x.signups||0),r:a.r+(x.revenue||0),p:a.p+(x.players||0)}),{tl:0,v:0,d:0,sb:0,hb:0,o:0,c:0,s:0,r:0,p:0});
 const rows=ls.length?ls.map(x=>{const lb=(iC||iS)&&x.brand?`${eH(x.lb)} <span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans text-[10px] font-semibold">${eH(x.brand)}</span>`:eH(x.lb);return`<tr><td class="w-10 py-1.5 px-2 text-center text-xs font-semibold text-slate-700">${x.num}</td><td class="py-1.5 px-3 text-left text-xs ${iC?'font-mono':'font-semibold'} text-slate-900"${x.tip?` title="${eA(x.tip)}"`:''}>${lb}</td>${iS?tdR(x.totalLeads,'font-bold text-slate-800'):''}${tdR(x.volume,'font-bold text-slate-800')}${tdR(x.delivered)}${tdR(x.softBounce,'text-amber-700')}${tdR(x.hardBounce,'text-rose-700')}${tdR(x.opened,'text-emerald-700')}${tdR(x.clicks,'text-sky-700')}${tdR(iS&&!x.brand?'':x.signups,'font-bold text-amber-600')}${iS?tdR(!x.brand?'':rev(x.revenue),'font-bold text-emerald-600'):''}${tdR(iS&&!x.brand?'':x.players,'font-bold text-indigo-600')}</tr>`;}).join(''):`<tr><td colspan="${cols}" class="py-5 text-center text-xs text-slate-400 italic">No data for this period</td></tr>`;
 const et=atSt[esp]||{signups:0,players:0},uS=Math.max(0,(et.signups||0)-t.s),uP=Math.max(0,(et.players||0)-t.p);
 const uR=!iB&&!iS&&!q&&(uS>0||uP>0)?`<tr class="bg-amber-50/70 text-[11px] text-slate-600"><td class="py-1.5 px-2 text-center">-</td><td colspan="7" class="py-1.5 px-3 text-left italic">Unattributed on this ESP (no campaign code / domain match)</td>${tdR(uS,'font-semibold text-amber-700')}${tdR(uP,'font-semibold text-indigo-700')}</tr>`:'';
 const ft=ls.length?`<tfoot><tr class="bg-[#f0fdf4] font-bold text-[#14532d] text-xs"><td class="py-2 px-2 text-center">-</td><td class="py-2 px-3 text-left uppercase">Total (${ls.length})</td>${iS?tdR(t.tl,'font-bold'):''}${tdR(t.v,'font-bold')}${tdR(t.d,'font-bold')}${tdR(t.sb,'text-amber-700 font-bold')}${tdR(t.hb,'text-rose-700 font-bold')}${tdR(t.o,'text-emerald-700 font-bold')}${tdR(t.c,'text-sky-700 font-bold')}${tdR(t.s,'text-amber-600 font-bold')}${iS?tdR(rev(t.r),'text-emerald-600 font-bold'):''}${tdR(t.p,'text-indigo-600 font-bold')}</tr>${uR}</tfoot>`:'';
-cs.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${eH(esp)}</span><button type="button" data-copy-esp="${eA(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${eH(SC[esp]||`ESP: ${esp}`)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${iB?'Brand':iC?'C_ID':iS?'Source':'Domain / Subdomain'}</th>${iS?thR('Total leads'):''}${thR('VOLUME SENT')}${thR('Delivered')}${thR('Soft Bounce')}${thR('Hard Bounce')}${thR('Opened')}${thR('Clicks')}${thR('SIGNUPS')}${iS?thR('REVENUE'):''}${thR('PLAYERS')}</tr></thead><tbody>${rows}</tbody>${ft}</table></div></div>`);
-});
+cs.push(`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between px-1"><span class="text-xs font-bold text-[#14532d] truncate">${eH(ttl)}</span><button type="button" data-copy-esp="${eA(esp)}" onclick="copyEspDomains(this)" class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-white hover:bg-[#dcfce7] text-[#14532d] border border-emerald-300 cursor-pointer">Copy</button></div><div class="overflow-x-auto rounded-lg shadow-xs"><table class="domains-excel-table text-sm"><thead><tr class="dom-esp-title"><th colspan="${cols}" class="py-2 px-3 text-center text-xs font-bold">${eH(hdr)}</th></tr><tr class="dom-col-header"><th class="w-10 py-1.5 px-2 text-center text-xs font-bold">#</th><th class="py-1.5 px-3 text-left text-xs font-bold">${iB?'Brand':iC?'C_ID':iS?'Source':'Domain / Subdomain'}</th>${iS?thR('Total leads'):''}${thR('VOLUME SENT')}${thR('Delivered')}${thR('Soft Bounce')}${thR('Hard Bounce')}${thR('Opened')}${thR('Clicks')}${thR('SIGNUPS')}${iS?thR('REVENUE'):''}${thR('PLAYERS')}</tr></thead><tbody>${rows}</tbody>${ft}</table></div></div>`);
+};
+if(iS&&!sng)mkCard('ALL_SEG',sSegsAll(),'General Total (All ESPs)','ALL ESPs — GENERAL SUMMARY');
+esps.forEach(esp=>mkCard(esp,iB?mBrs(esp):iC?mCamps(esp):iS?sSegs(esp):sDoms(esp)));
 body.innerHTML=cs.length?`<div class="space-y-5">${cs.join('')}</div>`:'<div class="py-12 text-center text-slate-400 text-sm">No matches found.</div>';
 }
 function renderEspTbl(ls,a){
