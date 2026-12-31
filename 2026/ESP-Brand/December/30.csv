@@ -1,0 +1,19 @@
+﻿ESP/Brand,VOLUME,Delivered,Soft Bounce,Hard Bounce,Opened,Clicks
+MLJ (Mailjet) IP 1,0,0,0,0,0,0
+MLJ (Mailjet) IP 2,0,0,0,0,0,0
+MLJ (Mailjet) IP 3 / SH,0,0,0,0,0,0
+SEG (Sendgrid) IP 1,10029,9965,30,34,3661,72
+3012IMP,10029,9965,30,34,3595,27
+2512HEL,0,0,0,0,0,2
+2812IMP,0,0,0,0,5,2
+Baba,0,0,0,0,56,41
+Big Pirates,0,0,0,0,1,0
+Spree,0,0,0,0,4,0
+SEG (Sendgrid) IP 2 / SH,9173,9111,29,33,815,20
+3012CAS,9173,9111,29,33,746,9
+2612PUL,0,0,0,0,1,1
+2712PUL,0,0,0,0,8,0
+2812PULSB,0,0,0,0,4,2
+Big Pirates,0,0,0,0,0,1
+Rolla,0,0,0,0,55,7
+Spree,0,0,0,0,1,0
